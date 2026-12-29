@@ -1,0 +1,142 @@
+package qa;
+import java.nio.file.*;
+import java.util.*;
+import java.util.function.*;
+import java.io.*;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.*;
+import io.netty.channel.embedded.EmbeddedChannel;
+public class Smoke extends Parse {
+ static boolean solo;
+ static Object srv,board,level,func,list;
+ static Object join(String id)throws Exception{
+  Object player=call(list,"e",new GameProfile(UUID.nameUUIDFromBytes(id.getBytes()),id));
+  Object connection=call("sd","new",field("up","a"));
+  EmbeddedChannel channel=new EmbeddedChannel((ChannelHandler)connection);
+  call(list,"a",connection,player); return player;
+ }
+ static int score(String key)throws Exception{
+  return (int)call(call(board,"c",key,Objects.requireNonNull(call(board,"d","af"))),"b");
+ }
+ static void tick(int n)throws Exception{
+  for(int i=0;i<n;i++)call(srv,"b",(BooleanSupplier)()->false);
+  System.out.println("Q="+score("#q")+" t="+score("#t")+" ready="+score("#ready"));
+ }
+ static Object mode(Object p)throws Exception{
+  Object m=cls("aig").getField("e").get(p);
+  if(!call(m,"b").equals(field("cmj","c")))throw new AssertionError("Expected adventure");
+  return m;
+ }
+ static void phone(Object p)throws Exception{
+  System.out.println("phone using "+call(p,"eO"));
+  call(mode(p),"a",p,level,call(p,"eO"),field("bdw","a"));tick(2);
+ }
+ static void move(Object p,double x,double z)throws Exception{
+  cls("bfj").getMethod("e",double.class,double.class,double.class).invoke(p,x,64.0,z);
+ }
+ static void click(Object p,String name)throws Exception{
+  for(Object e:(Iterable<?>)call(level,"y"))if(((Set<?>)call(e,"ag")).contains("af_"+name)){
+   cls("bfj").getMethod("e",double.class,double.class,double.class).invoke(p,(double)call(e,"dn"),(double)call(e,"dp"),(double)call(e,"dt")+1.5);
+   System.out.println("click "+name);call(cls("aig").getField("c").get(p),"a",call("zt","a",e,false,field("bdw","a"))); tick(2); return;
+  }
+  throw new AssertionError("missing "+name);
+ }
+ static void pick(Object p,int n)throws Exception{
+  Object r=call(call(srv,"aC"),"a",call(p,"da"),"trigger af_pick set "+n);
+  System.out.println("trigger "+n+" => "+r);tick(2);
+ }
+ static void check(int q)throws Exception{
+  if(score("#q")!=q)throw new AssertionError("expected "+q+" got "+score("#q"));
+ }
+
+ static void run(Path w)throws Exception{
+  var storage=call("dyy","b",w.getParent());
+  var access=call(storage,"c",w.getFileName().toString());
+  var packs=call("akl","a",access);
+  var test=call("qi","new","adventure","smoke","smoke",400,0L,true,(Consumer<Object>)t->{});
+  var batch=call("pm","new","adventure",List.of(test),null,null);
+  srv=call("pw","a",Thread.currentThread(),access,packs,List.of(batch),call("gu","new",0,64,0));
+  System.out.println("Init GameTest="+call(srv,"e"));
+  board=call(srv,"aF"); level=call(srv,"D"); func=call(srv,"aA"); list=call(srv,"ac");
+  tick(1);
+  var a=join("PlayerA"); tick(2); var b=solo?a:join("PlayerB"); tick(198);
+  mode(a);mode(b);check(0);
+  // A client can resend a stale prompt. This must never skip the story.
+  pick(b,64);check(0);
+  phone(a);pick(a,100);tick(180);check(1);click(a,"customs");pick(a,solo?10:15);check(2);
+  click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
+  click(a,"door");check(7);click(a,"pc");check(8);pick(a,21);pick(a,22);pick(a,23);check(11);
+  click(a,"lamp");click(b,"photo");check(13);click(a,"box");
+  pick(a,32);check(13);if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);click(a,"wire30");}else{pick(a,31);pick(a,32);pick(a,30);}check(14);
+  click(a,"door");phone(b);check(16);
+  if(!solo)pick(b,83);
+  tick(70);check(16);
+  if(!((Set<?>)call(a,"ag")).contains("af_listening")||(!solo&&((Set<?>)call(b,"ag")).contains("af_listening")))throw new AssertionError("arrival");
+  pick(a,80);pick(a,82);
+  if(((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("stop");
+  pick(a,81);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("manual");
+  pick(a,82);if(!solo)pick(b,83);
+  check(16);pick(a,102);if(!solo){pick(a,110);pick(a,114);}click(a,"wan");pick(a,3);pick(a,208);pick(a,121);pick(a,120);tick(95);click(a,"wan");pick(a,solo?123:127);pick(a,131);move(a,82.5,14.5);tick(3);move(a,86.5,14.5);tick(3);click(a,"wan");pick(a,solo?132:134);click(a,"cook");pick(a,140);pick(a,143);tick(55);click(a,"cook");click(a,"table");if(score("#cash")!=100)throw new AssertionError("shift "+score("#sub"));if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
+  if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
+  click(a,"club");tick(140);
+  if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{pick(a,42);pick(a,41);pick(a,43);}check(18);if(solo&&score("#debt")>0){pick(a,103);pick(a,104);pick(a,209);if(score("#debt")!=0)throw new AssertionError("debt");}
+  if(!((Set<?>)call(a,"ag")).contains("af_stage_audio"))throw new AssertionError("club ending");
+  click(a,"lab");if(((Set<?>)call(a,"ag")).contains("af_stage_audio"))throw new AssertionError("club exit");
+  pick(a,85);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("Corona manual");
+  pick(a,82);System.out.println("Corona venue entry, exit, radio PASS");
+  pick(a,45);check(18);if(solo&&score("#debt")>0){pick(a,103);pick(a,104);if(score("#debt")!=0)throw new AssertionError("debt");}pick(a,46);click(a,"pier");check(20);
+  pick(a,71);if(score("#dive")!=1)throw new AssertionError("dive entry");
+  click(a,"pearl");if(score("#dive")!=2)throw new AssertionError("pearl");
+  int trust=score("#trust");
+  move(a,27.5,15.5);tick(solo?20:1);move(b,31.5,15.5);tick(5);
+  if(score("#dive")!=3||score("#trust")!=trust+1)throw new AssertionError("pads");
+  System.out.println("Dive, pearl, two pads and one trust reward PASS");
+  click(a,"pier");pick(a,51);check(20);pick(a,52);click(a,"school");pick(a,56);check(23);
+  pick(a,84);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("radio");
+  if(!solo)pick(b,83);
+  click(a,"stop");check(24);
+  if(!((Set<?>)call(a,"ag")).contains("af_battle_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_battle_audio")))throw new AssertionError("battle music");
+  tick(257);check(23);
+  if(((Set<?>)call(a,"ag")).contains("af_battle_audio"))throw new AssertionError("music after defeat");
+  if(!solo)pick(b,83);
+  click(a,"stop");check(24);
+  if(!((Set<?>)call(a,"ag")).contains("af_battle_audio"))throw new AssertionError("music restart");
+  if(score("#life")!=3)throw new AssertionError("life");
+  System.out.println("Boss loss and restart PASS");
+  if(!solo){
+   call(list,"c",b); tick(1); b=join("PlayerB");tick(1);
+   mode(b);
+  }
+  for(double x:new double[]{69.5,63.5,63.5,69.5,63.5,69.5}){
+   check(24); move(a,x,26.5); move(b,x,27.5);
+   tick((score("#round")<3?85:48)-score("#t"));
+   System.out.println("life="+score("#life")+" round="+score("#round"));
+   if(score("#life")!=3)throw new AssertionError("dodging");
+  }
+  check(25);
+  if(((Set<?>)call(a,"ag")).contains("af_battle_audio")||((Set<?>)call(b,"ag")).contains("af_battle_audio"))throw new AssertionError("music after win");
+  System.out.println("Battle soundtrack trigger, mute, stop and retry PASS");
+  click(a,"photo");pick(a,solo?62:61);check(25);
+  click(a,"empty");pick(a,solo?153:152);check(26);
+  click(a,"pc");pick(a,63);
+  if(!solo){check(26);click(b,"pc");pick(b,64);check(26);pick(a,64);}
+  check(27);
+  click(a,"table");tick(410);if(score("#finish")!=1||score("#ahere")!=1||score("#finished")!=1||score("#owed")!=(solo?0:300))throw new AssertionError("last scene");
+  if(!((Set<?>)call(a,"ag")).contains("af_listening")||!((Set<?>)call(b,"ag")).contains("af_listening"))throw new AssertionError("ending music");
+  System.out.println("Theme trigger states PASS");
+  System.out.println("Integration path PASS: "+(solo?"solo":"two embedded players"));
+
+  call(srv,"t");
+ }
+ public static void main(String[]args) {
+  solo=args.length>1&&args[1].equals("solo"); try {call("aa","a"); call("acs","a"); run(Path.of(args[0]).toAbsolutePath().normalize()); System.exit(0);}
+  catch(Throwable e){e.printStackTrace();System.exit(1);}
+ }
+}
+
+
+
+
+
+
+

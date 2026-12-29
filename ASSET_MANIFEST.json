@@ -1,0 +1,52 @@
+{
+  "world": "world.cjs + restaurant.cjs",
+  "icons": "art.cjs",
+  "music": "用户提供的爱在痛苦后作数、love me、Corona",
+  "audio": {
+    "theme": {
+      "duration": 166.9645,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "VORBIS",
+      "peak": 0.709,
+      "snrDb": 22.9,
+      "sha256": "b4a628758399015eb982ce0f10ad63d9f73a456d9a42ee34ee6d59890c49068e"
+    },
+    "arrival": {
+      "duration": 14.74,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "VORBIS",
+      "peak": 0.707,
+      "snrDb": 23.9,
+      "sha256": "392b9be31c82568b33ea826ee0b65bd445d78c73d3fff23dde8195497e983f4f"
+    },
+    "love_me": {
+      "duration": 187.579,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "VORBIS",
+      "peak": 0.76,
+      "snrDb": 22.4,
+      "sha256": "cd2bd9ad056ee6b51b7815287a193ba74afd69e5c6992bc588a24a28abc56c21"
+    },
+    "boss": {
+      "duration": 19.95,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "VORBIS",
+      "peak": 0.746,
+      "snrDb": 22.8,
+      "sha256": "86bf76561fd3c9505fa1fe352726dcb018fab040b7acb3d201161b75213b41ed"
+    },
+    "corona": {
+      "duration": 150.5882,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "VORBIS",
+      "peak": 0.72,
+      "snrDb": 26.6,
+      "sha256": "f4f9b704cd99d63a1ef4047499771466993609aef3b0baae9676f3935a468c3b"
+    }
+  }
+}

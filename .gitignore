@@ -1,0 +1,5 @@
+Source/BuildTools/build/
+Source/BuildTools/qa/run-*
+*.jar
+*.class
+.env

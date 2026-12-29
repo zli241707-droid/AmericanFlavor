@@ -1,0 +1,11 @@
+{
+  "version": "4.0-R3-preview",
+  "files": [
+    "run-parse-56ff3772.txt",
+    "run-solo-e7c7eecf.txt",
+    "run-duo-033f1827.txt"
+  ],
+  "embedded": true,
+  "normalClear": false,
+  "remoteTest": false
+}

@@ -1,0 +1,226 @@
+const fs=require('fs'),path=require('path'),{places:P,quests:Q}=require('./story.cjs')
+process.chdir(__dirname)
+const dir='build/AmericanFlavor',root=dir+'/datapacks/af/',data=root+'data/',J=JSON.stringify
+if(fs.existsSync(dir+'/session.lock'))throw Error('Build to a fresh folder, never use a played save')
+function write(p,t){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof t=='string'?t:J(t))}
+let functions={},fn=(n,...a)=>functions[n]=a.flat(Infinity).filter(Boolean),cmd=n=>'function af:'+n
+const txt=(text,color='aqua')=>({text,color}),say=(s,p='@a',c='aqua')=>'tellraw '+p+' '+J(txt(s,c)),sound=(id,pitch=1)=>'execute as @a at @s run playsound '+id+' master @s ~ ~ ~ 1 '+pitch,
+ title=(s,t='')=>['title @a times 5 55 12','title @a subtitle '+J(txt(t,'white')),'title @a title '+J(txt(s,'gold'))],
+ set=(n,v)=>'scoreboard players set '+n+' af '+v,inc=(n,v=1)=>'scoreboard players add '+n+' af '+v,
+ iff=(n,v,c)=>'execute if score '+n+' af matches '+v+' run '+c,at=(i,c)=>iff('#q',i,c),go=i=>cmd('step/'+i),
+ button=(s,n)=>({...txt('  [ '+s+' ] ','yellow'),clickEvent:{action:'run_command',value:'/trigger af_pick set '+n}}),
+ menu=(s,a,p='@s')=>'tellraw '+p+' '+J(['',txt(s+'\n'),...a.map(([s,n])=>button(s,n))]),
+ xyz=k=>{let[x,z]=P[k];return (x+.5)+' 64 '+(z+.5)},dist=(k,r)=>{let[x,z]=P[k];return '@s[x='+(x+.5)+',y=64,z='+(z+.5)+',distance=..'+r+']'},
+tele=(k,p='@a')=>{let[x,z]=P[k];return 'tp '+p+' '+(k=="seat"?-1.5:x+.5)+' 64 '+(z+(k=='seat'?0.5:k=='customs'?-2.5:k=='pc'?3.5:2.5))+' '+(k==='seat'?-45:k==='customs'?0:180)+' 0'}
+write(root+'pack.mcmeta',{pack:{pack_format:15,description:'American Flavor • 港湾 327'}})
+write(data+'af/predicates/sneaking.json',{condition:'minecraft:entity_properties',entity:'this',predicate:{flags:{is_sneaking:true}}})
+for(let n of ['tick','load'])write(data+'minecraft/tags/functions/'+n+'.json',{values:['af:'+n]})
+const keys=Object.keys(P), spawn=['kill @e[tag=af_prop]']
+for(let [k,[x,z,name,skin]] of Object.entries(P)){
+ let pos=xyz(k),npc=['librarian','cartographer','leatherworker','cleric','fisherman','toolsmith'].includes(skin)
+ spawn.push('summon interaction '+pos+' {Tags:["af_prop","af_'+k+'"],width:1.5f,height:2.0f,response:1b}',
+ 'summon text_display '+pos.replace(' 64 ',' 66.15 ')+` {Tags:["af_prop"],billboard:"center",alignment:"center",background:1610612736,text:'${J(txt("◇ "+name,"yellow"))}'}`)
+ if(npc)spawn.push('summon villager '+pos+' {Tags:["af_prop"],NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,VillagerData:{type:"minecraft:'+(['plains','taiga','snow','savanna','desert','jungle'][keys.indexOf(k)%6])+'",profession:"minecraft:'+skin+'",level:3}}')
+ else spawn.push('summon item_display '+pos.replace(' 64 ',' 65.25 ')+' {Tags:["af_prop"],billboard:"center",item_display:"fixed",item:{id:"minecraft:'+skin+'",Count:1b,tag:{CustomModelData:327}}}')
+
+ fn('click/'+k,'scoreboard players operation #old af = #q af',Q.map(([key],i)=>key==k?iff('#old',i,cmd('use/'+i)):null),'execute unless score #old af matches '+Q.findIndex(q=>q[0]==k)+' run particle minecraft:happy_villager ~ ~1 ~ 0.3 0.3 0.3 0 3')
+}
+fn('props',spawn.filter(l=>!l.includes('21.5 65.25 39.5')&&!l.includes('21.5 66.15 39.5')))
+fn('load','scoreboard objectives add af dummy','scoreboard objectives add af_pick trigger','scoreboard objectives add af_tel minecraft.used:minecraft.carrot_on_a_stick','scoreboard objectives add af_vote dummy','scoreboard objectives add af_help dummy','scoreboard objectives add af_death deathCount','scoreboard objectives add af_leave minecraft.custom:minecraft.leave_game','forceload add -16 -16 95 47','execute unless score #q af matches 0.. run function af:init')
+fn('init','gamerule doMobSpawning false','gamerule doDaylightCycle false','gamerule doWeatherCycle false','gamerule keepInventory true','gamerule doFireTick false','gamerule sendCommandFeedback false','gamerule spawnRadius 0','time set 9000','setworldspawn 0 64 0','difficulty peaceful',set('#t',0),set('#q',0),set('#trust',0),set('#ready',0),set('#spawn',0),'team add af_party','team modify af_party collisionRule never')
+const phone=`item replace entity @s hotbar.0 with carrot_on_a_stick{Unbreakable:1b,CustomModelData:327,display:{Name:'{"text":"潮汐 • 手机  |  右键","color":"aqua","italic":false}'}}`
+fn('join','tag @s add af_here','team join af_party @s','gamemode adventure @s',phone,'item replace entity @s hotbar.8 with filled_map{map:327}',say('按 9 手持港城导览，副手留空可放大地图。','@s'),'scoreboard players add @s af_vote 0','scoreboard players add @s af_help 0','scoreboard players set @s af_leave 0','scoreboard players set @s af_death 0',cmd('safe'),at(0,'effect give @s blindness 5 0 true'),say('右键浮标互动  ·  按 T 点击选项  ·  1 号位手机对空气右键','@s'),cmd('hint'))
+const tick=['execute unless entity @a run scoreboard players set #empty af 1','execute if entity @a run function af:live']
+fn('tick',tick)
+let live=[inc('#t'),inc('#spawn'),iff('#spawn',15,cmd('props')),iff('#spawn',85,'execute unless entity @e[tag=af_customs] run function af:props'),'execute as @a[tag=!af_here] run function af:join','execute as @a[scores={af_death=1..}] run function af:join','execute as @a[scores={af_leave=1..}] run function af:join','execute as @a at @s if entity @s[y=-64,dy=116] run function af:safe','scoreboard players enable @a af_pick','execute as @a[scores={af_tel=1..}] at @s run function af:phone','execute as @a[scores={af_pick=1..}] at @s run function af:pick','scoreboard players set @a af_tel 0','scoreboard players set @a af_pick 0',inc('#hud'),iff('#hud','10..',cmd('hud'))]
+let hud=[set('#hud',0),'execute as @a unless data entity @s Inventory[{Slot:0b,tag:{CustomModelData:327}}] run '+phone,'kill @e[type=item,nbt={Item:{tag:{CustomModelData:327}}}]']
+let safe=[],hint=[],pick=['scoreboard players operation #old af = #q af'],tel=['scoreboard players operation #old af = #q af',sound('block.note_block.bit',1.6)]
+for(let [i,[k,label,help,event,reward]] of Q.entries()){
+ fn('step/'+i,set('#q',i),set('#t',0),set('#code',0),sound('entity.experience_orb.pickup'),say('◆ '+label+(reward?'   ＋ '+reward:''),'@a','gold'),reward?set('#item'+i,1):null)
+ fn('use/'+i,cmd('hint'))
+ safe.push(at(i,tele(i>=7&&i<=15||i>=25?'pc':i>=16&&i<=17?'club':i>=21&&i<=22?'school':i>=6?'stop':i>=2?'bus':k,'@s')))
+ hint.push(at(i,say('◇ '+label+'\n'+help,'@s')))
+ let [x,z]=P[k],ranges=[3,6,12,24,48,96,192],nav='execute as @a at @s '
+ hud.push(at(i,cmd('nav/'+i)))
+ fn('nav/'+i,'scoreboard players set @a af 256',ranges.reverse().map(r=>nav+'if entity '+dist(k,r)+' run scoreboard players set @s af '+r),
+ 'execute as @a run title @s actionbar '+J(['',txt(label+'  ','gold'),txt('◇ ≤'),{score:{name:'@s',objective:'af'}},txt('m · 手机求助','gray')]),
+ 'particle minecraft:end_rod '+(x+.5)+' 66.7 '+(z+.5)+' 0.18 0.3 0.18 0.01 5 force @a',
+ 'execute as @a at @s anchored eyes facing '+(x+.5)+' 65 '+(z+.5)+' run particle minecraft:happy_villager ^ ^ ^1.5 0 0 0 0 1 force @s')
+}
+fn('safe',safe)
+fn('hint',hint)
+fn('hud',hud)
+const choice=(i,n,...a)=>{fn('option/'+n,a);pick.push('execute if score #old af matches '+i+' if score @s af_pick matches '+n+' if entity '+dist(Q[i][0],6)+' run function af:option/'+n)}
+const use=(i,...a)=>fn('use/'+i,a)
+const when=(i,t,...a)=>{fn('time/'+i+'_'+t,a);live.push(at(i,iff('#t',t,cmd('time/'+i+'_'+t))))}
+
+when(0,1,sound('entity.minecart.riding',0.5),title('','女士们，先生们，我们即将抵达美利坚合众国。'))
+when(0,56,title('15:27','当地时间下午三点二十七分。地面温度十七摄氏度。'))
+when(0,122,title('327 ms','当前国服英雄联盟延迟三百二十七毫秒。'))
+when(0,182,title('','对此我们深表遗憾。'),sound('block.note_block.bit'),set('#ready',1),say('陈嘉乐发来三条消息。按 1，对空气右键。'))
+fn('first',say('陈嘉乐  15:27  ▸ 到了没？\n上号。\n五缺一。'),title('欢迎来到美利坚','南昌 → 潮汐港   /   请携带好自己的时差'),go(1))
+tel.push(iff('#old',0,iff('#ready',1,cmd('first'))),iff('#old',0,iff('#ready',0,say('飞行模式  ·  请等候降落提示音','@s'))),iff('#old',15,cmd('letter')),cmd('hint'),
+menu('潮汐  /  通讯录    陈嘉乐 · 江西',['定位','脱困','消息','关系','地图','信件'].map((s,i)=>[s,i+1])))
+fn('phone',tel)
+pick.push(['hint','safe','messages','friends','map','read'].map((s,i)=>'execute if score @s af_pick matches '+(i+1)+' run function af:'+s))
+fn('friends','tellraw @s '+J(['',txt('陈嘉乐 · 共同记忆  '),{score:{name:'#trust',objective:'af'}},txt('   我的协助  '),{score:{name:'@s',objective:'af_help'}}]))
+fn('read',iff('#q','..14',say('尚未收件','@s')),iff('#q','15..',say('天津职业学院 · 西岸校区\n录取专业  等候工程   学制  至对方上线\n请携带一位证人。背面是蓝墨水写的地址，潮汐街 42 号。','@s')))
+fn('messages',iff('#q','1..',say('陈嘉乐  ▸ 到了没？上号，五缺一。','@s')),iff('#q','16..',say('陈嘉乐  ▸ 你怎么还没来？我已经等你七年了。','@s')),iff('#q',27,cmd('reply')))
+fn('map',say('             北 ↑  潮汐港\n机场   ┃网吧   爵士吧    公寓    天津职业学院\n  ① ═══════ 07 路 ═══ ② ══\n海湾   ┃         研究所    蚝码头\n黄色菱形为交互点，绿色粒子指向目标。','@s'),iff('#q','6..',menu('已开通 · 环港快线',[['机场',7],['公寓站',8],['爵士吧',9]])))
+for(let [i,k] of ['bus','stop','club'].entries())pick.push('execute if score @s af_pick matches '+(7+i)+' if score #q af matches 6.. unless score #q af matches 24 run '+tele(k,'@s'))
+use(1,menu('梅  /  来美国干什么？',['留学','学爵士','买生蚝','打国服 LOL','成为东北人','我和陈嘉乐是好朋友'].map((s,i)=>[s,10+i])))
+;['学生签。请出示您打算熬的夜。','七年制？隔壁阿桑还没毕业。','一人限带两打。算上你自己。','建议原机返回。下一位。','铁岭转机口左拐，过白令海峡。','关系证明收好。以后很难补办。'].forEach((s,i)=>choice(1,10+i,say('梅  /  '+s),set('#visa',i),i==5?inc('#trust'):null,go(2)))
+use(2,sound('block.chest.open'),say('箱子轻了三斤。妈把泡面拿出来，换了三斤辣椒。行李条上多了一枚写着「已抵达」的章。'),go(3))
+use(3,say('唐叔  /  票贴好了。钥匙你也拿着。上一个租客让你替他浇水。\n我  /  什么花？\n唐叔  /  路由器。'),go(4))
+use(4,go(5),title('07   环港线','下一站  /  潮汐街'),sound('entity.minecart.riding'), 'tp @a 20.5 64 26.5 145 0')
+live.push(at(5,'execute as @a at @s run tp @s ~0.125 64 26.5 165 0'))
+;['研究所急聘美国风味人，需自带乡愁。','临港快讯  /  生蚝每只涨至七年。','爵士夜校  /  追不到她，全额续课。','天津职业学院  /  欢迎返校，哪怕您没来过。','唐叔  /  那网吧关了七年。每晚还有人来凑第五个。'].forEach((s,i)=>when(5,25+i*68,title('',s),say(s)))
+when(5,368,tele('stop'),go(6),'time set 12500')
+const door=open=>open?[cmd('entry/clear')]:['lower','upper'].map((half,i)=>'setblock 66 '+(64+i)+' 18 iron_door[half='+half+',facing=north,open=false]')
+use(6,door(true),sound('block.iron_door.open'),go(7))
+const desk=[menu('潮汐 OS   /   15:27     ▰▰▰\n我的电脑     回收站     一张没发出的照片',[['国服登录',21]]),menu('连接失败  /  327 ms',[['重新连接',22]]),menu('连接失败  /  999 ms',[['天津职业学院校园专线',23]])]
+use(7,go(8),desk[0])
+desk.forEach((m,i)=>use(8+i,m))
+choice(8,21,title('327 ms','连接失败'),go(9),desk[1])
+choice(9,22,title('999 ms','正在寻找更近的昨天'),go(10),desk[2])
+let lights=[...[24,34,54,64,76,88].map(x=>x+' 68 23'),'66 68 13','62 68 10','70 68 16','66 66 18']
+choice(10,23,go(11),'tp @a 66.5 64 13.5 180 0',title('9999 ms','您的连接请求已被天津职业学院招生办公室拒绝。'),say('您的连接请求已被天津职业学院招生办公室拒绝。'),sound('entity.lightning_bolt.thunder'),door(false),'time set 18000','effect give @a darkness 4 0 true')
+lights.forEach((p,i)=>when(11,i*4+1,'setblock '+p+' black_concrete'))
+use(11,lights.map(p=>'setblock '+p+' black_concrete'),go(12),say('手电照出一条铅笔线，从插座一直爬到了冰箱。'))
+live.push(at('12..13','effect give @a night_vision 12 0 true'))
+use(12,say('七年前的网吧。嘉乐举着两碗泡面，给第五把椅子也拉了出来。\n背面  /  先烧水，再开电脑，最后留一盏灯给晚归的人。'),inc('#trust'),go(13))
+let panel=menu('三路保险  /  右键开关或按 T 选择',[['玄关',30],['厨房',31],['书桌',32]])
+use(13,panel)
+for(let [i,n] of [31,32,30].entries())choice(13,n,'scoreboard players operation #prev af = #code af','execute unless score #prev af matches '+i+' run function af:trip',iff('#prev',i,cmd('wire/'+i)))
+fn('trip',set('#code',0),sound('block.fire.extinguish'),say('跳闸了。按照片背面的生活顺序再来。'),panel)
+for(let i of [0,1])fn('wire/'+i,inc('#code'),sound('block.lever.click'),say(['厨房通电。','电脑风扇转起来了。'][i]),panel)
+fn('wire/2',lights.map(p=>'setblock '+p+' sea_lantern'),'effect clear @a night_vision',sound('entity.zombie.attack_wooden_door'),go(14),say('笃。笃笃。是嘉乐以前敲宿舍门的暗号。'))
+use(14,door(true),sound('block.iron_door.open'),go(15),['nautilus_shell','name_tag','paper'].map((id,i)=>'summon item_display '+(66.1+.4*i)+' 64.25 18.7 {Tags:["af_mail"],billboard:"center",item_display:"fixed",item:{id:"minecraft:'+id+'",Count:1b,tag:{CustomModelData:327}}}'),say('门外没人。一只生蚝压着爵士吧的名片，下面是泡皱的录取通知书。'),sound('block.note_block.bit'))
+fn('letter',go(16),say('陈嘉乐  ▸ 你怎么还没来？\n陈嘉乐  ▸ 我已经等你七年了。'),title('','我已经等你七年了。'),'effect give @a blindness 4 0 true')
+when(16,65,title('AMERICAN FLAVOR','爱只在 300ms 后作数'),'kill @e[tag=af_mail]')
+
+use(16,say('阿桑  /  我练七年爵士就为泡妞。她去年结婚，我吹的进行曲。\n她问我以后还吹吗？我想了半天，说周四还得排练。\n你朋友也有个周四。来，替他接下半句。'),go(17),cmd('play'))
+use(17,cmd('play'))
+fn('play',set('#t',0),set('#code',0),say('看舞台上方的灯。等提示后按顺序踩三块彩砖，也可以按 T 选择。'))
+let jam=menu('夜班三重奏  /  按 T 接拍',[['蓝',41],['红',42],['金',43]])
+;[2,1,3].forEach((n,i)=>{
+when(17,10+i*24,title(['','蓝','红','金'][n],['','低灯','侧灯','顶灯'][n]),'setblock '+[0,39,42,45][n]+' 68 9 '+['','blue','red','yellow'][n]+'_stained_glass',sound('block.note_block.hat',1))
+choice(17,40+n,'scoreboard players operation #prev af = #code af','execute unless score #prev af matches '+i+' run function af:play',iff('#prev',i,iff('#t','80..',cmd('beat/'+i))))
+fn('beat/'+i,'scoreboard players add @s af_help 1',inc('#code'),sound('block.note_block.snare'),i==2?[say('阿桑  /  那年他天天在这儿等跨洋电话。拿我的夜班工牌去对街，记得说「冷链不解冻」。'),go(18)]:jam)
+})
+when(17,80,[39,42,45].map(x=>'setblock '+x+' 68 9 shroomlight'),jam.replace('@s','@a'))
+use(18,menu('夏  /  美国风味人研究所。深夜送货？口令。',[['趁热吃',45],['冷链不解冻',46],['我有学生证',47]]))
+for(let n of [45,47])choice(18,n,say('夏  /  你工牌拿反了。读读背面。','@s'))
+choice(18,46,say('夏  /  我们把想家的味道封进蚝壳，过海关不算液体。\n有一批样本每隔三百毫秒就敲一下。谁也不敢开。去问码头。'),go(19))
+use(19,say('小周  /  你朋友最爱吃生蚝？他从没动过。每年续一次寄存费。\n账单 07   付款人 陈嘉乐   收件人 陈嘉乐   备注「别让他知道我退学了」。'),go(20),cmd('use/20'))
+use(20,menu('哪只是活的？只有活壳能把录音带进考场。',[['敲了没动静',51],['一碰就合拢',52],['已经裹了面包糠',53]]))
+for(let n of [51,53])choice(20,n,say('小周  /  这是午餐。午餐没法作证。','@s'))
+choice(20,52,sound('block.conduit.activate'),say('壳里传来键盘声。「我在天津办退学那天，没敢跟他们说。就说美国网不好。」'),go(21))
+use(21,say('值班员  /  你是第七个今天来报到的同一个人。\n七年前，实验允许一个人把一句话反复送到未来，直到有人回信。你拿的录取通知，是他的退学申请背面。'),go(22),cmd('use/22'))
+use(22,menu('最后一道题  /  谁申请了重连？',[['我',55],['陈嘉乐',56],['招生办',57]]))
+for(let n of [55,57])choice(22,n,say('值班员  /  收件人可以写错，扣款人不会。','@s'))
+choice(22,56,say('值班员  /  对。你今天点的三次重连，唤醒了七年的重试。去车站把回声带回来。'),go(23))
+use(23,go(24),set('#life',3),set('#round',0),title('跨洋延迟','脚下红线会在倒数结束后放电，横移到另一侧'), 'tp @a 66.5 64 26.5 180 25',sound('block.beacon.activate'),'clone 60 63 24 72 63 29 60 40 24 replace')
+const resetRoad='clone 60 40 24 72 40 29 60 63 24 replace'
+fn('fail',resetRoad,go(23),title('连接中断','右键站牌再试，记忆已保留'))
+fn('win',resetRoad,go(25),title('信号已接通','路灯下有第五把椅子。'),say('陈嘉乐  /  那天我们只有四把椅子。第五个没来的人是我。\n你到了美国，我才敢按下发送。'),inc('#trust'))
+fn('hit',sound('entity.lightning_bolt.impact'),'scoreboard players remove #life af 1',say('信号受损！观察脚下，离开红色范围。','@a','red'))
+for(let [r,l] of [true,false,false,true,false,true].entries()){
+ let a=l?60:66,b=l?66:72
+ fn('warn/'+r,'fill '+a+' 63 24 '+b+' 63 29 red_concrete',title(l?'→  向东':'←  向西',r<3?'延迟 2 秒':'二阶段 · 延迟 1 秒'),sound('block.beacon.power_select'))
+ fn('strike/'+r,'particle minecraft:electric_spark '+((a+b)/2+.5)+' 64.4 27 2 0.2 2 0.25 140 force','execute if entity @a[x='+a+',y=62,z=24,dx=6,dy=6,dz=5] run function af:hit',resetRoad,inc('#round'),set('#t',0),iff('#life','..0',cmd('fail')),at(24,iff('#round',6,cmd('win'))))
+ live.push(at(24,iff('#round',r,iff('#t',r<3?45:28,cmd('warn/'+r)))),at(24,iff('#round',r,iff('#t',r<3?85:48,cmd('strike/'+r)))))
+}
+live.push(at(24,'execute as @a unless entity @s[x=60,y=63,z=24,dx=12,dy=4,dz=5] run tp @s 66.5 64 26.5 180 25'))
+use(25,menu('缓存只能留一张。你要记得什么？',[['赢下来的那一局',61],['输完后一起吃的泡面',62]]))
+for(let n of [61,62])choice(25,n,set('#memory',n),n==62?inc('#trust'):null,say(n==61?'截图里你俩并肩站着。时间一栏空了。':'你忘了谁赢的。还记得他不吃葱。'),go(26),'scoreboard players set @a af_vote 0')
+use(26,set('#voting',1),menu('陈嘉乐  /  现在有空吗？  全队过半通过，平票可改。',[['开一局',63],['先听你说',64]],'@a'))
+for(let n of [63,64])choice(26,n,iff('#voting',1,'scoreboard players set @s af_vote '+n),say('已记录。大家到电脑前表决，可以改票。'))
+fn('tally',set('#votes',0),'execute as @a[scores={af_vote=63}] run scoreboard players add #votes af 1','execute as @a[scores={af_vote=64}] run scoreboard players remove #votes af 1','execute unless entity @a[scores={af_vote=0}] unless score #votes af matches 0 run function af:ending')
+live.push(at(26,iff('#voting',1,cmd('tally'))))
+fn('ending',go(27),title('连接成功','当前延迟：30ms。'),sound('block.beacon.activate'),cmd('reply'),'time set 23200')
+fn('reply',iff('#votes','1..',say('我  /  开一局？\n陈嘉乐  /  我早卸了。等我下回来。\n下载还剩四小时。这回你没挂电话。')),iff('#votes','..-1',say('我  /  不急，先说说那天吧。\n耳机那头传来撕开调料包的声音。\n陈嘉乐  /  那你等会儿，我从头讲。')),iff('#trust','3..',say('我  /  葱包别放。\n他在那头笑了好一会儿。')),say('七年前的消息终于有了已读标记。\n到了没？上号，五缺一。\n我  /  到了。你呢？'))
+
+
+// The hollow below the old ferry pier
+function annex(set,fill,sign){
+ for(let x=60;x<=71;x++)for(let z=51;z<=60;z++){
+  set(x,54,z,(x+2*z)%5?'prismarine':'dark_prismarine')
+  if((x===60||x===71)&&z%3===0){fill(x,55,z,x,58,z,'prismarine_bricks');set(x,59,z,'sea_lantern')}
+ }
+ for(let x of [63,68]){
+  fill(x,55,55,x,59,55,'cut_copper')
+  set(x,57,55,'sea_lantern')
+ }
+ fill(63,60,55,68,60,55,'dark_prismarine')
+ for(let z=51;z<=58;z++)set(65,54,z,z%2?'sea_lantern':'oxidized_copper')
+ set(65,55,58,'gold_block')
+ for(let x of [27,31])set(x,63,15,'light_blue_glazed_terracotta')
+ sign(29,64,15,0,['双机结账','踩亮两侧蓝砖','断电后剩余 6 秒','单人可依次踩'])
+}
+
+functions.props.push('summon interaction 65.5 56 58.5 {Tags:["af_prop","af_pearl"],width:1.8f,height:1.8f,response:1b}',
+ 'summon item_display 65.5 56.75 58.5 {Tags:["af_prop"],billboard:"center",item_display:"fixed",item:{id:"minecraft:nautilus_shell",Count:1b,tag:{CustomModelData:327}}}')
+fn('dive',say('小周  /  丢的会员卡？从栈桥末端下潜，沿海底灯穿过铜拱门，右键发光台上的蚝。氧气不够就用手机脱困。','@s'),set('#dive',1),'effect give @a night_vision 45 0 true','effect give @a water_breathing 25 0 true')
+fn('pearl',set('#dive',2),sound('block.conduit.activate'),say('金台上有张会员卡。背面刻着「五缺一网吧，双机结账」。到爵士吧西边的旧网吧，六秒内踩亮两块蓝砖。'),'tp @s 65.5 64 47.5 180 0')
+fn('cache',set('#dive',3),inc('#trust'),sound('block.amethyst_block.chime'),say('旧网吧的语音缓存  /  「嘉乐，你每次都说五缺一，可群里一共就咱俩啊。」\n「我说想你了，你肯来吗？」\n录音到这里断了。'),title('两人包夜','那晚的收银条只收了一台机的钱。'))
+fn('pads',...[27,31].map(x=>[
+'execute if score #pad'+x+' af matches 1.. run scoreboard players remove #pad'+x+' af 1',
+'execute if entity @a[x='+x+',y=64,z=15,dx=0,dy=1,dz=0] run scoreboard players set #pad'+x+' af 120',
+iff('#pad'+x,'1..','particle minecraft:happy_villager '+(x+.5)+' 64.4 15.5 0.2 0.1 0.2 0 2')]),
+iff('#pad27','1..',iff('#pad31','1..',cmd('cache'))))
+live.push(iff('#dive',2,cmd('pads')),iff('#dive',1,'particle minecraft:bubble 65.5 57 58.5 0.5 0.5 0.5 0.1 8'))
+functions['click/pier'].push(iff('#old','20..',menu('小周  /  另外还有一桩小事。',[['找回会员卡',71]])))
+pick.push('execute if score @s af_pick matches 71 if score #q af matches 20.. if entity '+dist('pier',6)+' unless score #dive af matches 2.. run function af:dive')
+functions.messages.push(iff('#dive',1,say('支线  /  从栈桥尽头潜入海底，沿灯带穿过拱门，取回会员卡。','@s')),iff('#dive',2,say('支线  /  旧网吧两块蓝砖，六秒内同时点亮。','@s')),iff('#dive',3,say('旧语音  /  我说想你了，你肯来吗？','@s')))
+functions.reply.push(iff('#dive',3,say('我  /  嘉乐，刚才那个问题，我肯。')))
+functions['use/19'].push(menu('看过桥头的寻物启事吗？',[['潜水寻找会员卡',71]]))
+functions['use/0']=[iff('#ready',1,cmd('first'))]
+functions['use/15']=[say('按 1，对空气右键查看嘉乐的消息。','@s')]
+functions['step/17'].push('kill @e[tag=af_mail]')
+functions['step/24'].push('bossbar remove af:signal','bossbar add af:signal {"text":"跨洋延迟  /  剩余信号"}','bossbar set af:signal max 3','bossbar set af:signal color blue','bossbar set af:signal style notched_6')
+live.push(at(24,'bossbar set af:signal players @a'),at(24,'execute store result bossbar af:signal value run scoreboard players get #life af'))
+for(let k of ['fail','win'])functions[k].push('bossbar remove af:signal')
+for(let [i,label] of ['▣ 国服登录','327 ms  ▸ 重新连接','999 ms  ▸ 校园专线','9999 ms  × 已拒绝'].entries()){
+ let id=8+i
+ functions['step/'+id].push('kill @e[tag=af_screen]',`summon text_display 66.5 65.5 10.01 {Tags:["af_screen"],alignment:"center",billboard:"fixed",background:-14601907,text:'${J(txt("潮汐 OS     15:27\\n"+label,i===3?'red':'aqua'))}'}`)
+ if(i<3)functions['use/'+id].push('execute if predicate af:sneaking run function af:option/'+(21+i))
+}
+functions['step/12'].push('kill @e[tag=af_screen]')
+functions['step/8'].push(say('按 T 点击选项，或潜行右键电脑确认当前操作。'))
+functions['step/27'].push(`summon text_display 66.5 65.5 10.01 {Tags:["af_screen"],alignment:"center",background:-14601907,text:'${J(txt("连接成功。\\n当前延迟：30ms。"))}'}`)
+
+// Floating broken packet above the waterfront, two drifting halves
+const half=(side,y,block)=>'summon block_display 66.5 '+y+' 23.5 {Tags:["af_loss","af_'+side+'"],block_state:{Name:"minecraft:'+block+'"},transformation:{translation:[-1.0f,0f,-1.0f],scale:[2.0f,0.8f,2.0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}'
+functions['step/24'].push(half('low',66,'crying_obsidian'),half('high',67.4,'crying_obsidian'),half('core',66.8,'ochre_froglight'))
+for(let i=0;i<6;i++){
+ let x=[69,63,63,69,63,69][i]
+ functions['warn/'+i].push('tp @e[tag=af_high] '+x+'.5 67.4 23.5','tp @e[tag=af_low] '+(132-x)+'.5 66 23.5','particle minecraft:reverse_portal 66.5 67 23.5 1 1 1 0.08 80 force')
+ functions['strike/'+i].unshift('tp @e[tag=af_high] 66.5 67.4 23.5','tp @e[tag=af_low] 66.5 66 23.5')
+}
+for(let name of ['fail','win'])functions[name].push('kill @e[tag=af_loss]')
+functions['step/25'].push('particle minecraft:portal 66.5 67 23.5 1 1 1 1 250 force')
+
+functions.join.push('spawnpoint @s 0 64 0')
+functions['use/27']=[cmd('reply')]
+
+functions['step/6'].push(say('按 9 查看城市地图。用 F 换到副手可随身查看。'))
+fn('interact','execute if entity @s[tag=af_pearl] if score #dive af matches 1 on target at @s run function af:pearl',keys.map(k=>'execute if entity @s[tag=af_'+k+'] on target at @s run function af:click/'+k),'data remove entity @s interaction')
+live.push('execute as @e[type=interaction,tag=af_prop] if data entity @s interaction run function af:interact')
+require('./touch.cjs')({functions,live,fn,iff,at,cmd,set,say,J,txt})
+require('./music.cjs')({functions,live,pick,fn,cmd,menu,say,when})
+require('./entry.cjs')({functions,pick,fn,cmd,menu,say})
+require('./story4.cjs')({F:functions,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})
+fn('live',live)
+fn('pick',pick)
+for(const k in functions)functions[k]=functions[k].flat(Infinity).filter(Boolean);for(let [name,lines] of Object.entries(functions)){
+ for(let l of lines)for(let [,ref] of l.matchAll(/function af:([a-z0-9_/]+)/g))if(!functions[ref])throw Error(name+' -> '+ref)
+ write(data+'af/functions/'+name+'.mcfunction',lines.join('\n')+'\n')
+}
+const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
+write('build/Locations.json',P)
+if(fs.existsSync('art.cjs'))require('./art.cjs')(dir)
+console.log('Functions',Object.keys(functions).length)
+
+if(!process.argv.includes('--package-only'))require('./check.cjs')(P,Q,functions,get)
+
