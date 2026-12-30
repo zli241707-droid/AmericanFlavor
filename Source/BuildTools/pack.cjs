@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),art=require('./art.cjs'),zip=art.zip
 process.chdir(__dirname)
-const root=process.argv[2]||'../../outputs/NoShow',version='4.0.0-preview.3',name='American Flavor - No Show 4 R3',dest=(f,b)=>{let file=path.join(root,f);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,b)}
+const root=process.argv[2]||'../../outputs/NoShow5',version='5.0.0-alpha.1',name='American Flavor - No Show 5 A1',dest=(f,b)=>{let file=path.join(root,f);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,b)}
 function tree(dir,base=''){
  const files={}
  for(let rel of fs.readdirSync(dir,{recursive:true}).sort()){
@@ -11,12 +11,12 @@ function tree(dir,base=''){
 }
 const dir='build/AmericanFlavor'
 if(fs.existsSync(dir+'/session.lock'))throw Error('never package played saves')
-const w=tree(dir,'NoShow4/'),over=tree(dir,'overrides/saves/NoShow4/')
+const w=tree(dir,'NoShow5/'),over=tree(dir,'overrides/saves/NoShow5/')
 dest('Client/AmericanFlavor-PCL.zip',zip({'overrides/PCL/Setup.ini':Buffer.from('VersionArgumentIndie:1\r\nVersionArgumentIndieV2:True\r\n'),'mcbbs.packmeta':{name,version,addons:[{id:'game',version:'1.20.1'}],files:[]},'manifest.json':{minecraft:{version:'1.20.1',modLoaders:[]},manifestType:'minecraftModpack',manifestVersion:1,name,author:'American Flavor',version,files:[],overrides:'overrides'},...over}))
 dest('Client/AmericanFlavor.mrpack',zip({'modrinth.index.json':{formatVersion:1,game:'minecraft',versionId:version,name,summary:'潮汐港 • Java Edition',files:[],dependencies:{minecraft:'1.20.1'}},...over}))
 dest('World/AmericanFlavor-World.zip',zip(w))
 for(let n of ['Locations.json','WorldMap.png'])dest('World/'+n,fs.readFileSync('build/'+n))
-const bat=Buffer.from('@echo off\r\ncd /d "%~dp0"\r\nif not exist NoShow4\\level.dat (echo Extract ServerPack.zip into a new folder first. & pause & exit /b 1)\r\npowershell.exe -NoProfile -File "%~dp0Bootstrap.ps1"\r\nif errorlevel 1 pause\r\n')
+const bat=Buffer.from('@echo off\r\ncd /d "%~dp0"\r\nif not exist NoShow5\\level.dat (echo Extract ServerPack.zip into a new folder first. & pause & exit /b 1)\r\npowershell.exe -NoProfile -File "%~dp0Bootstrap.ps1"\r\nif errorlevel 1 pause\r\n')
 const boot=Buffer.from(`$ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $expected='84194a2f286ef7c14ed7ce0090dba59902951553'
@@ -32,24 +32,24 @@ if (!(Select-String -Path eula.txt -Pattern '^eula=true$' -Quiet)) {
 java -Xms1G -Xmx3G -jar server.jar nogui
 exit $LASTEXITCODE
 `.replaceAll('\n','\r\n'))
-const properties=Buffer.from('level-name=NoShow4\ngamemode=adventure\nforce-gamemode=true\ndifficulty=peaceful\nonline-mode=true\nspawn-protection=0\nmax-players=8\npvp=false\nview-distance=10\nsimulation-distance=8\nmotd=American Flavor No Show 4 R3\nwhite-list=true\nenforce-whitelist=true\n')
+const properties=Buffer.from('level-name=NoShow5\ngamemode=adventure\nforce-gamemode=true\ndifficulty=peaceful\nonline-mode=true\nspawn-protection=0\nmax-players=8\npvp=false\nview-distance=10\nsimulation-distance=8\nmotd=American Flavor No Show 5 A1\nwhite-list=true\nenforce-whitelist=true\n')
 dest('Server/StartServer.bat',bat)
-dest('Server/ServerPack.zip',zip({...w,'StartServer.bat':bat,'Bootstrap.ps1':boot,'server.properties':properties,'Harbor.zip':w['NoShow4/resources.zip']}))
-dest('Client/Harbor.zip',w['NoShow4/resources.zip'])
-for(let file of ['build','story4','restaurant','life','touch','music','entry','art','world','save','check','story','pack'])dest('Source/BuildTools/'+file+'.cjs',fs.readFileSync(file+'.cjs'))
+dest('Server/ServerPack.zip',zip({...w,'StartServer.bat':bat,'Bootstrap.ps1':boot,'server.properties':properties,'Harbor.zip':w['NoShow5/resources.zip']}))
+dest('Client/Harbor.zip',w['NoShow5/resources.zip'])
+for(let file of ['build','story4','restaurant','life','night','touch','music','entry','art','world','save','check','story','pack'])dest('Source/BuildTools/'+file+'.cjs',fs.readFileSync(file+'.cjs'))
 for(let [k,b] of Object.entries(tree('audio')))dest('Source/BuildTools/audio/'+k,b)
 dest('Source/BuildTools/theme.py',fs.readFileSync('theme.py'))
 dest('Source/Quests/route.json',JSON.stringify(require('./story.cjs').quests,null,2))
-dest('Source/Assets/Harbor.zip',w['NoShow4/resources.zip'])
+dest('Source/Assets/Harbor.zip',w['NoShow5/resources.zip'])
 dest('Source/Assets/Items.png',art('preview').preview())
 dest('Source/Structures/world.cjs',fs.readFileSync('world.cjs'))
 dest('Source/Mods/README.md','此构建使用原版数据包与资源包，无需加载器。')
 dest('Source/Scripts/af.zip',zip(tree(dir+'/datapacks/af/')))
 for(let n of ['Parse.java','Smoke.java','parse.ps1','smoke.ps1','regression.ps1'])dest('Source/BuildTools/qa/'+n,fs.readFileSync('qa/'+n))
-for(let n of ['official','duo','solo'])dest('Tests/'+n+'.txt',fs.readFileSync('qa/'+n+'.txt','utf8').replaceAll(process.cwd(),'WORK').replaceAll('00000','user'))
+for(let n of ['official','duo','solo'])dest('Tests/'+n+'.txt',fs.readFileSync('qa/'+n+'.txt','utf8').replaceAll(process.cwd(),'WORK'))
 dest('Tests/checks.txt',fs.readFileSync('build/checks.txt'))
 const files=tree(root)
 const sum=b=>crypto.createHash('sha256').update(b).digest('hex')
 dest('SHA256.txt',Object.entries(files).filter(([k])=>k!=='SHA256.txt').map(([k,b])=>sum(b)+'  '+k).join('\n'))
-fs.writeFileSync(path.join(path.dirname(root),'NoShow-4-preview.zip'),zip(tree(root,'AmericanFlavor/')))
+fs.writeFileSync(path.join(path.dirname(root),'NoShow-5-alpha.zip'),zip(tree(root,'AmericanFlavor/')))
 

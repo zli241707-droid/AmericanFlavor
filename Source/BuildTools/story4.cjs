@@ -152,4 +152,5 @@ F['use/7'].push(line('风味人','美国风味人，怎么在美国打不了国�
 require('./life.cjs')({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,txt,unlock,sound,dist})
 F.map.push(menu('出租车   /   已到站后可用',[['曹记',150],['钟楼',151]]))
 for(let [id,d] of [[150,'21.5 64 33.5 0 0'],[151,'85.5 64 19.5 180 0']])action(id,'if score #old af matches 6.. unless score #old af matches 24','tp @s '+d)
+require('./night.cjs')({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,txt,unlock,sound,dist,pick,title})
 }

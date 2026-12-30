@@ -1,9 +1,9 @@
 {
-  "version": "4.0-R3-preview",
+  "version": "5.0-A1-preview",
   "files": [
-    "run-parse-56ff3772.txt",
-    "run-solo-e7c7eecf.txt",
-    "run-duo-033f1827.txt"
+    "run-parse-03efc5a2.txt",
+    "run-solo-0a378bbe.txt",
+    "run-duo-2b6e5267.txt"
   ],
   "embedded": true,
   "normalClear": false,

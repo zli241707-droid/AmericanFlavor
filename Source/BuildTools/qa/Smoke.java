@@ -76,6 +76,18 @@ public class Smoke extends Parse {
   if(((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("stop");
   pick(a,81);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("manual");
   pick(a,82);if(!solo)pick(b,83);
+  check(16);
+  int timer=score("#clock");pick(a,401);tick(5);click(a,"boot");click(a,"invoice");click(b,"birthday");click(a,"boot");click(b,"bluekey");phone(a);pick(a,411);pick(a,401);click(a,"redkey");click(b,"recording");pick(b,solo?420:421);
+  if(score("#done1")!=1||timer-score("#clock")>12)throw new AssertionError("arcade "+score("#phase"));
+  pick(a,402);click(a,"exhibit2");click(b,"exhibit0");click(a,"exhibit1");click(b,"exhibit2");click(a,"examcopy");click(a,"ink");pick(a,solo?422:423);
+  if(score("#done2")!=1)throw new AssertionError("museum");
+  pick(a,403);click(a,"valve0");click(b,"valve1");click(a,"thermo");click(b,"valve0");click(a,"valve2");click(a,"thermo");click(b,"crate");pick(b,425);
+  if(score("#done3")!=1)throw new AssertionError("cold storage");
+  pick(a,404);click(a,"uniform");
+  cls("bfj").getMethod("e",double.class,double.class,double.class).invoke(a,40.5,40.0,28.5);tick(3);
+  if((double)call(a,"dt")<32)throw new AssertionError("alarm");
+  click(b,"badge");click(a,"parcel");pick(a,solo?426:427);
+  if(score("#done4")!=1)throw new AssertionError("airport");System.out.println("Four night episodes PASS");
   check(16);pick(a,102);if(!solo){pick(a,110);pick(a,114);}click(a,"wan");pick(a,3);pick(a,208);pick(a,121);pick(a,120);tick(95);click(a,"wan");pick(a,solo?123:127);pick(a,131);move(a,82.5,14.5);tick(3);move(a,86.5,14.5);tick(3);click(a,"wan");pick(a,solo?132:134);click(a,"cook");pick(a,140);pick(a,143);tick(55);click(a,"cook");click(a,"table");if(score("#cash")!=100)throw new AssertionError("shift "+score("#sub"));if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
   if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
   click(a,"club");tick(140);
