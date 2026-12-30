@@ -125,6 +125,5 @@ F['night/train'].unshift(stage(6,unlock('tour','广州有巡演')))
 F['tap/549'].push(unlock('magnet','杭州有引力'),unlock('july','七月底一定见'))
 F['tap/550'].push(iff('#debt','1..',unlock('later','以后慢慢还')))
 F['tap/546'].push(unlock('again','北海道复活赛'))
+require('./journey.cjs')({F,fn,live,cmd,action,choose,on,stage,advance,inc,set,iff,at,menu,say,line,title,unlock,sound,J,txt,score,dist,files,beers,mac,sub})
 }
-
-

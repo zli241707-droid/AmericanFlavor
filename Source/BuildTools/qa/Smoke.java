@@ -65,7 +65,7 @@ public class Smoke extends Parse {
   pick(b,64);check(0);
   phone(a);pick(a,100);tick(180);check(1);click(a,"customs");pick(a,solo?10:15);check(2);
   click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
-  click(a,"door");check(7);click(a,"pc");check(8);pick(a,500);pick(a,501);pick(a,520);pick(a,21);pick(a,22);pick(a,23);check(11);
+  click(a,"door");check(7);click(a,"pc");check(8);pick(a,500);pick(a,501);pick(a,520);pick(a,566);pick(a,564);pick(a,571);pick(a,565);pick(a,572);pick(a,21);pick(a,22);pick(a,23);check(11);
   click(a,"lamp");click(b,"photo");check(13);click(a,"box");
   pick(a,32);check(13);if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);click(a,"wire30");}else{pick(a,31);pick(a,32);pick(a,30);}check(14);
   click(a,"door");phone(b);System.out.println("NIGHT="+score("#night")+" trip="+score("#trip"));check(16);
@@ -88,16 +88,29 @@ public class Smoke extends Parse {
   if((double)call(a,"dt")<32)throw new AssertionError("alarm");
   click(b,"badge");click(a,"parcel");pick(a,solo?426:427);
   if(score("#done4")!=1)throw new AssertionError("airport");System.out.println("Four night episodes PASS");
-  pick(a,405);click(a,"passport");if(score("#atwice")!=1)throw new AssertionError("passport");click(b,"paper");if(solo){tick(805);if(score("#phase")!=1)throw new AssertionError("deadline");click(a,"paper");}click(a,"visa");pick(a,solo?540:541);if(solo)click(a,"copier");
+  pick(a,405);click(a,"passport");if(score("#atwice")!=1)throw new AssertionError("passport");click(b,"paper");if(solo){tick(1110);if(score("#phase")!=1)throw new AssertionError("deadline");click(a,"paper");}click(a,"visa");pick(a,solo?540:541);if(solo)click(a,"copier");
   for(int i=0;i<3;i++)click(a,"stop5"+i);
   if(score("#night")!=6)throw new AssertionError("visa "+score("#phase"));
   if(solo)tick(965);
-  click(a,"hotel");pick(a,solo?544:545);click(a,"onsen");click(a,"mart");pick(a,solo?547:546);
-  click(a,"gift");click(b,"beer2");click(a,"fridge");for(int i=0;i<3;i++)click(a,"jazz"+i);click(a,"train");pick(a,solo?548:549);if(!solo)tick(310);
+  click(a,"hotel");pick(a,solo?544:545);click(a,"onsen");click(a,"mart");pick(a,solo?587:589);pick(a,solo?547:546);
+  click(a,"gift");for(int j=0;j<7;j++)click(b,"beer"+j);click(a,"beer2");if(score("#stocked")!=7)throw new AssertionError("fridge");click(a,"fridge");for(int i=0;i<3;i++)click(a,"jazz"+i);click(a,"train");pick(a,solo?548:549);if(!solo){
+    Object car=null;
+    for(Object e:(Iterable<?>)call(level,"y"))if(((Set<?>)call(e,"ag")).contains("runway")&&(double)call(e,"dp")<29){car=e;break;}
+    if(car==null)throw new AssertionError("missing boat");
+    for(double[] pos:new double[][]{{30,19},{50,34},{37,49}}){
+      cls("bfj").getMethod("e",double.class,double.class,double.class).invoke(car,pos[0],27.0,pos[1]);tick(2);
+    }
+    if(score("#cp")!=3)throw new AssertionError("gates "+score("#cp"));
+    System.out.println("Mounted gates PASS");
+  }
   if(score("#night")!=8)throw new AssertionError("train "+score("#phase"));
   click(a,"bank");pick(a,solo?551:550);click(b,"chatlog");pick(b,solo?553:552);pick(b,solo?552:553);
-  for(int i=0;i<3;i++)click(a,"stop8"+i);
-  click(a,"lastcall");pick(a,solo?555:554);if(solo){click(a,"bag51");click(a,"seat51");tick(165);if(score("#winter")!=1)throw new AssertionError("december");}
+  click(a,"stop80");pick(a,solo?590:591);click(a,"stop81");pick(a,solo?592:593);click(a,"stop82");pick(a,594);
+  if(score("#phase")!=3)throw new AssertionError("route reject");
+  click(a,"stop80");pick(a,591);click(b,"stop81");pick(b,592);click(a,"stop82");pick(a,594);
+  if(score("#phase")!=6)throw new AssertionError("route solve");
+  System.out.println("Travel budget PASS");
+  click(a,"lastcall");pick(a,solo?555:554);if(solo){click(a,"bag51");click(a,"seat51");tick(640);if(score("#winter")!=1)throw new AssertionError("december");}
   if(score("#trip")!=9||score("#stress")!=1||score("#loan")!=(solo?0:180))throw new AssertionError("snow");
   if(!solo){pick(a,531);pick(a,531);pick(a,531);if(score("#inflation")!=3)throw new AssertionError("inflation");}System.out.println("Hokkaido PASS");check(16);pick(a,102);if(!solo){pick(a,110);pick(a,114);}click(a,"wan");pick(a,3);pick(a,208);pick(a,121);pick(a,120);tick(95);click(a,"wan");pick(a,solo?123:127);pick(a,131);move(a,82.5,14.5);tick(3);move(a,86.5,14.5);tick(3);click(a,"wan");pick(a,solo?132:134);click(a,"cook");pick(a,140);pick(a,143);tick(55);click(a,"cook");click(a,"table");if(score("#cash")!=100)throw new AssertionError("shift "+score("#sub"));if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
   if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
