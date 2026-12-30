@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict')
+module.exports=(get,F,ok)=>{
+ function trace(start,pass,goals){
+  let queue=[start],seen=new Set([start.join()])
+  for(const [x,z] of queue)for(let [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   let p=[x+u,z+v],id=p.join()
+   if(!seen.has(id)&&pass(...p)){queue.push(p);seen.add(id)}
+  }
+  for(let [x,z] of goals)assert([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>seen.has([x+dx,z+dz].join())), 'blocked '+x+' '+z)
+ }
+ const walk=(x,z)=>x>=-10&&x<=92&&z>=-9&&z<=43&&get(x,8,z)!=='air'&&[9,10].every(y=>/^(air|.*carpet|.*sign)/.test(get(x,y,z)))
+ trace([3,11],walk,[[-2,7],[3,7],[8,7],[11,12]])
+ trace([62,15],walk,[[67,2],[83,3],[73,25],[69,31],[73,31],[77,31]])
+ for(let z=12;z<=19;z++)for(let x=17;x<59;x++){
+  assert(get(x,9,z).includes('powered_rail')&&get(x,8,z)==='redstone_block'&&get(x,10,z)==='air','track '+x+','+z)
+ }
+ ok('北环车站、雪村、火种、寄存处、过桥及复奏区步行连通。八条车道逐格核对供电和头部净空。')
+ const swim=(x,z)=>x>1&&x<80&&z>0&&z<44&&[-30,-29].every(y=>get(x,y,z).startsWith('water'))
+ trace([6,22],swim,[[14,16],[21,22],[32,27],[36,22],[47,22],[50,22]])
+ trace([57,22],swim,[[58,16],[58,28],[66,22]])
+ assert.equal(get(54,-29,22),'blue_ice')
+ ok('明天号双格水道、各补氧点、冷柜及共鸣器可达。冰闸关闭时按两个独立舱段检测。')
+ const choices=new Set()
+ for(const c of F.pick){
+   const m=c.match(/@s af_pick matches (\d+) /)
+   if(!m||+m[1]<600)continue
+   assert(!choices.has(m[1]),'duplicate input '+m[1]);choices.add(m[1])
+ }
+ for(const n of [600,601,602,603,604,605])assert(F.pick.find(x=>x.includes('af_pick matches '+n+' ')).includes('#finished af matches 1'))
+ assert(F['again/604'].some(x=>x.includes('unless entity @a[scores={af_ok=0}]')))
+ const reset=F.nextweek.join('\n')
+ for(const k of ['#debt','#finished','#done3','#cargo','#slot','#winter','#voting','#trip'])assert(reset.includes('players reset '+k+' af'))
+ for(const k of ['#cycle','#scarf','#ahere','#stamp0'])assert(!reset.includes('players reset '+k+' af'))
+ ok('通关入口、重开许可、输入编号以及二周目进度重置和继承字段检查通过。')
+}

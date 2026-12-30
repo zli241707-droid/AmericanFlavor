@@ -11,6 +11,7 @@ module.exports=(P,Q,F,get)=>{
   assert(F['click/'+k]&&F.props.some(l=>l.includes('af_'+k+'"')))
  }
  ok('地图平面可达性 '+Object.keys(P).length+' 个地点，假设门已打开')
+ require('./audit.cjs')(get,F,ok)
  const goods=new Set(),seen=new Set(),need={3:'行李',4:'车票',6:'钥匙',12:'手电',13:'照片',16:'信封',18:'工牌',21:'生蚝'}
  const refs=l=>[...l.matchAll(/function af:([a-z0-9_/]+)/g)].map(m=>m[1])
  const graph=Object.fromEntries(Object.entries(F).map(([n,lines])=>[n,lines.flatMap(refs)]))

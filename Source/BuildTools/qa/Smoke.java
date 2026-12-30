@@ -60,12 +60,23 @@ public class Smoke extends Parse {
   board=call(srv,"aF"); level=call(srv,"D"); func=call(srv,"aA"); list=call(srv,"ac");
   tick(1);
   var a=join("PlayerA"); tick(2); var b=solo?a:join("PlayerB"); tick(198);
-  mode(a);mode(b);check(0);
+  for(int week=0;week<2;week++){
+  mode(a);mode(b);check(0);pick(a,603);pick(a,604);check(0);
   // A client can resend a stale prompt. This must never skip the story.
   pick(b,64);check(0);
   phone(a);pick(a,100);tick(180);check(1);click(a,"customs");pick(a,solo?10:15);check(2);
   click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
-  click(a,"door");check(7);click(a,"pc");check(8);pick(a,500);pick(a,501);pick(a,520);pick(a,566);pick(a,564);pick(a,571);pick(a,565);pick(a,572);pick(a,21);pick(a,22);pick(a,23);check(11);
+  click(a,"door");check(7);click(a,"pc");check(8);pick(a,630);
+  if(week==0&&score("#night")!=0)throw new AssertionError("room gate");
+  if(week==1){
+    if(score("#night")!=11)throw new AssertionError("room entry");
+    click(a,"diff2");if(score("#copyroom")!=0)throw new AssertionError("incorrect match");
+    for(int j=0;j<3;j++){click(a,"diff"+((j+(solo?0:1))%3));tick(26);
+     if(j==0){pick(a,411);click(a,"pc");pick(a,630);}
+    }
+    if(score("#night")!=0||score("#proof")!=1)throw new AssertionError("backup");
+    click(a,"pc");System.out.println("Apartment loop and resume PASS");
+  }pick(a,500);pick(a,501);pick(a,520);pick(a,566);pick(a,564);pick(a,571);pick(a,565);pick(a,572);pick(a,21);pick(a,22);pick(a,23);check(11);
   click(a,"lamp");click(b,"photo");check(13);click(a,"box");
   pick(a,32);check(13);if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);click(a,"wire30");}else{pick(a,31);pick(a,32);pick(a,30);}check(14);
   click(a,"door");phone(b);System.out.println("NIGHT="+score("#night")+" trip="+score("#trip"));check(16);
@@ -127,6 +138,21 @@ public class Smoke extends Parse {
   move(a,27.5,15.5);tick(solo?20:1);move(b,31.5,15.5);tick(5);
   if(score("#dive")!=3||score("#trust")!=trust+1)throw new AssertionError("pads");
   System.out.println("Dive, pearl, two pads and one trust reward PASS");
+  if(week==0){
+    click(a,"pier");pick(a,620);if(score("#night")!=10)throw new AssertionError("ship");
+    click(a,"bulkhead");if(score("#cargo")!=0)throw new AssertionError("sequence");
+    click(b,"fuse");phone(a);pick(a,411);click(a,"pier");pick(a,620);if(score("#cargo")!=1)throw new AssertionError("dive checkpoint");
+    click(b,"manifest");click(a,"bulkhead");click(b,"chime0");if(score("#breach")!=0)throw new AssertionError("closed shell");
+    if(solo){
+      for(int m=0;m<3;m++){click(a,"chime1");tick(217-score("#wave"));}
+      if(score("#shield")!=3||score("#breach")!=0)throw new AssertionError("pressure");
+    }
+    int wage=score("#cash");
+    for(int ch=0;ch<3;ch++){tick(50);click(ch==1?b:a,"chime"+ch);}
+    click(a,"pier");pick(a,620);
+    if(score("#night")!=0||score("#killshell")!=1||score("#cash")!=wage+150)throw new AssertionError("cargo "+score("#cargo")+" breach="+score("#breach"));
+    System.out.println("Sunken hold, pressure and one-time reward PASS");
+  }
   click(a,"pier");pick(a,51);check(20);pick(a,52);click(a,"school");pick(a,56);check(23);
   pick(a,84);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("radio");
   if(!solo)pick(b,83);
@@ -154,12 +180,46 @@ public class Smoke extends Parse {
   System.out.println("Battle soundtrack trigger, mute, stop and retry PASS");
   click(a,"photo");pick(a,solo?62:61);check(25);
   click(a,"empty");pick(a,solo?153:152);check(26);
-  click(a,"pc");pick(a,63);
+  click(a,"pc");pick(a,solo&&week==1?64:63);
   if(!solo){check(26);click(b,"pc");pick(b,64);check(26);pick(a,64);}
   check(27);
   click(a,"table");tick(410);if(score("#finish")!=1||score("#ahere")!=1||score("#finished")!=1||score("#owed")!=(solo?0:300))throw new AssertionError("last scene");
   if(!((Set<?>)call(a,"ag")).contains("af_listening")||!((Set<?>)call(b,"ag")).contains("af_listening"))throw new AssertionError("ending music");
   System.out.println("Theme trigger states PASS");
+  if(week==1&&solo&&score("#stamp4")!=1)throw new AssertionError("third knock");
+  if(score("#cycle")!=week+1)throw new AssertionError("cycle");
+  if(week==0){
+    int oldcash=score("#cash");
+    click(a,"cook");pick(a,608);tick(105);pick(a,609);click(a,"table");click(a,"table");
+    if(score("#cash")!=oldcash+120)throw new AssertionError("post work");
+    click(a,"club");pick(a,610);tick(155);
+    for(int x:score("#level")==0?new int[]{42,40,44,42}:new int[]{44,42,44,40}){move(a,x+.5,x==42?16.5:14.5);tick(3);}
+    if(score("#cash")!=oldcash+300)throw new AssertionError("encore "+score("#note"));
+    pick(a,600);click(a,"turnstile");if(score("#leg")!=0)throw new AssertionError("closed");
+    click(a,"toggle0");click(b,"toggle1");click(b,"turnstile");tick(170);
+    if(score("#leg")!=2||score("#railPassed")!=1)throw new AssertionError("train");
+    click(a,"hearth");click(b,"parcelnorth");click(b,"drum");tick(300);
+    if(score("#duel")!=0||score("#northern")!=0)throw new AssertionError("timeout");
+    click(a,"drum");tick(155);
+    for(int x:new int[]{69,77,73,77,69,73}){
+      cls("bfj").getMethod("e",double.class,double.class,double.class).invoke(a,x+.5,9.0,31.5);tick(3);
+      if(score("#hit")==3&&x==73)tick(200);
+    }
+    if(score("#scarf")!=1||score("#cash")!=oldcash+480)throw new AssertionError("duel "+score("#hit")+" "+score("#meter"));
+    phone(a);pick(a,411);pick(a,601);pick(a,603);pick(b,605);pick(a,604);check(27);
+    if(!solo){
+      pick(a,603);pick(a,604);call(list,"c",b);tick(2);
+      if(score("#propose")!=0)throw new AssertionError("vote should cancel");
+      b=join("PlayerB");tick(4);
+    }
+    pick(a,603);pick(a,604);
+    if(!solo){check(27);pick(b,604);}
+    check(0); tick(198);
+    if(score("#cash")!=0||score("#debt")!=300||score("#done1")!=0||score("#scarf")!=1||score("#ahere")!=1||score("#finished")!=0)throw new AssertionError("inheritance");
+    System.out.println("Afterstory, real cart, encore, winter and restart PASS");
+  }
+  }
+  System.out.println("Two cycles PASS");
   System.out.println("Integration path PASS: "+(solo?"solo":"two embedded players"));
 
   call(srv,"t");

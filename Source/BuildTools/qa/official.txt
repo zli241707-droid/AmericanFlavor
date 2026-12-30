@@ -1,27 +1,27 @@
-[11:35:52] [main/INFO]: [STDOUT]: Parsed functions=851 commands=5942 errors=0
-[11:35:52] [main/INFO]: [STDOUT]: World data config=cnf[dataPacks=cma@658f4032, enabledFeatures=caw@98c4e4d1]
-[11:35:54] [main/INFO]: Loaded 7 recipes
-[11:35:54] [main/INFO]: Loaded 1271 advancements
-[11:35:54] [main/INFO]: [STDOUT]: WorldLoader af functions=851
-[11:35:54] [main/INFO]: [STDOUT]: load=[dn@27bf97b1]
-[11:35:54] [main/INFO]: [STDOUT]: tick=[dn@1ab6c468]
-[11:35:54] [main/INFO]: [STDOUT]: MapItemSavedData 327 round trip OK, banners=10
-[11:35:54] [main/INFO]: [STDOUT]: RegionFile chunks=70 decoded palettes=1680
-[11:35:54] [main/INFO]: [STDOUT]: grid x=0 z=0 from seat=0
-[11:35:54] [main/INFO]: [STDOUT]: grid x=0 z=14 from seat=16
-[11:35:54] [main/INFO]: [STDOUT]: grid x=8 z=18 from seat=26
-[11:35:54] [main/INFO]: [STDOUT]: grid x=16 z=18 from seat=34
-[11:35:54] [main/INFO]: [STDOUT]: grid x=20 z=26 from seat=46
-[11:35:54] [main/INFO]: [STDOUT]: grid x=66 z=26 from seat=92
-[11:35:54] [main/INFO]: [STDOUT]: grid x=66 z=18 from seat=94
-[11:35:54] [main/INFO]: [STDOUT]: grid x=66 z=10 from seat=112
-[11:35:54] [main/INFO]: [STDOUT]: grid x=61 z=12 from seat=115
-[11:35:54] [main/INFO]: [STDOUT]: grid x=71 z=12 from seat=105
-[11:35:54] [main/INFO]: [STDOUT]: grid x=61 z=16 from seat=119
-[11:35:54] [main/INFO]: [STDOUT]: grid x=42 z=12 from seat=76
-[11:35:54] [main/INFO]: [STDOUT]: grid x=43 z=38 from seat=81
-[11:35:54] [main/INFO]: [STDOUT]: grid x=65 z=41 from seat=106
-[11:35:54] [main/INFO]: [STDOUT]: grid x=85 z=10 from seat=121
-[11:35:54] [main/INFO]: [STDOUT]: grid x=24 z=41 from seat=67
-[11:35:54] [main/INFO]: [STDOUT]: grid x=21 z=39 from seat=62
-[11:35:54] [main/INFO]: [STDOUT]: grid x=83 z=12 from seat=117
+[12:44:44] [main/INFO]: [STDOUT]: Parsed functions=965 commands=6920 errors=0
+[12:44:44] [main/INFO]: [STDOUT]: World data config=cnf[dataPacks=cma@3235c60, enabledFeatures=caw@98c4e4d1]
+[12:44:46] [main/INFO]: Loaded 7 recipes
+[12:44:46] [main/INFO]: Loaded 1271 advancements
+[12:44:46] [main/INFO]: [STDOUT]: WorldLoader af functions=965
+[12:44:46] [main/INFO]: [STDOUT]: load=[dn@62f73fd9]
+[12:44:46] [main/INFO]: [STDOUT]: tick=[dn@392e2e29]
+[12:44:46] [main/INFO]: [STDOUT]: MapItemSavedData 327 round trip OK, banners=10
+[12:44:46] [main/INFO]: [STDOUT]: RegionFile chunks=70 decoded palettes=1680
+[12:44:46] [main/INFO]: [STDOUT]: grid x=0 z=0 from seat=0
+[12:44:46] [main/INFO]: [STDOUT]: grid x=0 z=14 from seat=16
+[12:44:46] [main/INFO]: [STDOUT]: grid x=8 z=18 from seat=26
+[12:44:46] [main/INFO]: [STDOUT]: grid x=16 z=18 from seat=34
+[12:44:46] [main/INFO]: [STDOUT]: grid x=20 z=26 from seat=46
+[12:44:46] [main/INFO]: [STDOUT]: grid x=66 z=26 from seat=92
+[12:44:46] [main/INFO]: [STDOUT]: grid x=66 z=18 from seat=94
+[12:44:46] [main/INFO]: [STDOUT]: grid x=66 z=10 from seat=112
+[12:44:46] [main/INFO]: [STDOUT]: grid x=61 z=12 from seat=115
+[12:44:46] [main/INFO]: [STDOUT]: grid x=71 z=12 from seat=105
+[12:44:46] [main/INFO]: [STDOUT]: grid x=61 z=16 from seat=119
+[12:44:46] [main/INFO]: [STDOUT]: grid x=42 z=12 from seat=76
+[12:44:46] [main/INFO]: [STDOUT]: grid x=43 z=38 from seat=81
+[12:44:46] [main/INFO]: [STDOUT]: grid x=65 z=41 from seat=106
+[12:44:46] [main/INFO]: [STDOUT]: grid x=85 z=10 from seat=121
+[12:44:46] [main/INFO]: [STDOUT]: grid x=24 z=41 from seat=67
+[12:44:46] [main/INFO]: [STDOUT]: grid x=21 z=39 from seat=62
+[12:44:46] [main/INFO]: [STDOUT]: grid x=83 z=12 from seat=117
