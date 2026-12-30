@@ -1,12 +1,9 @@
 {
-  "version": "5.2.0",
-  "files": [
-    "run-parse-9a0e362f.txt",
-    "run-solo-7958b427.txt",
-    "run-duo-9790acca.txt"
-  ],
-  "embedded": true,
-  "clientOpening": true,
+  "version": "5.3.0",
+  "files": [],
+  "embedded": false,
+  "tests": "skipped by request",
+  "clientOpening": false,
   "normalClear": false,
   "remoteTest": false
 }

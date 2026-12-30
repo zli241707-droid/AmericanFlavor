@@ -218,7 +218,7 @@ for(const k in functions)functions[k]=functions[k].flat(Infinity).filter(Boolean
  for(let l of lines)for(let [,ref] of l.matchAll(/function af:([a-z0-9_/]+)/g))if(!functions[ref])throw Error(name+' -> '+ref)
  write(data+'af/functions/'+name+'.mcfunction',lines.join('\n')+'\n')
 }
-const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);require('./north.cjs')(set,fill,sign);require('./wreck.cjs').build(set,fill);require('./memory.cjs').build(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
+const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);require('./north.cjs')(set,fill,sign);require('./wreck.cjs').build(set,fill);require('./memory.cjs').build(set,fill,sign);require('./tomorrow.cjs').build(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
 write('build/Locations.json',P)
 if(fs.existsSync('art.cjs'))require('./art.cjs')(dir)
 console.log('Functions',Object.keys(functions).length)

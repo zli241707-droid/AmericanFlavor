@@ -1,3 +1,3 @@
 # PROJECT_STATUS
 
-美国风味 · 北环末班车 5.2。源文件在 work/v4，运行 node work/v4/build.cjs 后用 ./work/v4/qa/regression.ps1 work/v4/build/AmericanFlavor all 回归，随后执行 publish.cjs 和 pack.cjs。使用 Node 24、JDK 17。
+美国风味 · 明天见 5.3。未测试。构建使用 node build.cjs --package-only，再执行 node publish.cjs 和 node pack.cjs。

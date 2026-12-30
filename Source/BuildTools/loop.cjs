@@ -165,6 +165,7 @@ F['time/0_56'].push(iff('#stamp0',1,say('曹子把一张没写完的转账单压
 F.join.push(iff('#scarf',1,'item replace entity @s armor.chest with leather_chestplate{display:{color:12855344},Unbreakable:1b}'))
 require('./wreck.cjs').events({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,opt,bar,count,dec})
 require('./memory.cjs').events({F,fn,live,cmd,opt,dist,at,iff,set,inc,say,menu,title,sound,bar})
+require('./tomorrow.cjs').events({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,dist,bar,count,dec,opt})
 const preserved=new Set(['#cycle','#scarf','#stamp0','#stamp1','#stamp2','#stamp3','#stamp4'])
 for(let [n,arr] of Object.entries(F))if(n.startsWith('award/'))for(let c of arr.flat(Infinity)){let m=String(c).match(/players set (#\w+)/);if(m)preserved.add(m[1])}
 const reset=new Set()
