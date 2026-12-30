@@ -78,7 +78,7 @@ live.push(at(5,'execute as @a at @s run tp @s ~0.125 64 26.5 165 0'))
 when(5,368,tele('stop'),go(6),'time set 12500')
 const door=open=>open?[cmd('entry/clear')]:['lower','upper'].map((half,i)=>'setblock 66 '+(64+i)+' 18 iron_door[half='+half+',facing=north,open=false]')
 use(6,door(true),sound('block.iron_door.open'),go(7))
-const desk=[menu('潮汐 OS   /   15:27     ▰▰▰\n我的电脑     回收站     一张没发出的照片',[['国服登录',21]]),menu('连接失败  /  327 ms',[['重新连接',22]]),menu('连接失败  /  999 ms',[['天津职业学院校园专线',23]])]
+const desk=[menu('macOS   /   15:27     ▰▰▰\nMacintosh HD   废纸篓     一张没发出的照片',[['国服登录',21]]),menu('连接失败  /  327 ms',[['重新连接',22]]),menu('连接失败  /  999 ms',[['天津职业学院校园专线',23]])]
 use(7,go(8),desk[0])
 desk.forEach((m,i)=>use(8+i,m))
 choice(8,21,title('327 ms','连接失败'),go(9),desk[1])
@@ -183,7 +183,7 @@ live.push(at(24,'bossbar set af:signal players @a'),at(24,'execute store result 
 for(let k of ['fail','win'])functions[k].push('bossbar remove af:signal')
 for(let [i,label] of ['▣ 国服登录','327 ms  ▸ 重新连接','999 ms  ▸ 校园专线','9999 ms  × 已拒绝'].entries()){
  let id=8+i
- functions['step/'+id].push('kill @e[tag=af_screen]',`summon text_display 66.5 65.5 10.01 {Tags:["af_screen"],alignment:"center",billboard:"fixed",background:-14601907,text:'${J(txt("潮汐 OS     15:27\\n"+label,i===3?'red':'aqua'))}'}`)
+ functions['step/'+id].push('kill @e[tag=af_screen]',`summon text_display 66.5 65.5 10.01 {Tags:["af_screen"],alignment:"center",billboard:"fixed",background:-14601907,text:'${J(txt("macOS     15:27\\n"+label,i===3?'red':'aqua'))}'}`)
  if(i<3)functions['use/'+id].push('execute if predicate af:sneaking run function af:option/'+(21+i))
 }
 functions['step/12'].push('kill @e[tag=af_screen]')

@@ -1,341 +1,438 @@
-[09:23:45] [main/INFO]: Loaded 7 recipes
-[09:23:45] [main/INFO]: Loaded 1272 advancements
-[09:23:46] [main/INFO]: Preparing start region for dimension minecraft:overworld
-[09:23:46] [main/INFO]: Preparing spawn area: 0%
-[09:23:46] [Worker-Main-19/INFO]: Preparing spawn area: 6%
-[09:23:47] [Worker-Main-12/INFO]: Preparing spawn area: 53%
-[09:23:47] [main/INFO]: Time elapsed: 1205 ms
-[09:23:47] [main/INFO]: Started game test server
-[09:23:47] [main/INFO]: [STDOUT]: Init GameTest=true
-[09:23:47] [main/INFO]: [STDOUT]: Q=0 t=0 ready=0
-[09:23:47] [main/INFO]: PlayerA[embedded] logged in with entity id 1 at (0.5, 68.0, 0.5)
-[09:23:47] [main/INFO]: PlayerA joined the game
-[09:23:47] [main/INFO]: [STDOUT]: Q=0 t=2 ready=0
-[09:23:48] [main/INFO]: [STDOUT]: Q=0 t=200 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 64)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 64 => 64
-[09:23:48] [main/INFO]: [STDOUT]: Q=0 t=202 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
-[09:23:48] [main/INFO]: [STDOUT]: Q=0 t=204 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 100)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 100 => 100
-[09:23:48] [main/INFO]: [STDOUT]: Q=1 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: Q=1 t=181 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click customs
-[09:23:48] [main/INFO]: [STDOUT]: Q=1 t=183 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 10)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 10 => 10
-[09:23:48] [main/INFO]: [STDOUT]: Q=2 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click bag
-[09:23:48] [main/INFO]: [STDOUT]: Q=3 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click fare
-[09:23:48] [main/INFO]: [STDOUT]: Q=4 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click bus
-[09:23:48] [main/INFO]: [STDOUT]: Q=5 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: Q=6 t=3 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click door
-[09:23:48] [main/INFO]: [STDOUT]: Q=7 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click pc
-[09:23:48] [main/INFO]: [STDOUT]: Q=8 t=1 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 21)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 21 => 21
-[09:23:48] [main/INFO]: [STDOUT]: Q=9 t=1 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 22)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 22 => 22
-[09:23:48] [main/INFO]: [STDOUT]: Q=10 t=1 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 23)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 23 => 23
-[09:23:48] [main/INFO]: [STDOUT]: Q=11 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click lamp
-[09:23:48] [main/INFO]: [STDOUT]: Q=12 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click photo
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click box
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=3 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 32)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 32 => 32
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=5 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click wire31
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=7 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=19 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click wire32
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=21 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: Q=13 t=33 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click wire30
-[09:23:48] [main/INFO]: [STDOUT]: Q=14 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: click door
-[09:23:48] [main/INFO]: [STDOUT]: Q=15 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=1 ready=1
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=71 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 80)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 80 => 80
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=73 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 82 => 82
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=75 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 81)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 81 => 81
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=77 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 82 => 82
-[09:23:48] [main/INFO]: [STDOUT]: Q=16 t=79 ready=1
-[09:23:48] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 401)]
-[09:23:48] [main/INFO]: [STDOUT]: trigger 401 => 401
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=81 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=86 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click boot
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=88 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click invoice
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=90 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click birthday
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=92 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click boot
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=94 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click bluekey
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=96 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=98 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 411)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 411 => 411
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=100 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 401)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 401 => 401
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=102 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click redkey
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=104 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click recording
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=106 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 420)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 420 => 420
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=108 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 402)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 402 => 402
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=110 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click exhibit2
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=112 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click exhibit0
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=114 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click exhibit1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=116 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click exhibit2
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=118 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click examcopy
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=120 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click ink
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=122 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 422)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 422 => 422
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=124 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 403)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 403 => 403
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=126 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click valve0
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=128 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click valve1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=130 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click thermo
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=132 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click valve0
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=134 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click valve2
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=136 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click thermo
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=138 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click crate
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=140 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 425)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 425 => 425
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=142 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 404)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 404 => 404
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=144 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click uniform
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=146 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=149 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click badge
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=151 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click parcel
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=153 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 426)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 426 => 426
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=155 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Four night episodes PASS
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 102)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 102 => 102
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=157 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click wan
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=159 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 3)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 3 => 3
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=161 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 208)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 208 => 208
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=163 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 121)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 121 => 121
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=165 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 120)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 120 => 120
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=167 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=262 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click wan
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=264 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 123)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 123 => 123
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=266 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 131)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 131 => 131
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=268 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=271 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=274 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click wan
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=276 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 132)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 132 => 132
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=278 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click cook
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=280 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 140)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 140 => 140
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=282 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 143 => 143
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=284 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=339 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click cook
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=341 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click table
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=343 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click cook
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=345 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 140)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 140 => 140
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=347 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 143 => 143
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=349 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=594 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 143 => 143
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=596 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=656 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click cook
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=658 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click table
-[09:23:49] [main/INFO]: [STDOUT]: Q=16 t=660 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click club
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=6 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click club
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=141 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=144 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=17 t=147 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=2 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 103)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 103 => 103
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=4 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 104)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 104 => 104
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=6 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 209)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 209 => 209
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=8 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click lab
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=10 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 85)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 85 => 85
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=12 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 82 => 82
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=14 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 45)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 45 => 45
-[09:23:49] [main/INFO]: [STDOUT]: Q=18 t=16 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 46)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 46 => 46
-[09:23:49] [main/INFO]: [STDOUT]: Q=19 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click pier
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=1 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 71)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 71 => 71
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=3 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click pearl
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=5 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=25 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=30 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
-[09:23:49] [main/INFO]: [STDOUT]: click pier
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=32 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 51)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 51 => 51
-[09:23:49] [main/INFO]: [STDOUT]: Q=20 t=34 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 52)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 52 => 52
-[09:23:49] [main/INFO]: [STDOUT]: Q=21 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click school
-[09:23:49] [main/INFO]: [STDOUT]: Q=22 t=1 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 56)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 56 => 56
-[09:23:49] [main/INFO]: [STDOUT]: Q=23 t=1 ready=1
-[09:23:49] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 84)]
-[09:23:49] [main/INFO]: [STDOUT]: trigger 84 => 84
-[09:23:49] [main/INFO]: [STDOUT]: Q=23 t=3 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click stop
-[09:23:49] [main/INFO]: [STDOUT]: Q=24 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Q=23 t=3 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: click stop
-[09:23:49] [main/INFO]: [STDOUT]: Q=24 t=1 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: Boss loss and restart PASS
-[09:23:49] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
-[09:23:49] [main/INFO]: [STDOUT]: life=3 round=1
-[09:23:50] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: life=3 round=2
-[09:23:50] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: life=3 round=3
-[09:23:50] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: life=3 round=4
-[09:23:50] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: life=3 round=5
-[09:23:50] [main/INFO]: [STDOUT]: Q=25 t=0 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: life=3 round=6
-[09:23:50] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
-[09:23:50] [main/INFO]: [STDOUT]: click photo
-[09:23:50] [main/INFO]: [STDOUT]: Q=25 t=2 ready=1
-[09:23:50] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 62)]
-[09:23:50] [main/INFO]: [STDOUT]: trigger 62 => 62
-[09:23:50] [main/INFO]: [STDOUT]: Q=25 t=4 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: click empty
-[09:23:50] [main/INFO]: [STDOUT]: Q=25 t=6 ready=1
-[09:23:50] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 153)]
-[09:23:50] [main/INFO]: [STDOUT]: trigger 153 => 153
-[09:23:50] [main/INFO]: [STDOUT]: Q=26 t=1 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: click pc
-[09:23:50] [main/INFO]: [STDOUT]: Q=26 t=3 ready=1
-[09:23:50] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 63)]
-[09:23:50] [main/INFO]: [STDOUT]: trigger 63 => 63
-[09:23:50] [main/INFO]: Villager byb['Fisherman'/67, l='ServerLevel[Test Level]', x=21.50, y=64.50, z=43.50] died, message: 'Fisherman was killed'
-[09:23:50] [main/INFO]: [STDOUT]: Q=27 t=1 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: click table
-[09:23:50] [main/INFO]: [STDOUT]: Q=27 t=1 ready=1
-[09:23:50] [main/INFO]: Villager byb['Cartographer'/58, l='ServerLevel[Test Level]', x=19.50, y=64.50, z=40.50] died, message: 'Cartographer was killed'
-[09:23:50] [main/INFO]: Villager byb['Librarian'/60, l='ServerLevel[Test Level]', x=19.50, y=64.50, z=43.50] died, message: 'Librarian was killed'
-[09:23:50] [main/INFO]: Villager byb['Farmer'/62, l='ServerLevel[Test Level]', x=20.50, y=64.50, z=40.50] died, message: 'Farmer was killed'
-[09:23:50] [main/INFO]: Villager byb['Cleric'/64, l='ServerLevel[Test Level]', x=20.50, y=64.50, z=43.50] died, message: 'Cleric was killed'
-[09:23:50] [main/INFO]: [STDOUT]: Q=27 t=411 ready=1
-[09:23:50] [main/INFO]: [STDOUT]: Theme trigger states PASS
-[09:23:50] [main/INFO]: [STDOUT]: Integration path PASS: solo
-[09:23:50] [main/INFO]: Stopping server
-[09:23:50] [main/INFO]: Saving players
-[09:23:50] [main/INFO]: PlayerA lost connection: Server closed
-[09:23:50] [main/INFO]: PlayerA left the game
-[09:23:50] [main/INFO]: Saving worlds
-[09:23:50] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
-[09:23:51] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
-[09:23:51] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
-[09:23:51] [main/INFO]: ThreadedAnvilChunkStorage (run-solo-0a378bbe): All chunks are saved
-[09:23:51] [main/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[09:23:51] [main/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[09:23:51] [main/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[10:51:27] [main/INFO]: Loaded 7 recipes
+[10:51:27] [main/INFO]: Loaded 1272 advancements
+[10:51:28] [main/INFO]: Preparing start region for dimension minecraft:overworld
+[10:51:28] [main/INFO]: Preparing spawn area: 0%
+[10:51:29] [Worker-Main-12/INFO]: Preparing spawn area: 0%
+[10:51:29] [Worker-Main-9/INFO]: Preparing spawn area: 32%
+[10:51:30] [main/INFO]: Time elapsed: 1382 ms
+[10:51:30] [main/INFO]: Started game test server
+[10:51:30] [main/INFO]: [STDOUT]: Init GameTest=true
+[10:51:30] [main/INFO]: [STDOUT]: Q=0 t=0 ready=0
+[10:51:30] [main/INFO]: PlayerA[embedded] logged in with entity id 1 at (0.5, 68.0, 0.5)
+[10:51:30] [main/INFO]: PlayerA joined the game
+[10:51:30] [main/INFO]: [STDOUT]: Q=0 t=2 ready=0
+[10:51:31] [main/INFO]: [STDOUT]: Q=0 t=200 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 64)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 64 => 64
+[10:51:31] [main/INFO]: [STDOUT]: Q=0 t=202 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
+[10:51:31] [main/INFO]: [STDOUT]: Q=0 t=204 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 100)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 100 => 100
+[10:51:31] [main/INFO]: [STDOUT]: Q=1 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: Q=1 t=181 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click customs
+[10:51:31] [main/INFO]: [STDOUT]: Q=1 t=183 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 10)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 10 => 10
+[10:51:31] [main/INFO]: [STDOUT]: Q=2 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click bag
+[10:51:31] [main/INFO]: [STDOUT]: Q=3 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click fare
+[10:51:31] [main/INFO]: [STDOUT]: Q=4 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click bus
+[10:51:31] [main/INFO]: [STDOUT]: Q=5 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: Q=6 t=3 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click door
+[10:51:31] [main/INFO]: [STDOUT]: Q=7 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click pc
+[10:51:31] [main/INFO]: [STDOUT]: Q=8 t=1 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 500)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 500 => 500
+[10:51:31] [main/INFO]: [STDOUT]: Q=8 t=3 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 501)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 501 => 501
+[10:51:31] [main/INFO]: [STDOUT]: Q=8 t=5 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 520)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 520 => 520
+[10:51:31] [main/INFO]: [STDOUT]: Q=8 t=7 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 21)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 21 => 21
+[10:51:31] [main/INFO]: [STDOUT]: Q=9 t=1 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 22)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 22 => 22
+[10:51:31] [main/INFO]: [STDOUT]: Q=10 t=1 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 23)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 23 => 23
+[10:51:31] [main/INFO]: [STDOUT]: Q=11 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click lamp
+[10:51:31] [main/INFO]: [STDOUT]: Q=12 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click photo
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click box
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=3 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 32)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 32 => 32
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=5 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click wire31
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=7 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=19 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click wire32
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=21 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: Q=13 t=33 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click wire30
+[10:51:31] [main/INFO]: [STDOUT]: Q=14 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click door
+[10:51:31] [main/INFO]: [STDOUT]: Q=15 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=1 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: NIGHT=0 trip=5
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=71 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 80)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 80 => 80
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=73 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 82 => 82
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=75 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 81)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 81 => 81
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=77 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 82 => 82
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=79 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 401)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 401 => 401
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=81 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=86 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click boot
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=88 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click invoice
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=90 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click birthday
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=92 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click boot
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=94 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click bluekey
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=96 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: phone using 1 carrot_on_a_stick
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=98 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 411)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 411 => 411
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=100 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 401)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 401 => 401
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=102 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click redkey
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=104 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click recording
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=106 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 420)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 420 => 420
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=108 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 402)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 402 => 402
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=110 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click exhibit2
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=112 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click exhibit0
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=114 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click exhibit1
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=116 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click exhibit2
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=118 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click examcopy
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=120 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click ink
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=122 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 422)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 422 => 422
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=124 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 403)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 403 => 403
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=126 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click valve0
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=128 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click valve1
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=130 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click thermo
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=132 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click valve0
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=134 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click valve2
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=136 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click thermo
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=138 ready=1
+[10:51:31] [main/INFO]: [STDOUT]: click crate
+[10:51:31] [main/INFO]: [STDOUT]: Q=16 t=140 ready=1
+[10:51:31] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 425)]
+[10:51:31] [main/INFO]: [STDOUT]: trigger 425 => 425
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=142 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 404)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 404 => 404
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=144 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click uniform
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=146 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=149 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click badge
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=151 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click parcel
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=153 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 426)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 426 => 426
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=155 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: Four night episodes PASS
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 405)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 405 => 405
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=157 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click passport
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=159 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click paper
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=161 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=966 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click paper
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=968 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click visa
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=970 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 540)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 540 => 540
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=972 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click copier
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=974 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop50
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=976 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop51
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=978 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop52
+[10:51:32] [main/INFO]: Villager byb['审核官 · 最后一个工作日'/148, l='ServerLevel[Test Level]', x=38.50, y=41.00, z=25.50] died, message: '审核官 · 最后一个工作日 was killed'
+[10:51:32] [main/INFO]: Named entity byb['审核官 · 最后一个工作日'/148, l='ServerLevel[Test Level]', x=38.50, y=41.00, z=25.50] died: 审核官 · 最后一个工作日 was killed
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=980 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1945 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click hotel
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1947 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 544)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 544 => 544
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1949 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click onsen
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1951 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click mart
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1953 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 547)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 547 => 547
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1955 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click gift
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1957 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click beer2
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1959 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click fridge
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1961 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click jazz0
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1963 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click jazz1
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1965 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click jazz2
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1967 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click train
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1969 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 548)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 548 => 548
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1971 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click bank
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1973 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 551)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 551 => 551
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1975 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click chatlog
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1977 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 553)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 553 => 553
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1979 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 552)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 552 => 552
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1981 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop80
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1983 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop81
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1985 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click stop82
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1987 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click lastcall
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1989 ready=1
+[10:51:32] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 555)]
+[10:51:32] [main/INFO]: [STDOUT]: trigger 555 => 555
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1991 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click bag51
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1993 ready=1
+[10:51:32] [main/INFO]: [STDOUT]: click seat51
+[10:51:32] [main/INFO]: Villager byb['曹子'/197, l='ServerLevel[Test Level]', x=38.50, y=40.00, z=21.50] died, message: '曹子 was killed'
+[10:51:32] [main/INFO]: Named entity byb['曹子'/197, l='ServerLevel[Test Level]', x=38.50, y=40.00, z=21.50] died: 曹子 was killed
+[10:51:32] [main/INFO]: [STDOUT]: Q=16 t=1995 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2160 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Hokkaido PASS
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 102)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 102 => 102
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2162 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click wan
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2164 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 3)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 3 => 3
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2166 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 208)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 208 => 208
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2168 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 121)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 121 => 121
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2170 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 120)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 120 => 120
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2172 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2267 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click wan
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2269 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 123)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 123 => 123
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2271 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 131)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 131 => 131
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2273 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2276 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2279 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click wan
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2281 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 132)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 132 => 132
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2283 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click cook
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2285 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 140)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 140 => 140
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2287 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 143 => 143
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2289 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2344 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click cook
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2346 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click table
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2348 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click cook
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2350 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 140)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 140 => 140
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2352 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 143 => 143
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2354 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2599 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 143)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 143 => 143
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2601 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2661 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click cook
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2663 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click table
+[10:51:33] [main/INFO]: [STDOUT]: Q=16 t=2665 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click club
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=6 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click club
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=141 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=144 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=17 t=147 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=2 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 103)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 103 => 103
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=4 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 104)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 104 => 104
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=6 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 209)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 209 => 209
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=8 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click lab
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=10 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 85)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 85 => 85
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=12 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 82)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 82 => 82
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=14 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 45)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 45 => 45
+[10:51:33] [main/INFO]: [STDOUT]: Q=18 t=16 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 46)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 46 => 46
+[10:51:33] [main/INFO]: [STDOUT]: Q=19 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click pier
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=1 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 71)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 71 => 71
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=3 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click pearl
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=5 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=25 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=30 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
+[10:51:33] [main/INFO]: [STDOUT]: click pier
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=32 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 51)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 51 => 51
+[10:51:33] [main/INFO]: [STDOUT]: Q=20 t=34 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 52)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 52 => 52
+[10:51:33] [main/INFO]: [STDOUT]: Q=21 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click school
+[10:51:33] [main/INFO]: [STDOUT]: Q=22 t=1 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 56)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 56 => 56
+[10:51:33] [main/INFO]: [STDOUT]: Q=23 t=1 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 84)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 84 => 84
+[10:51:33] [main/INFO]: [STDOUT]: Q=23 t=3 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click stop
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=23 t=3 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click stop
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Boss loss and restart PASS
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=1
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=2
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=3
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=4
+[10:51:33] [main/INFO]: [STDOUT]: Q=24 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=5
+[10:51:33] [main/INFO]: [STDOUT]: Q=25 t=0 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: life=3 round=6
+[10:51:33] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
+[10:51:33] [main/INFO]: [STDOUT]: click photo
+[10:51:33] [main/INFO]: [STDOUT]: Q=25 t=2 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 62)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 62 => 62
+[10:51:33] [main/INFO]: [STDOUT]: Q=25 t=4 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click empty
+[10:51:33] [main/INFO]: [STDOUT]: Q=25 t=6 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 153)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 153 => 153
+[10:51:33] [main/INFO]: [STDOUT]: Q=26 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click pc
+[10:51:33] [main/INFO]: [STDOUT]: Q=26 t=3 ready=1
+[10:51:33] [main/INFO]: [PlayerA: Triggered [af_pick] (set value to 63)]
+[10:51:33] [main/INFO]: [STDOUT]: trigger 63 => 63
+[10:51:33] [main/INFO]: Villager byb['Fisherman'/67, l='ServerLevel[Test Level]', x=21.50, y=64.50, z=43.50] died, message: 'Fisherman was killed'
+[10:51:33] [main/INFO]: [STDOUT]: Q=27 t=1 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: click table
+[10:51:33] [main/INFO]: [STDOUT]: Q=27 t=1 ready=1
+[10:51:33] [main/INFO]: Villager byb['Cartographer'/58, l='ServerLevel[Test Level]', x=19.50, y=64.50, z=40.50] died, message: 'Cartographer was killed'
+[10:51:33] [main/INFO]: Villager byb['Librarian'/60, l='ServerLevel[Test Level]', x=19.50, y=64.50, z=43.50] died, message: 'Librarian was killed'
+[10:51:33] [main/INFO]: Villager byb['Farmer'/62, l='ServerLevel[Test Level]', x=20.50, y=64.50, z=40.50] died, message: 'Farmer was killed'
+[10:51:33] [main/INFO]: Villager byb['Cleric'/64, l='ServerLevel[Test Level]', x=20.50, y=64.50, z=43.50] died, message: 'Cleric was killed'
+[10:51:33] [main/INFO]: [STDOUT]: Q=27 t=411 ready=1
+[10:51:33] [main/INFO]: [STDOUT]: Theme trigger states PASS
+[10:51:33] [main/INFO]: [STDOUT]: Integration path PASS: solo
+[10:51:33] [main/INFO]: Stopping server
+[10:51:33] [main/INFO]: Saving players
+[10:51:33] [main/INFO]: PlayerA lost connection: Server closed
+[10:51:33] [main/INFO]: PlayerA left the game
+[10:51:33] [main/INFO]: Saving worlds
+[10:51:34] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[10:51:35] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[10:51:35] [main/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[10:51:35] [main/INFO]: ThreadedAnvilChunkStorage (run-solo-f1dbd601): All chunks are saved
+[10:51:35] [main/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:51:35] [main/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:51:35] [main/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

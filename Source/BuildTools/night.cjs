@@ -118,5 +118,5 @@ F['room/3'].push(stage('1..',fill(34,27,46,27,'prismarine',39)))
 F['room/1'].push(stage('1..',tile(34,26,'sea_lantern',39)),stage('2..',tile(46,30,'sea_lantern',39)))
 
 for(let i=0;i<pick.length;i++)if(typeof pick[i]==='string'&&pick[i].startsWith('execute ')&&!/matches 4[12]\d /.test(pick[i]))pick[i]=on(0,pick[i])
+require('./snow.cjs')({F,fn,live,cmd,action,choose,node,setup,hint,phase,stage,on,advance,gate,tile,fill,inc,set,iff,at,menu,say,line,title,unlock,sound,J,txt,score,dist,decor:(i,...a)=>F['room/'+i].push(...a)})
 }
-
