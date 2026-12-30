@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+[[mods]]
+modId="afpocket"
+version="5.5.0"
+displayName="American Flavor · Pocket"
+authors="American Flavor"
+displayTest="IGNORE_ALL_VERSION"
+description="Client screen, subtitles, camera framing and navigation for Harbor 55."
+[[dependencies.afpocket]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="CLIENT"

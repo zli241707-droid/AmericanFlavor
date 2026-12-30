@@ -27,7 +27,7 @@ for(const n of ['solo','duo','official']){
 }
 const name='Source/BuildTools/pack.cjs'
 files.set(name,Buffer.from(files.get(name).toString().replace(/\.replaceAll\('\d+','user'\)/g,'')))
-files.set('README.md',Buffer.from('# American Flavor · 美国风味：东岸来信\n\n![潮汐港](World/WorldMap.png)\n\n[下载 PCL 整合包](Client/AmericanFlavor-PCL.zip) · [玩家手册](Documentation/玩家手册.md) · [测试记录](TEST_REPORT.md)\n\n'+files.get('README.md').toString().replace('# README','## 安装')))
+files.set('README.md',Buffer.from('# American Flavor · 美国风味：掌心来电\n\n![潮汐港](World/WorldMap.png)\n\n[下载 PCL 整合包](Client/AmericanFlavor-PCL.zip) · [玩家手册](Documentation/玩家手册.md) · [测试记录](TEST_REPORT.md)\n\n'+files.get('README.md').toString().replace('# README','## 安装')))
 files.set('SHA256.txt',Buffer.from([...files].map(([f,b])=>sum(b)+'  '+f).join('\n')+'\n'))
 function verify(){
  const remote=git('ls-remote','origin','refs/heads/main','refs/tags/'+tag).split('\n')

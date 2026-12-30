@@ -1,16 +1,28 @@
 const fs=require('fs'), path=require('path')
 process.chdir(__dirname)
-const out='../../outputs/East54/'
+const out='../../outputs/Harbor55/'
 function write(f,d){fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,d)}
 function doc(n,d){write(out+n+'.md','# '+n.split('/').pop()+'\n\n'+d+'\n')}
 const files=[]
-const install=`《美国风味 · 东岸来信》5.4
+const install=`《美国风味 · 掌心来电》5.5
 
-1. 使用 Java 17 和 Minecraft Java 1.20.1。将 Client/AmericanFlavor-PCL.zip 原样拖入 PCL 主窗口。选新的版本名和独立游戏目录。不要拖整个开发合集。
-2. 若拖放失效，用启动器的整合包导入功能选择该 ZIP。若仍不能识别，创建原版 1.20.1 实例，从版本设置打开它的游戏目录。把 World/AmericanFlavor-World.zip 解压到 saves，确保只有一层 East54/level.dat。如果同名目录存在，先把解压出来的新目录另取名字。
-3. 启动后点单人游戏，选择名称含「东岸来信 5.4」的世界。不要创建随机世界。保留聊天可见、粒子和唱片音量。平时按 1 右键手机，按 T 点击有颜色的按钮。
+1. 使用 Java 17、Minecraft Java 1.20.1 和 Forge 47.4.29。将 Client/AmericanFlavor-PCL.zip 原样拖入 PCL 主窗口。选新的版本名和独立游戏目录。不要拖整个开发合集。
+2. 若拖放失效，用启动器的整合包导入功能选择该 ZIP。若仍不能识别，创建 Forge 1.20.1-47.4.29 实例，从版本设置打开它的游戏目录。把 Client/Pocket-Forge.zip 内的 mods 文件夹解压到该目录。把 World/AmericanFlavor-World.zip 解压到 saves，确保只有一层 Harbor55/level.dat。如果同名目录存在，先把解压出来的新目录另取名字。
+3. 启动后点单人游戏，选择名称含「掌心来电 5.5」的世界。不要创建随机世界。保留聊天可见、粒子和唱片音量。按 M 打开手机，按 1 右键打开备用菜单，按 T 点击有颜色的按钮。
 4. 存档内置资源包。局域网访客和独立服玩家另行启用 Client/Harbor.zip。音频为用户提供，分享前请确认授权。`
-const manual=`## 5.4 · 东岸来信
+const manual=`## 5.5 · 掌心来电
+
+M 或手持手机潜行右键打开图形手机。拖动顶栏移动窗口，点击应用后使用底部按钮返回。N 打开港城大地图。V 切换字幕逐字显示与整句显示。开启手机不会暂停计时。故事选择仍可按 T 用鼠标点击。地图上的距离是平面直线距离。
+
+在 327 室右键电脑，靠近电脑按 B 可重新打开桌面。点左栏或程序坞切换应用，拖动窗口顶栏，点左上红点关闭。登录国服后依次尝试重连与校园专线。相机会把当前画面保存在实例 screenshots 文件夹并尝试地标打卡。
+
+每人独立保存现金、陈嘉乐欠款、旅行贷款、还款、信用与收支。主线合作奖励按在线玩家发放，个人活动收入发给操作者。分店由采购人经营，房屋与剧情进度共享。剧情中的旅行预算、伙伴关系和预约仍由队伍共同管理。结局按投票时在线队员的欠款合计判断。二周目重置个人账本。
+
+同伴站在六格内可送出 25 元、银鲈或发起换位。换位需接收人同意，十二秒后失效。拍摄期间可以切换自由视角。重玩时可在曹记跳过看过的开场。
+
+**最后一个工作日**　签证付费后，审核官要求原件、复印件和回执。按照口令走上三块色砖，错过窗口只扣本轮时间。三轮通过后再去排旅行路线。
+
+## 5.4 · 东岸来信
 
 东岸在学院以东，公寓站东行即可看到。下车后可从手机选择目的地，东岸叫车只带本人。右键带字的设备，按 T 选择。剧情场景仍然全队同行。
 
@@ -38,7 +50,7 @@ const manual=`## 5.4 · 东岸来信
 
 ## 5.2 · 北环末班车
 
-初次游玩从曹记开始。听到提示音后按 1 拿手机，朝空气右键，按 T 选「马上到」。手机能看目标、脱困、叫车、回听对话。多人共享剧情和账本，进入支线会召集全队。
+初次游玩从曹记开始。听到提示音后按 1 拿手机，朝空气右键，按 T 选「马上到」。手机能看目标、脱困、叫车、回听对话。多人共享剧情，各自管理账本，进入支线会召集全队。
 
 **明天号**　在码头找到小周，先选「找回会员卡」。潜水取卡，回旧网吧踩亮两块蓝砖，再找小周进入沉船。也能在结局后补玩。黄线通往船艏，橙、绿两条支路分别是保险丝和冷柜。每名玩家有独立氧气，蓝底灯可补气。吞潮者开壳再敲响当轮共鸣器。来不及就先退回蓝灯避浪。
 
@@ -61,20 +73,20 @@ const manual=`## 5.4 · 东岸来信
 
 钟楼答题后留意教室地砖。赶不上夜班就提前用手机日程取消。曹记选货后生火，约 2.5 秒后看到白烟就右键曹子，随后送六号桌。烤焦可重做。去爵士吧前还能续单。手机账单可分期、结清或查看流水。
 
-共同冒险时，全队共享剧情、钱包、预约和生命信号。乘车会带上全队。最后每个人都要在电脑前投票，平票可以改选。连接成功后还有一趟路。`
-const server=`同一局域网可由一人进入新世界，再对局域网开放。其余人用同版本加入，先自行加载 Harbor.zip。
+共同冒险时，全队共享剧情、预约和生命信号。乘车会带上全队。最后每个人都要在电脑前投票，平票可以改选。连接成功后还有一趟路。`
+const server=`客户端使用 Forge 47.4.29，图形界面由 afpocket 提供，服务端无需安装该模组。同一局域网可由一人进入新世界，再对局域网开放。其余人用同版本加入，先自行加载 Harbor.zip。
 
 独立服请将 ServerPack.zip 完整解压到空目录，确保 java -version 为 17。运行解压后的 StartServer.bat，首次联网获取并校验官方服务端。阅读并接受 EULA 后才把 eula.txt 改为 eula=true 并重启。若策略禁止运行 PowerShell 脚本，手动将官方 1.20.1 服务端放在该目录，命名 server.jar，使用 java -Xms1G -Xmx3G -jar server.jar nogui，按官方提示处理许可。
 
 默认正版验证和白名单开启，在服务端控制台逐人执行 whitelist add 玩家名。结束前执行 stop。请备份整个世界目录。人数上限配置为 8，本版未测试。`
-const auto='按要求未运行 5.4 回归与指令解析，旧版脚本尚未覆盖新增关卡。'
+const auto='按要求未运行 5.5 回归与指令解析，旧版脚本尚未覆盖新增关卡。'
 const live='未启动客户端，未验证导入或通关。'
 const multi='本版本未运行联机测试。'
-const bugs='北海道篇为架空剧情，人物及旅行规则均为虚构。电脑使用场景投影与聊天菜单，窗口跟随视角。追逐以冰船模拟，未制作跨城道路。签证与对质采用机关挑战。角色使用原版模型，对话用动作栏和聊天按钮，尚无独立图形手机、照片导出、完整小地图或完整电影镜头。章节为压缩流程，校园、失约空间、经营和伙伴系统仍需扩展。日程按游戏刻计时。多人共享账本，非独立个人经济。\n\n'+live+'\n\n'+multi
+const bugs='5.5 未测试。图形界面需要客户端 Forge 和本版新世界。旧世界不会自动迁移。小地图为港城平面示意图。剧情选项仍有聊天按钮，NPC 使用原版模型，运镜仅覆盖部分场景。追逐采用冰船，尚无完整跨城公路。未验证多人一致性、游戏时长或全部结局。角色及剧情均属虚构。\n\n'+live+'\n\n'+multi
 for(const [k,d] of Object.entries({'Documentation/安装说明':install,'Documentation/玩家手册':manual,'Documentation/服务器部署指南':server,'Tests/自动化测试报告':auto,'Tests/实际游玩测试报告':live,'Tests/多人联机测试报告':multi,'Tests/已知问题':bugs,README:install+'\n\n'+manual}))doc(k,d)
-const status='美国风味 · 东岸来信 5.4。未测试。构建使用 node build.cjs --package-only，再执行 node publish.cjs 和 node pack.cjs。'
-const notes={PROJECT_STATUS:status,DEVELOPMENT_PLAN:'先做干净实例导入与自然步行全流程，再验证中途加入、重连和真实联机。以实机问题决定后续扩展。',TASKS:'待办：客户端复核曹记视角、手机信息层级、计时宽容度、全结局及多人分歧。',GAME_DESIGN:manual,STORY_BIBLE:'主角欠陈嘉乐 300。曹记空座和飞机上的马上到构成首尾呼应。还钱、兑现约定、记忆选择和最终投票共同决定收尾。角色均为架空喜剧设定。',WORLD_DESIGN:'潮汐港的机场站南侧是曹记，东侧街区有公寓和钟楼。东岸从沿港公路向东延伸，北侧档案馆和合奏厅，南侧货场和地铁。世界地图与交互点见 World。剧情空间由事件进入。',TEST_REPORT:[auto,live,multi].join('\n\n'),KNOWN_ISSUES:bugs,CHANGELOG:'5.4 扩建东岸，加入代签案、吊车提货、合奏、零号线、购房、屋顶电台、分店经营、失约回忆桥及片尾聚会。5.3 加入超市夜班、原带重混、学院门禁与最后通话。城市开放夜市、街机、街区来电与取景册。5.2 添加沉船、北环列车、雪村、通关后活动和二周目宿舍回忆。5.1 RC1 新增驾驶、分瓶冷藏、移动投影、酒窖五种回答及回店演出。5.1 A1 新增北海道旅行、精酿与承诺审判，macOS 访达菜单。5.0 A1 新增旧网吧、博物馆和地窖伙伴线。R3 将校名统一为天津职业学院。R2 调整开场餐具、座位和重复生成逻辑。增加对白分页、预约回信、失约反馈、流水、烤蚝出炉与重试。修复续单误领赴约奖励，终局锁定账本。'}
-for(let [k,v] of Object.entries({...Object.fromEntries(Object.entries(notes).map(([k,v])=>[k+'.md','# '+k+'\n\n'+v+'\n'])), 'BUILD_STATUS.json':JSON.stringify({version:'5.4.0',files,embedded:false,tests:'skipped by request',clientOpening:false,normalClear:false,remoteTest:false},null,2),'ASSET_MANIFEST.json':JSON.stringify({world:'world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs + east.cjs + promises.cjs',icons:'art.cjs',music:'用户提供的爱在痛苦后作数、love me、Corona',audio:require('./audio/audio.json')},null,2)})){
+const status='美国风味 · 掌心来电 5.5。未测试。先用 compile55.ps1 编译客户端。构建使用 node build.cjs --package-only，再执行 node publish.cjs 和 node pack.cjs。'
+const notes={PROJECT_STATUS:status,DEVELOPMENT_PLAN:'先做干净实例导入与自然步行全流程，再验证中途加入、重连和真实联机。以实机问题决定后续扩展。',TASKS:'待办：客户端复核曹记视角、手机信息层级、计时宽容度、全结局及多人分歧。',GAME_DESIGN:manual,STORY_BIBLE:'主角欠陈嘉乐 300。曹记空座和飞机上的马上到构成首尾呼应。还钱、兑现约定、记忆选择和最终投票共同决定收尾。角色均为架空喜剧设定。',WORLD_DESIGN:'潮汐港的机场站南侧是曹记，东侧街区有公寓和钟楼。东岸从沿港公路向东延伸，北侧档案馆和合奏厅，南侧货场和地铁。世界地图与交互点见 World。剧情空间由事件进入。',TEST_REPORT:[auto,live,multi].join('\n\n'),KNOWN_ISSUES:bugs,CHANGELOG:'5.5 增加 Forge 手机、可拖动电脑窗口、截图、导航、电影运镜、个人经济、队友互助和三轮签证审核。5.4 扩建东岸，加入代签案、吊车提货、合奏、零号线、购房、屋顶电台、分店经营、失约回忆桥及片尾聚会。5.3 加入超市夜班、原带重混、学院门禁与最后通话。城市开放夜市、街机、街区来电与取景册。5.2 添加沉船、北环列车、雪村、通关后活动和二周目宿舍回忆。5.1 RC1 新增驾驶、分瓶冷藏、移动投影、酒窖五种回答及回店演出。5.1 A1 新增北海道旅行、精酿与承诺审判，macOS 访达菜单。5.0 A1 新增旧网吧、博物馆和地窖伙伴线。R3 将校名统一为天津职业学院。R2 调整开场餐具、座位和重复生成逻辑。增加对白分页、预约回信、失约反馈、流水、烤蚝出炉与重试。修复续单误领赴约奖励，终局锁定账本。'}
+for(let [k,v] of Object.entries({...Object.fromEntries(Object.entries(notes).map(([k,v])=>[k+'.md','# '+k+'\n\n'+v+'\n'])), 'BUILD_STATUS.json':JSON.stringify({version:'5.5.0',files,clientMod:'afpocket',forge:'47.4.29',embedded:false,tests:'skipped by request',clientOpening:false,normalClear:false,remoteTest:false},null,2),'ASSET_MANIFEST.json':JSON.stringify({world:'world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs + east.cjs + promises.cjs',icons:'art.cjs',music:'用户提供的爱在痛苦后作数、love me、Corona',audio:require('./audio/audio.json')},null,2)})){
  if(fs.existsSync('../../'+k)&&!fs.existsSync('previous/'+k))write('previous/'+k,fs.readFileSync('../../'+k))
  write('../../'+k,v);write(out+k,v)
 }

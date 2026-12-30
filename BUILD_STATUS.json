@@ -1,6 +1,8 @@
 {
-  "version": "5.4.0",
+  "version": "5.5.0",
   "files": [],
+  "clientMod": "afpocket",
+  "forge": "47.4.29",
   "embedded": false,
   "tests": "skipped by request",
   "clientOpening": false,

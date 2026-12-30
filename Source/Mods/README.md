@@ -1,1 +1,1 @@
-此构建使用原版数据包与资源包，无需加载器。
+客户端使用 Forge 47.4.29。进入 Source/BuildTools，使用 JDK 17 或以上运行 ./compile55.ps1 -GameDirectory <本机含 Forge SRG 依赖的游戏根目录>。再依次运行 node build.cjs --package-only、node publish.cjs、node pack.cjs。服务器使用原版数据包。

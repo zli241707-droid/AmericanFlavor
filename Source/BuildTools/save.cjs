@@ -79,7 +79,7 @@ function serializeLevel(){
  const GameRules={doMobSpawning:'false',doTraderSpawning:'false',doPatrolSpawning:'false',doDaylightCycle:'false',doWeatherCycle:'false',doFireTick:'false',mobGriefing:'false',keepInventory:'true',doTileDrops:'false',doMobLoot:'false',doEntityDrops:'false',spawnRadius:'0',commandBlockOutput:'false',sendCommandFeedback:'false',doImmediateRespawn:'true',disableRaids:'true'};
  return zlib.gzipSync(nbt({Data:{
  DataVersion:V,version:19133,Version:{Id:V,Name:'1.20.1',Series:'main',Snapshot:byte(0)},
- LevelName:'美国风味 · 东岸来信 5.4',GameType:2,hardcore:byte(0),allowCommands:byte(0),Difficulty:byte(2),DifficultyLocked:byte(0),initialized:byte(1),
+ LevelName:'美国风味 · 掌心来电 5.5',GameType:2,hardcore:byte(0),allowCommands:byte(0),Difficulty:byte(2),DifficultyLocked:byte(0),initialized:byte(1),
  SpawnX:0,SpawnY:64,SpawnZ:0,SpawnAngle:float(0),Time:long(9450),DayTime:long(9450),LastPlayed:long(Date.now()),raining:byte(0),thundering:byte(0),
  GameRules,DragonFight:{DragonKilled:byte(0),PreviouslyKilled:byte(0),NeedsStateScanning:byte(1)},DataPacks:{Enabled:list(8,['vanilla','file/af']),Disabled:list(8)},enabled_features:list(8,['minecraft:vanilla']),
  WorldGenSettings:{bonus_chest:byte(0),generate_features:byte(0),seed:long(3270007),dimensions}
