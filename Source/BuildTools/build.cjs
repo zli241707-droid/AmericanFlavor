@@ -26,7 +26,7 @@ for(let [k,[x,z,name,skin]] of Object.entries(P)){
  fn('click/'+k,'scoreboard players operation #old af = #q af',Q.map(([key],i)=>key==k?iff('#old',i,cmd('use/'+i)):null),'execute unless score #old af matches '+Q.findIndex(q=>q[0]==k)+' run particle minecraft:happy_villager ~ ~1 ~ 0.3 0.3 0.3 0 3')
 }
 fn('props',spawn.filter(l=>!l.includes('21.5 65.25 39.5')&&!l.includes('21.5 66.15 39.5')))
-fn('load','scoreboard objectives add af dummy','scoreboard objectives add af_pick trigger','scoreboard objectives add af_tel minecraft.used:minecraft.carrot_on_a_stick','scoreboard objectives add af_vote dummy','scoreboard objectives add af_help dummy','scoreboard objectives add af_death deathCount','scoreboard objectives add af_leave minecraft.custom:minecraft.leave_game','forceload add -16 -16 95 47','execute unless score #q af matches 0.. run function af:init')
+fn('load','scoreboard objectives add af dummy','scoreboard objectives add af_pick trigger','scoreboard objectives add af_tel minecraft.used:minecraft.carrot_on_a_stick','scoreboard objectives add af_vote dummy','scoreboard objectives add af_help dummy','scoreboard objectives add af_death deathCount','scoreboard objectives add af_leave minecraft.custom:minecraft.leave_game','forceload add -16 -16 127 47','execute unless score #q af matches 0.. run function af:init')
 fn('init','gamerule doMobSpawning false','gamerule doDaylightCycle false','gamerule doWeatherCycle false','gamerule keepInventory true','gamerule doFireTick false','gamerule sendCommandFeedback false','gamerule spawnRadius 0','time set 9000','setworldspawn 0 64 0','difficulty peaceful',set('#t',0),set('#q',0),set('#trust',0),set('#ready',0),set('#spawn',0),'team add af_party','team modify af_party collisionRule never')
 const phone=`item replace entity @s hotbar.0 with carrot_on_a_stick{Unbreakable:1b,CustomModelData:327,display:{Name:'{"text":"潮汐 • 手机  |  右键","color":"aqua","italic":false}'}}`
 fn('join','tag @s add af_here','team join af_party @s','gamemode adventure @s',phone,'item replace entity @s hotbar.8 with filled_map{map:327}',say('按 9 手持港城导览，副手留空可放大地图。','@s'),'scoreboard players add @s af_vote 0','scoreboard players add @s af_help 0','scoreboard players set @s af_leave 0','scoreboard players set @s af_death 0',cmd('safe'),at(0,'effect give @s blindness 5 0 true'),say('右键浮标互动  ·  按 T 点击选项  ·  1 号位手机对空气右键','@s'),cmd('hint'))
@@ -218,8 +218,8 @@ for(const k in functions)functions[k]=functions[k].flat(Infinity).filter(Boolean
  for(let l of lines)for(let [,ref] of l.matchAll(/function af:([a-z0-9_/]+)/g))if(!functions[ref])throw Error(name+' -> '+ref)
  write(data+'af/functions/'+name+'.mcfunction',lines.join('\n')+'\n')
 }
-const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);require('./north.cjs')(set,fill,sign);require('./wreck.cjs').build(set,fill);require('./memory.cjs').build(set,fill,sign);require('./tomorrow.cjs').build(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
-write('build/Locations.json',P)
+const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);require('./north.cjs')(set,fill,sign);require('./wreck.cjs').build(set,fill);require('./memory.cjs').build(set,fill,sign);require('./tomorrow.cjs').build(set,fill,sign);require('./east.cjs').build(set,fill,sign);require('./promises.cjs').build(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
+write('build/Locations.json',{...P,...require('./east.cjs').locations})
 if(fs.existsSync('art.cjs'))require('./art.cjs')(dir)
 console.log('Functions',Object.keys(functions).length)
 

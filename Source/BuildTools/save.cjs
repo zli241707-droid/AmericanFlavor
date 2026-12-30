@@ -5,7 +5,7 @@
  */
 "use strict";
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
-const V=3465, AIR='air', minX=-64,maxX=95,minZ=-48,maxZ=63;
+const V=3465, AIR='air', minX=-64,maxX=127,minZ=-48,maxZ=63;
 const typed=(kind,value)=>({kind,value}), byte=n=>typed(1,n), long=n=>typed(4,n), float=n=>typed(5,n);
 const list=(kind,items=[])=>typed(9,{kind,items});
 const typeOf=t=>typeof t==='string'?8:typeof t==='number'?3:typeof t.kind==='number'?t.kind:10;
@@ -79,7 +79,7 @@ function serializeLevel(){
  const GameRules={doMobSpawning:'false',doTraderSpawning:'false',doPatrolSpawning:'false',doDaylightCycle:'false',doWeatherCycle:'false',doFireTick:'false',mobGriefing:'false',keepInventory:'true',doTileDrops:'false',doMobLoot:'false',doEntityDrops:'false',spawnRadius:'0',commandBlockOutput:'false',sendCommandFeedback:'false',doImmediateRespawn:'true',disableRaids:'true'};
  return zlib.gzipSync(nbt({Data:{
  DataVersion:V,version:19133,Version:{Id:V,Name:'1.20.1',Series:'main',Snapshot:byte(0)},
- LevelName:'美国风味 · 明天见 5.3',GameType:2,hardcore:byte(0),allowCommands:byte(0),Difficulty:byte(2),DifficultyLocked:byte(0),initialized:byte(1),
+ LevelName:'美国风味 · 东岸来信 5.4',GameType:2,hardcore:byte(0),allowCommands:byte(0),Difficulty:byte(2),DifficultyLocked:byte(0),initialized:byte(1),
  SpawnX:0,SpawnY:64,SpawnZ:0,SpawnAngle:float(0),Time:long(9450),DayTime:long(9450),LastPlayed:long(Date.now()),raining:byte(0),thundering:byte(0),
  GameRules,DragonFight:{DragonKilled:byte(0),PreviouslyKilled:byte(0),NeedsStateScanning:byte(1)},DataPacks:{Enabled:list(8,['vanilla','file/af']),Disabled:list(8)},enabled_features:list(8,['minecraft:vanilla']),
  WorldGenSettings:{bonus_chest:byte(0),generate_features:byte(0),seed:long(3270007),dimensions}
@@ -172,7 +172,7 @@ module.exports=save;
 // A locked one-pixel-per-block vanilla map. Banner names are client-rendered
 // Unicode labels. The map centre is intentionally offset from the runway.
 function writeGuide(dir,get){
- const xCenter=35,zCenter=6,colors=Buffer.alloc(16384,48);
+ const xCenter=57,zCenter=6,colors=Buffer.alloc(16384,48);
  function dot(x,z,c){
   const u=x-xCenter+64,v=z-zCenter+64;
   if(u>=0&&u<128&&v>=0&&v<128)colors[u+128*v]=c
@@ -180,31 +180,31 @@ function writeGuide(dir,get){
  function rect(x,z,X,Z,c){
   for(let i=x;i<=X;i++)for(let j=z;j<=Z;j++)dot(i,j,c)
  }
- for(let x=-29;x<99;x++)for(let z=-58;z<70;z++){
+ for(let x=-7;x<121;x++)for(let z=-58;z<70;z++){
   const s=get(x,63,z);
   if(s==='air')dot(x,z,(z%9===0&&(x+z*2)%13===0)?49:48);
   else if(s==='grass_block')dot(x,z,5);
   else dot(x,z,35);
  }
  rect(-29,-39,86,-31,86);rect(-29,-36,86,-35,58);
- rect(-13,23,90,30,85);rect(-13,24,90,29,87);
- for(const [x,z,X,Z,col] of [[-3,-21,3,5,34],[-11,7,21,20,126],[25,9,33,18,81],[35,5,49,18,98],[59,7,73,18,114],[77,0,90,17,93],[33,34,52,47,34],[59,35,70,44,53]]){
+ rect(-13,23,120,30,85);rect(-13,24,120,29,87);
+ for(const [x,z,X,Z,col] of [[-3,-21,3,5,34],[-11,7,21,20,126],[25,9,33,18,81],[35,5,49,18,98],[59,7,73,18,114],[77,0,90,17,93],[33,34,52,47,34],[59,35,70,44,53],[94,-10,105,18,61],[108,-9,117,18,98],[94,34,105,46,62],[109,34,117,46,81]]){
   rect(x,z,X,Z,119);rect(x+1,z+1,X-1,Z-1,col);
  }
  rect(0,1,0,18,74);rect(0,18,20,18,74);rect(20,18,20,26,74);
- rect(20,26,66,26,74);rect(66,10,66,26,74);
- for(const x of [42,85])rect(x,13,x,25,29);
+ rect(20,26,113,26,74);rect(66,10,66,26,74);
+ for(const x of [42,85,100,113])rect(x,13,x,25,29);
  for(const [x,z] of [[0,0],[0,14],[8,18],[16,18],[20,26],[66,26],[66,18],[66,10],[42,12],[85,10],[43,38],[65,41]])dot(x,z,34);
- rect(-19,-50,-19,-41,34);
- for(let i=0;i<4;i++){dot(-19+i,-50+i,34);dot(-19-i,-50+i,34)}
- const labels=[[21,35,'曹记','red'],[0,-6,'机舱','cyan'],[0,10,'海关','cyan'],[20,23,'机场站','yellow'],[42,9,'爵士吧','purple'],[66,7,'公寓','red'],[66,23,'公寓站','yellow'],[85,7,'天津职业学院','green'],[43,37,'研究所','cyan'],[65,40,'码头','orange']];
+ rect(-4,-50,-4,-41,34);
+ for(let i=0;i<4;i++){dot(-4+i,-50+i,34);dot(-4-i,-50+i,34)}
+ const labels=[[100,0,'档案馆','orange'],[113,14,'合奏厅','purple'],[99,41,'货场','yellow'],[114,34,'地铁','green'],[21,35,'曹记','red'],[0,-6,'机舱','cyan'],[0,10,'海关','cyan'],[20,23,'机场站','yellow'],[42,9,'爵士吧','purple'],[66,7,'公寓','red'],[66,23,'公寓站','yellow'],[85,7,'天津职业学院','green'],[43,37,'研究所','cyan'],[65,40,'码头','orange']];
  const banners=list(10,labels.map(([X,Z,text,Color])=>({Pos:{X,Y:64,Z},Color,Name:JSON.stringify({text})})));
  const data={dimension:'minecraft:overworld',xCenter,zCenter,scale:byte(0),locked:byte(1),trackingPosition:byte(1),unlimitedTracking:byte(1),colors:typed(7,colors),banners,frames:list(10)};
  fs.mkdirSync(path.join(dir,'data'),{recursive:true});
  for(const [name,value] of [['map_327',data],['idcounts',{map:327}]])fs.writeFileSync(path.join(dir,'data',name+'.dat'),zlib.gzipSync(nbt({DataVersion:V,data:value})));
 }
 function render(filename,get,chunks){
- const scale=9,w=160*scale,h=112*scale,row=w*3+1,raw=Buffer.alloc(row*h);
+ const scale=9,w=(maxX-minX+1)*scale,h=112*scale,row=w*3+1,raw=Buffer.alloc(row*h);
  const color={white:0xeff3e8,light_blue:0x6dc8d5,light_gray:0xadbdb8,gray:0x536273,black:0x283447,brown:0x825645,red:0xcc4e3c,orange:0xed7c42,yellow:0xf6cc59,green:0x719041,lime:0x96bb53,cyan:0x37898d,blue:0x405999,magenta:0xb55488,pink:0xffb0ae,purple:0x814584};
  function shade(s){
   for(const [id,base] of Object.entries(color))if(s.startsWith(id+'_'))return base;
@@ -265,7 +265,7 @@ function labelMap(filename){
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $b=[Drawing.Bitmap]::FromFile($env:AF_ATLAS)
-$img=New-Object Drawing.Bitmap 1440,1008
+$img=New-Object Drawing.Bitmap 1728,1008
 $g=[Drawing.Graphics]::FromImage($img)
 $g.DrawImageUnscaled($b,0,0)
 $b.Dispose()
@@ -282,13 +282,13 @@ $f=font 18
 $sm=font 16
 $number=font 18 'Consolas'
 $pen=new-object Drawing.Pen $sun,5
-$g.FillRectangle($navy,0,0,1440,57)
+$g.FillRectangle($navy,0,0,1728,57)
 $g.DrawString('AMERICAN FLAVOR',(font 29 'Consolas'),$ivory,25,12)
 $g.DrawString('旅客指南   /   港区导览图',(font 21),$mint,319,13)
 $g.DrawString('15 : 27     +17°C     327 ms',(font 21 'Consolas'),$sun,1070,15)
-$g.FillRectangle($navy,0,948,1440,60)
+$g.FillRectangle($navy,0,948,1728,60)
 $g.DrawString('机场巴士',$f,$sun,23,964)
-$g.DrawString('到达厅      —      沿港公路      —      公寓站',$f,$ivory,121,964)
+$g.DrawString('到达厅      —      沿港公路      —      公寓站      —      东岸',$f,$ivory,121,964)
 $g.DrawString('北   ↑',$sm,$mint,1331,967)
 $g.DrawLine($pen,760,670,1174,670)
 function mark($name,$x,$z,$dx,$dz,$fill){
@@ -305,6 +305,10 @@ function mark($name,$x,$z,$dx,$dz,$fill){
  $g.FillRectangle($fill,$left,$v,$width,36)
  $g.DrawString($name,$f,$navy,$left+11,$v+5)
 }
+mark '档案馆' 100 5 -14 -100 $mint
+mark '合奏厅' 113 14 40 -69 $mint
+mark '货场' 99 38 -45 68 $sun
+mark '零号线' 113 38 35 57 $sun
 mark '机舱' 0 0 -93 -60 $ivory
 mark '海关' 0 14 -95 -27 $ivory
 mark '行李' 8 18 -81 30 $ivory

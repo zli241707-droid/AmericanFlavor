@@ -1,16 +1,32 @@
 const fs=require('fs'), path=require('path')
 process.chdir(__dirname)
-const out='../../outputs/Tomorrow53/'
+const out='../../outputs/East54/'
 function write(f,d){fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,d)}
 function doc(n,d){write(out+n+'.md','# '+n.split('/').pop()+'\n\n'+d+'\n')}
 const files=[]
-const install=`《美国风味 · 明天见》5.3
+const install=`《美国风味 · 东岸来信》5.4
 
 1. 使用 Java 17 和 Minecraft Java 1.20.1。将 Client/AmericanFlavor-PCL.zip 原样拖入 PCL 主窗口。选新的版本名和独立游戏目录。不要拖整个开发合集。
-2. 若拖放失效，用启动器的整合包导入功能选择该 ZIP。若仍不能识别，创建原版 1.20.1 实例，从版本设置打开它的游戏目录。把 World/AmericanFlavor-World.zip 解压到 saves，确保只有一层 Tomorrow53/level.dat。如果同名目录存在，先把解压出来的新目录另取名字。
-3. 启动后点单人游戏，选择名称含「明天见 5.3」的世界。不要创建随机世界。保留聊天可见、粒子和唱片音量。平时按 1 右键手机，按 T 点击有颜色的按钮。
+2. 若拖放失效，用启动器的整合包导入功能选择该 ZIP。若仍不能识别，创建原版 1.20.1 实例，从版本设置打开它的游戏目录。把 World/AmericanFlavor-World.zip 解压到 saves，确保只有一层 East54/level.dat。如果同名目录存在，先把解压出来的新目录另取名字。
+3. 启动后点单人游戏，选择名称含「东岸来信 5.4」的世界。不要创建随机世界。保留聊天可见、粒子和唱片音量。平时按 1 右键手机，按 T 点击有颜色的按钮。
 4. 存档内置资源包。局域网访客和独立服玩家另行启用 Client/Harbor.zip。音频为用户提供，分享前请确认授权。`
-const manual=`## 5.3 · 明天见
+const manual=`## 5.4 · 东岸来信
+
+东岸在学院以东，公寓站东行即可看到。下车后可从手机选择目的地，东岸叫车只带本人。右键带字的设备，按 T 选择。剧情场景仍然全队同行。
+
+- 课堂冲突后到档案馆。沿红毯调查两侧书架，查看借阅机，铜门内取原始签名，再去曹记交班。
+- 码头选货后去旧货场东侧看单。三台设备从西往东控制列、排、落钩。看悬灯对准黄线，提货后向学院报到。
+- 学院答辩后去零号线检票。穿过亮灯的闸门，一人过线全员换站。错过列车从最近一站重来。取信回公寓站，右键站牌接入延迟禁区。
+- 双人厅可以录制左手再演奏右手，也能两人同时踩键。完成后获得演出费。公寓床头柜提供休息、买房、装修和备用钥匙。
+- 结局后仍可回到东岸，挑战更快的零号线。
+
+**屋顶电台**　沿合奏厅东外墙的楼梯上楼。看灯柱调频，再在公寓电脑上收邮件，去合奏厅旧手柄读取邀请。电脑在供电后可再次右键，终局投票和记忆场景期间先完成剧情。
+
+**分店和片尾**　完成提货后，货场西侧烟熏炉可以接单。先看客流再订货，白烟出现后起锅，有剩菜先分出去。两次营业并完成生日合奏后，片尾再上屋顶搜台。东岸站可借马，潜行下马后回租借处归还。
+
+**鸽子的迁徙**　延迟战后查看公寓合影。走和本周目经历相符的玻璃桥。每段出发点身后都有留声机，走错或掉落可以从该段重来。公寓合影也能接续。
+
+## 5.3 · 明天见
 
 首次催债后进入夜班超市。完成爵士演奏后，去后台寻找原带。向天津职业学院交信后穿过两道扫描线，调查代发的消息。记忆长廊后接通电话，踩亮灯带，最后回公寓电脑投票。多人可以分头守住不同座位。
 
@@ -51,14 +67,14 @@ const server=`同一局域网可由一人进入新世界，再对局域网开放
 独立服请将 ServerPack.zip 完整解压到空目录，确保 java -version 为 17。运行解压后的 StartServer.bat，首次联网获取并校验官方服务端。阅读并接受 EULA 后才把 eula.txt 改为 eula=true 并重启。若策略禁止运行 PowerShell 脚本，手动将官方 1.20.1 服务端放在该目录，命名 server.jar，使用 java -Xms1G -Xmx3G -jar server.jar nogui，按官方提示处理许可。
 
 默认正版验证和白名单开启，在服务端控制台逐人执行 whitelist add 玩家名。结束前执行 stop。请备份整个世界目录。人数上限配置为 8，本版未测试。`
-const auto='按要求未运行 5.3 回归与指令解析，旧版脚本尚未覆盖新增关卡。'
+const auto='按要求未运行 5.4 回归与指令解析，旧版脚本尚未覆盖新增关卡。'
 const live='未启动客户端，未验证导入或通关。'
 const multi='本版本未运行联机测试。'
 const bugs='北海道篇为架空剧情，人物及旅行规则均为虚构。电脑使用场景投影与聊天菜单，窗口跟随视角。追逐以冰船模拟，未制作跨城道路。签证与对质采用机关挑战。角色使用原版模型，对话用动作栏和聊天按钮，尚无独立图形手机、照片导出、完整小地图或完整电影镜头。章节为压缩流程，校园、失约空间、经营和伙伴系统仍需扩展。日程按游戏刻计时。多人共享账本，非独立个人经济。\n\n'+live+'\n\n'+multi
 for(const [k,d] of Object.entries({'Documentation/安装说明':install,'Documentation/玩家手册':manual,'Documentation/服务器部署指南':server,'Tests/自动化测试报告':auto,'Tests/实际游玩测试报告':live,'Tests/多人联机测试报告':multi,'Tests/已知问题':bugs,README:install+'\n\n'+manual}))doc(k,d)
-const status='美国风味 · 明天见 5.3。未测试。构建使用 node build.cjs --package-only，再执行 node publish.cjs 和 node pack.cjs。'
-const notes={PROJECT_STATUS:status,DEVELOPMENT_PLAN:'先做干净实例导入与自然步行全流程，再验证中途加入、重连和真实联机。以实机问题决定后续扩展。',TASKS:'待办：客户端复核曹记视角、手机信息层级、计时宽容度、全结局及多人分歧。',GAME_DESIGN:manual,STORY_BIBLE:'主角欠陈嘉乐 300。曹记空座和飞机上的马上到构成首尾呼应。还钱、兑现约定、记忆选择和最终投票共同决定收尾。角色均为架空喜剧设定。',WORLD_DESIGN:'潮汐港的机场站南侧是曹记，东侧街区有公寓和钟楼。世界地图与交互点见 World。剧情空间由事件进入。',TEST_REPORT:[auto,live,multi].join('\n\n'),KNOWN_ISSUES:bugs,CHANGELOG:'5.3 加入超市夜班、原带重混、学院门禁与最后通话。城市开放夜市、街机、街区来电与取景册。5.2 添加沉船、北环列车、雪村、通关后活动和二周目宿舍回忆。5.1 RC1 新增驾驶、分瓶冷藏、移动投影、酒窖五种回答及回店演出。5.1 A1 新增北海道旅行、精酿与承诺审判，macOS 访达菜单。5.0 A1 新增旧网吧、博物馆和地窖伙伴线。R3 将校名统一为天津职业学院。R2 调整开场餐具、座位和重复生成逻辑。增加对白分页、预约回信、失约反馈、流水、烤蚝出炉与重试。修复续单误领赴约奖励，终局锁定账本。'}
-for(let [k,v] of Object.entries({...Object.fromEntries(Object.entries(notes).map(([k,v])=>[k+'.md','# '+k+'\n\n'+v+'\n'])), 'BUILD_STATUS.json':JSON.stringify({version:'5.3.0',files,embedded:false,tests:'skipped by request',clientOpening:false,normalClear:false,remoteTest:false},null,2),'ASSET_MANIFEST.json':JSON.stringify({world:'world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs',icons:'art.cjs',music:'用户提供的爱在痛苦后作数、love me、Corona',audio:require('./audio/audio.json')},null,2)})){
+const status='美国风味 · 东岸来信 5.4。未测试。构建使用 node build.cjs --package-only，再执行 node publish.cjs 和 node pack.cjs。'
+const notes={PROJECT_STATUS:status,DEVELOPMENT_PLAN:'先做干净实例导入与自然步行全流程，再验证中途加入、重连和真实联机。以实机问题决定后续扩展。',TASKS:'待办：客户端复核曹记视角、手机信息层级、计时宽容度、全结局及多人分歧。',GAME_DESIGN:manual,STORY_BIBLE:'主角欠陈嘉乐 300。曹记空座和飞机上的马上到构成首尾呼应。还钱、兑现约定、记忆选择和最终投票共同决定收尾。角色均为架空喜剧设定。',WORLD_DESIGN:'潮汐港的机场站南侧是曹记，东侧街区有公寓和钟楼。东岸从沿港公路向东延伸，北侧档案馆和合奏厅，南侧货场和地铁。世界地图与交互点见 World。剧情空间由事件进入。',TEST_REPORT:[auto,live,multi].join('\n\n'),KNOWN_ISSUES:bugs,CHANGELOG:'5.4 扩建东岸，加入代签案、吊车提货、合奏、零号线、购房、屋顶电台、分店经营、失约回忆桥及片尾聚会。5.3 加入超市夜班、原带重混、学院门禁与最后通话。城市开放夜市、街机、街区来电与取景册。5.2 添加沉船、北环列车、雪村、通关后活动和二周目宿舍回忆。5.1 RC1 新增驾驶、分瓶冷藏、移动投影、酒窖五种回答及回店演出。5.1 A1 新增北海道旅行、精酿与承诺审判，macOS 访达菜单。5.0 A1 新增旧网吧、博物馆和地窖伙伴线。R3 将校名统一为天津职业学院。R2 调整开场餐具、座位和重复生成逻辑。增加对白分页、预约回信、失约反馈、流水、烤蚝出炉与重试。修复续单误领赴约奖励，终局锁定账本。'}
+for(let [k,v] of Object.entries({...Object.fromEntries(Object.entries(notes).map(([k,v])=>[k+'.md','# '+k+'\n\n'+v+'\n'])), 'BUILD_STATUS.json':JSON.stringify({version:'5.4.0',files,embedded:false,tests:'skipped by request',clientOpening:false,normalClear:false,remoteTest:false},null,2),'ASSET_MANIFEST.json':JSON.stringify({world:'world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs + east.cjs + promises.cjs',icons:'art.cjs',music:'用户提供的爱在痛苦后作数、love me、Corona',audio:require('./audio/audio.json')},null,2)})){
  if(fs.existsSync('../../'+k)&&!fs.existsSync('previous/'+k))write('previous/'+k,fs.readFileSync('../../'+k))
  write('../../'+k,v);write(out+k,v)
 }

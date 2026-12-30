@@ -1,5 +1,5 @@
 {
-  "world": "world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs",
+  "world": "world.cjs + restaurant.cjs + north.cjs + wreck.cjs + memory.cjs + tomorrow.cjs + east.cjs + promises.cjs",
   "icons": "art.cjs",
   "music": "用户提供的爱在痛苦后作数、love me、Corona",
   "audio": {
