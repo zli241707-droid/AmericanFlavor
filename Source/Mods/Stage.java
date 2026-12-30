@@ -1,0 +1,268 @@
+package af.pocket;
+
+import static af.pocket.Pocket.*;
+import java.util.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.api.distmarker.Dist;
+
+@Mod.EventBusSubscriber(modid="afpocket",value=Dist.CLIENT)
+public final class Stage {
+ record Option(int id,String label){}
+ record Card(int id,int q,int room,String who,String text,List<Option> actions,boolean voice){}
+ record Hit(int x,int y,int w,int h,int id){}
+ static final ArrayList<Card> log=new ArrayList<>(), choices=new ArrayList<>();
+ static final Deque<Card> queue=new ArrayDeque<>();
+ static final Set<String> seen=new HashSet<>();
+ static int priority(Card c){
+  int n=c.actions.get(0).id;
+  if(n==100||n==327||n==63||n==52||n==51||n>=712&&n<=715||n==604)return 4;
+  if(n==915||n==80||n==740||n==800||n==101||n==401||n==405||n==716)return 0;
+  return c.voice?3:2;
+ }
+ static Object world;
+ static int serial,epoch=-1,clock,start,scene=-1,room=-1,lastChoice,toastEnd;
+ static Card active;
+ static String toast="";
+ static boolean pending,auto=true,finish,wasOpen;
+ static final int BG=0xf2111c29,PANEL=0xf5203446;
+ static final String[] roles={"陈嘉乐","风味人","美国风味人","万学斌","曹子","唐叔","教授","审核官","小瑶绪","梅","机长","乘务员","小周","阿桑","老马","夏","司机","档案员","七年前","录音","CZW","快递员","门外的人"};
+ static Card decode(CompoundTag tag){
+  String s=tag.m_128461_("body").replace('↵','\n');
+  for(int i=0;i<24;i++){
+   String k="v"+i;
+   if(!s.contains("{"+k+"}"))break;
+   String value=tag.m_128461_(k);
+   if(value.isEmpty())value=""+get(tag,k);
+   s=s.replace("{"+k+"}",value);
+  }
+  String name="潮汐港";
+  for(String who:roles)if(s.startsWith(who)&&s.length()>who.length()&&" ：:　/".indexOf(s.charAt(who.length()))>=0){
+   name=who;s=s.substring(who.length()).replaceFirst("^[ ：:　/]+","");break;
+  }
+  var a=tag.m_128437_("buttons",10);
+  List<Option> opts=new ArrayList<>();
+  for(int i=0;i<a.size();i++){var o=a.m_128728_(i);int id=get(o,"id");if(id>0&&id<10000)opts.add(new Option(id,o.m_128461_("name")));}
+  return new Card(get(tag,"id"),get(tag,"scene"),get(tag,"room"),name,s,opts,get(tag,"voice")==1||!name.equals("潮汐港"));
+ }
+ static List<String> wrap(String s,int w){
+  List<String> result=new ArrayList<>();
+  for(String line:s.split("\n")){
+   while(!line.isEmpty()){
+    String part=cut(line,w);
+    if(part.isEmpty())break;
+    result.add(part);line=line.substring(part.length());
+   }
+  }
+  return result;
+ }
+ static int tint(Card c){return switch(c.who){case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
+ static void reset(){
+  serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
+ }
+ static void notice(String s){toast=s;toastEnd=clock+56;}
+ static void receive(Card c){
+  if(c.id<=serial)return;
+  serial=c.id;
+  log.add(c);if(log.size()>150)log.remove(0);
+  if(!c.actions.isEmpty()){
+   if(c.q!=scene||c.room!=room)return;
+   if(clock-lastChoice>3&&!(mc().f_91080_ instanceof Dialog))choices.clear();
+   choices.removeIf(p->p.actions.equals(c.actions));
+   choices.add(c);choices.sort(Comparator.comparingInt(Stage::priority));lastChoice=clock;
+   if(!(mc().f_91080_ instanceof Pocket.Desk)&&!(mc().f_91080_ instanceof Pocket.Phone))pending=true;
+   else notice("R  查看新选项");
+   return;
+  }
+  if(c.text.isEmpty())return;
+  if(c.text.startsWith("✦")||c.text.startsWith("◆")){notice(c.text);return;}
+  if(!c.voice&&queue.size()>3){notice(c.text);return;}
+  if(active!=null&&active.text.equals(c.text)&&clock-start<20)return;
+  queue.addLast(c);
+ }
+ static void open(boolean history){if(state()!=null)mc().m_91152_(new Dialog(history));}
+ @SubscribeEvent public static void input(InputEvent.Key e){
+  if(e.getAction()!=1||mc().f_91080_!=null||state()==null)return;
+  switch(e.getKey()){
+   case 88 -> hidden=true;
+   case 82 -> {if(choices.isEmpty())notice("暂无选项 · 右键人物或物件");else open(false);}
+   case 76 -> open(true);
+   case 74 -> {auto=!auto;notice(auto?"自动播放":"手动 · 按 Enter 继续");}
+   case 257,335 -> advance();
+   case 75 -> {if(active!=null&&seen.contains(active.text))active=null;}
+  }
+ }
+ static void advance(){
+  if(active==null)return;
+  if(!finish&&!Pocket.full&&clock-start<active.text.length()){finish=true;return;}
+  seen.add(active.text);active=null;
+ }
+ @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
+  if(e.phase!=TickEvent.Phase.END)return;
+  if(world!=mc().f_91073_){reset();world=mc().f_91073_;cutId=-1;}
+  var t=state();if(t==null)return;
+  if(get(t,"epoch")!=epoch){reset();epoch=get(t,"epoch");}
+  clock++;shot(t);
+  int q=get(t,"q"),n=get(t,"night");
+  if(scene!=q||room!=n){
+   choices.clear();pending=false;scene=q;room=n;
+   if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
+  }
+  var a=t.m_128437_("panels",10);
+  for(int i=a.size()-1;i>=0;i--){var c=a.m_128728_(i);if(get(c,"id")>serial)receive(decode(c));}
+  if(active!=null&&auto&&clock-start>Math.max(42,Math.min(140,active.text.length()*2+20))){seen.add(active.text);active=null;}
+  if(active==null&&!queue.isEmpty()){active=queue.removeFirst();start=clock;finish=false;}
+  if(pending&&!choices.isEmpty()&&mc().f_91080_==null&&clock-lastChoice>=1&&get(t,"cinema")==0){pending=false;open(false);}
+  if(mc().f_91080_ instanceof Dialog d&&!d.history)pending=false;
+ }
+ static void portrait(GuiGraphics g,int x,int y,Card c){
+  int tone=tint(c),hair=c.who.equals("曹子")?0xff713c32:0xff16233b;
+  rect(g,x,y,29,29,0xff315064);rect(g,x+3,y+21,23,8,tone);
+  rect(g,x+7,y+5,15,16,0xffffc49f);rect(g,x+5,y+3,19,6,hair);rect(g,x+5,y+6,3,9,hair);
+  rect(g,x+20,y+5,4,7,hair);rect(g,x+14,y+8,5,2,hair);
+  int lid=clock%73<3?1:3;
+  rect(g,x+10,y+12,2,lid,INK);rect(g,x+17,y+12,2,lid,INK);
+  if(c.who.equals("万学斌"))rect(g,x+7,y+11,15,1,INK);
+  if(c.who.equals("曹子"))rect(g,x+5,y+2,19,4,WHITE);
+  rect(g,x+13,y+17,4,active==c&&clock-start<c.text.length()&&clock%6<3?2:1,0xff904334);
+ }
+ static void caption(GuiGraphics g,int width,int bottom){
+  if(active==null)return;
+  int w=Math.min(332,width-14),x=(width-w)/2;
+  String s=active.text;
+  if(!finish&&!Pocket.full)s=s.substring(0,Math.min(s.length(),Math.max(1,clock-start+1)));
+  var lines=wrap(s,w-54);
+  int y=bottom-49;
+  rect(g,x,y,w,48,0xe7101927);rect(g,x,y,2,48,tint(active));portrait(g,x+7,y+9,active);
+  label(g,active.who,x+43,y+5,tint(active));label(g,auto?"J  手动":"Enter  继续",x+w-66,y+5,GRAY);
+  for(int i=Math.max(0,lines.size()-3),row=0;i<lines.size();i++,row++)label(g,lines.get(i),x+43,y+16+row*10,WHITE);
+ }
+ @SubscribeEvent public static void overlay(RenderGuiEvent.Post e){
+  if(state()==null||mc().f_91080_!=null||Pocket.shutter>0)return;
+  GuiGraphics g=e.getGuiGraphics();int w=g.m_280182_(),h=g.m_280206_();
+  bars(g,w,h);caption(g,w,h-51);
+  if(clock<toastEnd){String line=cut(toast,Math.min(w-24,247));rect(g,6,25,width(line)+12,18,BG);label(g,line,12,30,GOLD);}
+  if(!choices.isEmpty())label(g,"R  选项",8,h-17,SEA);
+ }
+ static int cutId=-1;
+ static long started;
+ static CompoundTag focus;
+ static boolean hidden;
+ static double duration(){return (System.nanoTime()-started)/1e9;}
+ static void shot(CompoundTag t){
+  if(cutId==get(t,"cut56"))return;
+  cutId=get(t,"cut56");focus=t.m_128469_("focus");started=System.nanoTime();hidden=false;
+ }
+ static double blend(){
+  if(hidden||focus==null||cutId<=0||mc().f_91080_!=null)return 0;
+  double u=duration()/2.8;
+  if(u>=1||u<0)return 0;
+  var t=state();
+  if(t==null||get(t,"free")==1||get(t,"cinema")!=0)return 0;
+  return Math.pow(Math.sin(Math.PI*u),1.4);
+ }
+ static void bars(GuiGraphics g,int w,int h){
+  double a=blend();if(a<=.01)return;
+  int b=(int)(a*h*.075);
+  rect(g,0,0,w,b,INK);rect(g,0,h-b,w,b,INK);
+  if(b>9)label(g,"AF    /    "+focus.m_128461_("name"),9,(b-8)/2,SEA);
+ }
+ static double aim(String axis,double f){return .5+get(focus,"a"+axis)*(1-f)+get(focus,"b"+axis)*f;}
+ static double cap(double x,double k){return Math.max(-k,Math.min(k,x));}
+ @SubscribeEvent public static void angles(ViewportEvent.ComputeCameraAngles e){
+  double a=blend();if(a==0)return;
+  var p=mc().f_91074_;var t=state();
+  if(p==null||t==null||get(t,"exam")>0||get(t,"q")==24||get(t,"race")>0||get(t,"night")==10||get(t,"night")==18)return;
+  double u=Math.min(1,duration()/2.8);u=u*u*(3-2*u);
+  double x=aim("x",u)-p.m_20185_(),y=aim("y",u)-p.m_20186_()-1.62,z=aim("z",u)-p.m_20189_();
+  double d=Math.hypot(x,z);
+  if(d<.9||d>23||Math.abs(y)>10)return;
+  double yaw=Math.IEEEremainder(Math.toDegrees(Math.atan2(-x,z))-e.getYaw(),360);
+  double pitch=-Math.toDegrees(Math.atan2(y,d))-e.getPitch();
+  e.setYaw((float)(e.getYaw()+cap(yaw,22)*a));
+  e.setPitch((float)(e.getPitch()+cap(pitch,11)*a));
+ }
+
+
+ static double lens(){
+  var t=state();
+  if(t==null||get(t,"free")==1||mc().f_91080_!=null)return 0;
+  if(get(t,"cinema")==1)return 1;
+  if(active==null||!active.voice||get(t,"exam")>0||get(t,"q")==24||get(t,"night")>0)return 0;
+  return Math.max(0,Math.min(1,Math.min((clock-start)/10.0,(42-(clock-start))/12.0)))*.42;
+ }
+ @SubscribeEvent public static void focus(ViewportEvent.ComputeFov e){
+  double f=Math.max(lens(),blend());if(f>0)e.setFOV(e.getFOV()*(1-.085*f));
+ }
+ static final class Dialog extends Screen {
+  final boolean history;int index,top,selected;
+  final List<Hit> hit=new ArrayList<>();
+  Dialog(boolean h){super(Component.m_237113_(h?"回看":"对话"));history=h;}
+  @Override public boolean m_7043_(){return false;}
+  List<Card> list(){return history?log:choices;}
+  Card current(){var a=list();if(a.isEmpty())return null;index=Math.max(0,Math.min(index,a.size()-1));return a.get(a.size()-1-index);}
+  void turn(int n){index=Math.max(0,Math.min(list().size()-1,index+n));selected=top=0;}
+  void click(int id){
+   if(id==-1){turn(1);return;}if(id==-2){turn(-1);return;}
+   if(id==-3){m_7379_();return;}
+   Card c=current();if(history||c==null||c.room!=room||c.q!=scene)return;
+   if(c.actions.stream().noneMatch(o->o.id==id))return;
+   choices.remove(c);pending=false;m_7379_();send(id);
+  }
+  void button(int a,int b,int w,int h,int id,String s,boolean sel){
+   rect(graphics,a,b,w,h,sel?SEA:PANEL);
+   middle(graphics,cut(s,w-6),a+w/2,b+(h-8)/2,sel?INK:WHITE);
+   hit.add(new Hit(a,b,w,h,id));
+  }
+  GuiGraphics graphics;
+  @Override public void m_88315_(GuiGraphics g,int mx,int my,float dt){
+   if(state()==null){m_7379_();return;}
+   graphics=g;hit.clear();Card c=current();int w=Math.min(328,f_96543_-14),x=(f_96543_-w)/2,h=f_96544_;
+   if(c==null){middle(g,"尚无记录 · Esc 返回",f_96543_/2,h/2,WHITE);return;}
+   var lines=wrap(c.text,w-55);
+   int head=28+Math.min(5,Math.max(2,lines.size()))*10,limit=Math.min(7,Math.max(2,(h-head-46)/19)),rows=history?0:Math.min(limit,c.actions.size());
+   int y=h-head-rows*19-35;
+   rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
+   label(g,history?"回看   /   "+c.who:c.who,x+44,y+8,tint(c));
+   label(g,""+(list().size()-index)+" / "+list().size(),x+w-50,y+8,GRAY);
+   for(int i=0;i<Math.min(5,lines.size());i++)label(g,lines.get(i),x+44,y+20+i*10,WHITE);
+   selected=Math.max(0,Math.min(selected,c.actions.size()-1));
+   top=Math.max(0,Math.min(top,Math.max(0,c.actions.size()-limit)));
+   if(selected<top)top=selected;if(selected>=top+limit)top=selected-limit+1;
+   for(int i=0;i<rows;i++){
+    int b=y+head+i*19;Option o=c.actions.get(i+top);
+    button(x+7,b,w-14,17,o.id,(i+1)+"   "+o.label,mx>=x+7&&mx<x+w-7&&my>=b&&my<b+17||selected==i+top);
+   }
+   int bw=(w-18)/3;
+   button(x+6,h-29,bw,16,-1,"← 上一条",false);button(x+9+bw,h-29,bw,16,-2,"下一条 →",false);button(x+12+bw*2,h-29,bw,16,-3,"Esc 返回",false);
+   if(y>56&&!history)caption(g,f_96543_,y-3);
+   if(!history&&c.actions.size()>limit)label(g,"滚轮查看更多",x,y-10,GOLD);
+  }
+  @Override public boolean m_6375_(double x,double y,int b){
+   if(b!=0)return false;
+   for(var item:hit)if(x>=item.x&&x<item.x+item.w&&y>=item.y&&y<item.y+item.h){click(item.id);return true;}
+   return false;
+  }
+  @Override public boolean m_6050_(double x,double y,double delta){
+   if(history||current()==null||current().actions.size()<=1)turn(delta>0?1:-1);else selected+=delta>0?-1:1;return true;
+  }
+  @Override public boolean m_7933_(int k,int scan,int mod){
+   if(k==263){turn(1);return true;}if(k==262){turn(-1);return true;}
+   if(k==265||k==264){selected+=k==265?-1:1;return true;}
+   Card c=current();
+   if(!history&&c!=null){
+    int i=k==257?selected:k>=49&&k<=55?top+k-49:-1;
+    if(i>=0&&i<c.actions.size()){click(c.actions.get(i).id);return true;}
+   }
+   return super.m_7933_(k,scan,mod);
+  }
+ }
+}

@@ -38,7 +38,7 @@ public final class Pocket {
  static void send(int n){if(mc().m_91403_()!=null)mc().m_91403_().m_246623_("trigger af_pick set "+n);}
  static final String[] GOALS={"等曹子摆好碗筷","海关 · 回答梅","行李转盘","找唐叔买票","乘坐机场巴士","入城","公寓 · 开门","右键电脑","登录国服","重连","校园专线","床头抽屉","调查合影","修复配电箱","门外来客","右键手机收信","历史课与夜班","爵士学院","研究所 · 夏","码头 · 小周","挑选生蚝","货场 · 查单","学院答辩","地铁 · 检票","躲开红色车道","公寓合影","电脑前投票","曹记 · 六号桌"};
  static final int[][] POINTS={{21,39},{0,14},{8,18},{16,18},{20,26},{66,26},{66,18},{66,10},{66,10},{66,10},{66,10},{61,12},{61,16},{71,12},{66,18},{66,18},{83,12},{42,12},{43,38},{65,41},{65,41},{100,36},{85,10},{113,39},{66,26},{61,16},{66,10},{21,39}};
- static final String[] NIGHT={"港区","旧网吧","历史博物馆","曹记地窖","午夜机场","签证处","双人旅行","改签风波","地下酒窖","北环线","沉船","宿舍","夜班超市","原声带","实验室","最后一通电话","周四夜市","游乐厅","零号线","失约之桥"};
+ static final String[] NIGHT={"港区","旧网吧","历史博物馆","曹记地窖","午夜机场","签证处","双人旅行","改签风波","地下酒窖","北环线","沉船","宿舍","夜班超市","原声带","实验室","最后一通电话","周四夜市","游乐厅","零号线","失约之桥","回声放映室"};
  static String goal(CompoundTag t){
   int q=get(t,"q"),n=get(t,"night"),s=get(t,"sub");
   if(n>0)return n<NIGHT.length?NIGHT[n]:"剧情中";
@@ -114,15 +114,6 @@ public final class Pocket {
     label(g,cut(goal(t),87),x+3,54,GOLD);
     var p=mc().f_91074_;int[] a=target(t);int d=(int)Math.round(Math.hypot(p.m_20185_()-a[0],p.m_20189_()-a[1]));
     label(g,get(t,"finished")==1?"M 手机   N 地图":d+" m   "+(d>40?"手机叫车":"步行"),x+3,65,WHITE);
-   }
-   String text=t.m_128461_("line");
-   if(get(t,"speech")>0&&!text.isEmpty()){
-    int split=text.indexOf("  ");String who=split>0?text.substring(0,split):"潮汐港",body=split>0?text.substring(split+2):text;
-    int ww=Math.min(w-12,260),x=(w-ww)/2,y=h-98;
-    if(!full)body=body.substring(0,Math.min(body.length(),get(t,"frame")+2));
-    rect(g,x,y,ww,36,0xdb09121e);rect(g,x,y,2,36,SEA);
-    label(g,who,x+7,y+4,who.equals("曹子")?GOLD:who.equals("万学斌")?PINK:SEA);
-    String one=cut(body,ww-14);label(g,one,x+7,y+15,WHITE);if(body.length()>one.length())label(g,cut(body.substring(one.length()),ww-14),x+7,y+25,WHITE);
    }
   }
  }
@@ -262,12 +253,12 @@ public final class Pocket {
     case 4->{text(10,40,"约定倒计时 "+(get(t,"clock")/20)+" 秒",WHITE);row(1,"日程详情",102);pair(2,"马上到",110,"在路上",111);pair(3,"刚出门",112,"快了",113);pair(4,"今天有事",114,"下次一定",115);row(5,"查看来电与邀请",900);}
     case 5->{text(10,40,cut(goal(t),141),SEA);row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",900);if(fin==1)row(6,"已解锁结局",601);}
     case 6->{text(10,45,"关闭终端后拍摄当前画面",WHITE);text(10,61,"保存到 screenshots",GRAY);row(2,"拍照并尝试地标打卡",-103);row(3,"取景册 "+get(t,"album")+" / 5",741);}
-    case 7->{row(0,"爱在痛苦后作数",81);row(1,"love me",84);row(2,"Corona",85);row(3,"停止播放",82);row(4,"自动播放开关",83);}
+    case 7->{row(0,"主题曲 · 爱在痛苦后作数",81);pair(1,"love me",84,"Corona",85);pair(2,"自我介绍",970,"Petty",971);pair(3,"近况",972,"changeonce",973);row(4,"I Need U",974);pair(5,"停止",82,"自动开关",83);text(10,158,"后五首为剧情剪辑",GRAY);}
     case 8->{row(0,"陈嘉乐 · 共同记忆 "+get(t,"trust"),4);row(1,"曹子 · 耐心 "+get(t,"patience"),901);row(2,"万学斌 · 约自习",902);row(3,"阿桑 · 演出",903);row(4,"小瑶绪 · 账单",101);}
     case 9->{row(0,"送最近队友 25",905);row(1,"送最近队友一条鱼",906);row(2,"邀请最近队友换位",907);row(3,"同意换位",908);row(4,"拒绝换位",909);text(10,143,"近距离有效，换位需双方同意",GRAY);}
     case 10->{row(0,"回公寓站",804);row(1,"查看购房与装修",910);row(2,"桌面程序",911);row(3,"个人收支",209);if(fin==1)row(4,"结局后生活",602);}
     case 11->{row(0,map?"隐藏小地图":"显示小地图",-104);row(1,full?"逐字对白":"整句对白",-105);row(2,"关闭手机",-99);pair(3,"自由视角",915,"跟随运镜",916);text(10,120,"M 手机   N 地图   V 字幕",GRAY);text(10,137,"拖动顶栏可移动窗口",WHITE);}
-    case 12->{if(n>0){row(0,"返回入口",410);row(1,"回到城市",411);}else if(q==16||fin==1){pair(0,"旧网吧",401,"博物馆",402);pair(1,"地窖",403,"午夜机场",404);row(2,"北海道没有回程票",405);pair(3,"夜市",716,"游乐厅",717);if(fin==1){row(4,"北环末班车",600);row(5,"提议下一周目",603);}}else{row(0,"当前可玩活动",900);}}
+    case 12->{if(n>0){row(0,"返回入口",410);row(1,"回到城市",411);}else if(q==16||fin==1){pair(0,"旧网吧",401,"博物馆",402);pair(1,"地窖",403,"午夜机场",404);row(2,"北海道没有回程票",405);pair(3,"夜市",716,"游乐厅",717);if(fin==1){row(4,"北环末班车",600);row(5,"提议下一周目",603);row(6,"回声放映室",960);}}else{row(0,"当前可玩活动",900);}}
    }
    btn(10,179,69,15,page==0?"关闭":"主屏",page==0?-99:-100,GRAY);btn(82,179,70,15,"快捷菜单",900,SEA);
   }

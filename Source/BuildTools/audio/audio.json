@@ -43,5 +43,60 @@
     "peak": 0.72,
     "snrDb": 26.6,
     "sha256": "f4f9b704cd99d63a1ef4047499771466993609aef3b0baae9676f3935a468c3b"
+  },
+  "intro": {
+    "title": "自我介绍",
+    "start": 0.55,
+    "end": 11.5,
+    "duration": 10.95,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "VORBIS",
+    "peak": 0.65,
+    "sha256": "42737d904d9410bc4289ef0ae7594f2db54abd03c75af88149136045d91404fb"
+  },
+  "petty": {
+    "title": "Petty",
+    "start": 72.8,
+    "end": 91.8,
+    "duration": 19.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "VORBIS",
+    "peak": 0.529,
+    "sha256": "e8996a30267810920f7e9b2630437bbeff8d367d92e8289694e48133d2d62f22"
+  },
+  "recent": {
+    "title": "近况",
+    "start": 0.25,
+    "end": 18.3,
+    "duration": 18.05,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "VORBIS",
+    "peak": 0.65,
+    "sha256": "cc93f9e3d12538680ba83886cc673256062d635631907a5c8cd959b45e9d4576"
+  },
+  "change": {
+    "title": "changeonce",
+    "start": 0.1,
+    "end": 23.2,
+    "duration": 23.1,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "VORBIS",
+    "peak": 0.594,
+    "sha256": "352f2e25b11a13ac40dcced8c2f9565405a2e25086e0f72dcdaa60ecda286b81"
+  },
+  "need": {
+    "title": "I Need U",
+    "start": 30.5,
+    "end": 59.8,
+    "duration": 29.3,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "VORBIS",
+    "peak": 0.478,
+    "sha256": "072ead23e40e35ed93bab0e50384689efd6ba22bca61478a62f0061ed76da3be"
   }
 }

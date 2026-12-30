@@ -204,7 +204,7 @@ function zip(entries){
 function art(dir){
  const entries={'pack.mcmeta':{pack:{pack_format:15,description:'美国风味 • 越洋行李 / 327'}}};
  const catalog={}
- for(const cue of ['theme','arrival','love_me','boss','corona']){
+ for(const cue of Object.keys(require('./audio/audio.json'))){
   const audio=fs.readFileSync(path.join(__dirname,'audio',cue+'.ogg'))
   const spec=require('./audio/audio.json')[cue]
   if(audio.toString('ascii',0,4)!=='OggS'||require('crypto').createHash('sha256').update(audio).digest('hex')!==spec.sha256)throw Error('Invalid Vorbis file '+cue)
@@ -214,6 +214,7 @@ function art(dir){
  entries['assets/af/sounds.json']=catalog
  for(const lang of ['zh_cn','en_us'])entries['assets/af/lang/'+lang+'.json']={'af.caption.theme':'主题曲 · 爱在痛苦后作数','af.caption.arrival':'潮汐港 · 片头间奏','af.caption.love_me':'sctemtwave · love me','af.caption.boss':'跨洋延迟 · love me'}
  for(const lang of ['zh_cn','en_us'])entries['assets/af/lang/'+lang+'.json']['af.caption.corona']='爵士学院 · Corona'
+ for(const lang of ['zh_cn','en_us'])for(const [k,v] of Object.entries(require('./audio/audio.json')))if(v.title)entries['assets/af/lang/'+lang+'.json']['af.caption.'+k]=v.title
  const icons=[];
  for(const [name,raw] of Object.entries(sprites)){
   const rows=raw.trim().split('\n').map(x=>x.trim());
