@@ -218,16 +218,23 @@ require('./pocket.cjs')({F:functions,fn,cmd,live,pick,at,iff,inc,set,title,say,m
 require('./theatre.cjs').events({F:functions,fn,cmd,pick,live,set,inc,iff,sound,say,title,menu,J,txt})
 require('./score56.cjs')({F:functions,fn,cmd,iff,set,pick})
 require('./direction.cjs')({F:functions,fn,cmd,iff,set,inc,sound,J,live,at})
+require('./dinner.cjs')({F:functions,fn,cmd,iff,set,inc,sound,J,txt,live,pick,menu,say})
 fn('live',live)
 fn('pick',pick)
 require('./panels.cjs')({F:functions,fn,cmd,iff,set,inc,J})
-for(const k in functions)functions[k]=functions[k].flat(Infinity).filter(Boolean);for(let [name,lines] of Object.entries(functions)){
+// 1.20.1 logs a codec error when text_display has no explicit alignment.
+function normalizeDisplay(c) {
+ if (!c.includes('summon text_display ') || c.includes('alignment:')) return c
+ return c.replace(/(summon text_display [^{]+)\{/, '$1{alignment:"center",')
+}
+for(const k in functions)functions[k]=functions[k].flat(Infinity).filter(Boolean).map(normalizeDisplay)
+for(let [name,lines] of Object.entries(functions)){
  for(let l of lines)for(let [,ref] of l.matchAll(/function af:([a-z0-9_/]+)/g))if(!functions[ref])throw Error(name+' -> '+ref)
  write(data+'af/functions/'+name+'.mcfunction',lines.map(l=>l.replace(/ {2,}run /g,' run ')).join('\n')+'\n')
 }
 const {get}=require('./save.cjs')(dir,(set,fill,sign)=>{require('./world.cjs')(set,fill,sign);annex(set,fill,sign);require('./restaurant.cjs')(set,fill,sign);require('./north.cjs')(set,fill,sign);require('./wreck.cjs').build(set,fill);require('./memory.cjs').build(set,fill,sign);require('./tomorrow.cjs').build(set,fill,sign);require('./east.cjs').build(set,fill,sign);require('./promises.cjs').build(set,fill,sign);require('./theatre.cjs').build(set,fill,sign);for(let i of [0,1])set(66,64+i,18,'iron_door[facing=north,half='+(i?'upper':'lower')+',open=false]')})
 write('build/Locations.json',{...P,...require('./east.cjs').locations})
-if(fs.existsSync('art.cjs'))require('./art.cjs')(dir)
+if(!process.argv.includes('--world-only'))require('./art.cjs')(dir)
 console.log('Functions',Object.keys(functions).length)
 
 if(!process.argv.includes('--package-only'))require('./check.cjs')(P,Q,functions,get)

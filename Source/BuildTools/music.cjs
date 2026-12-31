@@ -27,7 +27,7 @@ module.exports=({functions:F,live,pick,fn,cmd,menu,say,when})=>{
  'execute if entity @s[tag=af_quiet] run function af:music/stop',
  'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭。仍可手动点歌。','@s'),
  'execute unless entity @s[tag=af_quiet] run '+say('剧情自动播放已开启。','@s'))
- for(const [i,key] of ['menu','theme','stop','toggle','love_me','corona'].entries())pick.push('execute if score @s af_pick matches '+(80+i)+' run function af:music/'+key)
+ for(const [i,key] of ['menu','theme','stop','toggle','love_me','corona'].entries())pick.push('execute if score @s af_pick matches '+(80+i)+([1,4,5].includes(i)?' unless score #q af matches 24':'')+' run function af:music/'+key)
  F['time/16_65'].push('execute as @a[tag=!af_quiet] at @s run function af:music/arrival')
  when(27,75,'execute as @a[tag=!af_quiet] at @s run function af:music/theme')
 }
