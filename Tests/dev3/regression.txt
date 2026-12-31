@@ -1,0 +1,67 @@
+[22:06:46] [main/INFO]: [STDOUT]: Parsed functions=2239 commands=13033 errors=0
+[22:06:50] [main/INFO]: [STDOUT]: Four night episodes PASS
+[22:06:51] [main/INFO]: [STDOUT]: Travel budget PASS
+[22:06:51] [main/INFO]: [STDOUT]: Hokkaido PASS
+[22:06:52] [main/INFO]: [STDOUT]: Studio PASS
+[22:06:52] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
+[22:06:52] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
+[22:06:52] [main/INFO]: [STDOUT]: Sunken hold, pressure and one-time reward PASS
+[22:06:52] [main/INFO]: [STDOUT]: Freight and Pacific PASS
+[22:06:52] [main/INFO]: [STDOUT]: Metro PASS
+[22:06:52] [main/INFO]: [STDOUT]: Boss loss and restart PASS
+[22:06:52] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
+[22:06:52] [main/INFO]: [STDOUT]: Theme trigger states PASS
+[22:06:52] [main/INFO]: [STDOUT]: Afterstory, real cart, encore, winter and restart PASS
+[22:06:52] [main/INFO]: [STDOUT]: Apartment loop and resume PASS
+[22:06:53] [main/INFO]: [STDOUT]: Four night episodes PASS
+[22:06:53] [main/INFO]: [STDOUT]: Travel budget PASS
+[22:06:53] [main/INFO]: [STDOUT]: Hokkaido PASS
+[22:06:53] [main/INFO]: [STDOUT]: Studio PASS
+[22:06:53] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
+[22:06:53] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
+[22:06:53] [main/INFO]: [STDOUT]: Freight and Pacific PASS
+[22:06:53] [main/INFO]: [STDOUT]: Metro PASS
+[22:06:53] [main/INFO]: [STDOUT]: Boss loss and restart PASS
+[22:06:54] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
+[22:06:54] [main/INFO]: [STDOUT]: Theme trigger states PASS
+[22:06:54] [main/INFO]: [STDOUT]: Two cycles PASS
+[22:06:54] [main/INFO]: [STDOUT]: Integration path PASS: solo
+[22:06:58] [main/INFO]: [STDOUT]: Four night episodes PASS
+[22:06:58] [main/INFO]: [STDOUT]: Mounted gates PASS
+[22:06:58] [main/INFO]: [STDOUT]: Travel budget PASS
+[22:06:58] [main/INFO]: [STDOUT]: Hokkaido PASS
+[22:06:59] [main/INFO]: [STDOUT]: Studio PASS
+[22:06:59] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
+[22:06:59] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
+[22:06:59] [main/INFO]: [STDOUT]: Sunken hold, pressure and one-time reward PASS
+[22:06:59] [main/INFO]: [STDOUT]: Freight and Pacific PASS
+[22:06:59] [main/INFO]: [STDOUT]: Metro PASS
+[22:06:59] [main/INFO]: [STDOUT]: Boss loss and restart PASS
+[22:06:59] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
+[22:06:59] [main/INFO]: [STDOUT]: Theme trigger states PASS
+[22:07:00] [main/INFO]: [STDOUT]: Afterstory, real cart, encore, winter and restart PASS
+[22:07:00] [main/INFO]: [STDOUT]: Apartment loop and resume PASS
+[22:07:00] [main/INFO]: [STDOUT]: Four night episodes PASS
+[22:07:00] [main/INFO]: [STDOUT]: Mounted gates PASS
+[22:07:00] [main/INFO]: [STDOUT]: Travel budget PASS
+[22:07:00] [main/INFO]: [STDOUT]: Hokkaido PASS
+[22:07:00] [main/INFO]: [STDOUT]: Studio PASS
+[22:07:00] [main/INFO]: [STDOUT]: Corona venue entry, exit, radio PASS
+[22:07:00] [main/INFO]: [STDOUT]: Dive, pearl, two pads and one trust reward PASS
+[22:07:00] [main/INFO]: [STDOUT]: Freight and Pacific PASS
+[22:07:00] [main/INFO]: [STDOUT]: Metro PASS
+[22:07:00] [main/INFO]: [STDOUT]: Boss loss and restart PASS
+[22:07:00] [main/INFO]: [STDOUT]: Battle soundtrack trigger, mute, stop and retry PASS
+[22:07:01] [main/INFO]: [STDOUT]: Theme trigger states PASS
+[22:07:01] [main/INFO]: [STDOUT]: Two cycles PASS
+[22:07:01] [main/INFO]: [STDOUT]: Integration path PASS: two embedded players
+[22:07:04] [main/INFO]: [STDOUT]: Parsed functions=2239 commands=13033 errors=0
+[22:07:08] [main/INFO]: [STDOUT]: RADIO PASS solo
+[22:07:08] [main/INFO]: [STDOUT]: DINNER PASS solo
+[22:07:13] [main/INFO]: [STDOUT]: RADIO PASS duo
+[22:07:13] [main/INFO]: [STDOUT]: DINNER PASS duo
+RADIO MENU PASS 10 tracks
+PACKAGE PASS Client/AmericanFlavor-PCL.zip 2252 world files 10 tracks
+PACKAGE PASS Client/AmericanFlavor.mrpack 2252 world files 10 tracks
+PACKAGE PASS Client/AmericanFlavor-macOS.zip 2252 world files 10 tracks
+PACKAGE PASS Server/ServerPack.zip 2252 world files 10 tracks

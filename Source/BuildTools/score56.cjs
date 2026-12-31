@@ -1,8 +1,7 @@
-module.exports=({F,fn,cmd,iff,set,pick})=>{
+module.exports=({F,fn,cmd,iff,set})=>{
  const cues=['intro','petty','recent','change','need']
- for(const [i,key] of cues.entries()){
+ for(const key of cues){
   fn('cue/'+key,cmd('music/clear'),'stopsound @s music','playsound af:'+key+' record @s ~ ~ ~ 0.62 1',cmd('music/start/'+key))
-  pick.push('execute if score @s af_pick matches '+(970+i)+' if score #night af matches 0 unless score #q af matches 24 run function af:cue/'+key)
  }
  const play=k=>'execute as @a[tag=!af_quiet] at @s run function af:cue/'+k
  F.init.push(set('#intro56',0),set('#petty56',0))

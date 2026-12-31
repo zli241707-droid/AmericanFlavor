@@ -9,7 +9,7 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-dev.2",
+    "version": "6.0.0-dev.3",
     "baseline": "5.6.0",
     "compiled": [
       "Pocket",
@@ -40,6 +40,7 @@
         "solo",
         "duo"
       ],
+      "radioMenuTracks": 10,
       "python": 15,
       "archives": 4
     },
@@ -49,6 +50,6 @@
     "blockedBy": null,
     "released": false,
     "verifiedTracks": 10,
-    "checksums": "Tests/dev2/SHA256.txt"
+    "checksums": "Tests/dev3/SHA256.txt"
   }
 }

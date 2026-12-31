@@ -22,6 +22,29 @@ def safe(z):
     require(z.testzip() is None, 'CRC')
 
 
+def verify_radio(world, save, audio):
+    def function(name):
+        return world.read(save+'/datapacks/af/data/af/functions/'+name+'.mcfunction').decode()
+    panel = function('music/menu').splitlines()[0].split('run function af:')[-1]
+    packet = json.loads(function(panel).splitlines()[0].split(' set value ')[1])
+    buttons = packet['buttons']
+    actions = [item['id'] for item in buttons]
+    require(len(actions) == len(set(actions)) == len(audio)+2, 'radio button count')
+    routes = function('pick').splitlines()
+    for index, cue in enumerate(audio):
+        trigger = actions[index]
+        require(trigger > 0 and buttons[index]['name'], cue+' click')
+        matches = [line for line in routes if 'af_pick matches '+str(trigger)+' ' in line]
+        require(len(matches)==1 and 'unless score #q af matches 24' in matches[0], cue+' route')
+        path = matches[0].split('run function af:')[-1]
+        body = function(path)
+        require('playsound af:'+cue+' record @s ' in body and
+                'function af:music/start/'+cue in body and 'tag @s add af_battle_audio' not in body,
+                cue+' playback')
+    require(actions[-2:] == [82,83], 'radio controls')
+    print('RADIO MENU PASS',len(audio),'tracks')
+
+
 def verify(root, save, version, audio):
     client = root/'Client'
     harbor = (client/'Harbor.zip').read_bytes()
@@ -39,6 +62,7 @@ def verify(root, save, version, audio):
         jar = pocket.read(mod)
     with ZipFile(root/'World/AmericanFlavor-World.zip') as world:
         safe(world)
+        verify_radio(world, save, audio)
         require(all(n.startswith(save+'/') for n in world.namelist()),'world directory')
         files = {n:sha256(world.read(n)).digest() for n in world.namelist()}
         require(save+'/level.dat' in files and files[save+'/resources.zip']==sha256(harbor).digest(),'world resources')

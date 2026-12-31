@@ -209,6 +209,9 @@ public final class Stage {
   @Override public boolean m_7043_(){return false;}
   List<Card> list(){return history?log:choices;}
   Card current(){var a=list();if(a.isEmpty())return null;index=Math.max(0,Math.min(index,a.size()-1));return a.get(a.size()-1-index);}
+  boolean radio(Card c){
+   return !history&&c!=null&&c.actions.size()==12&&c.actions.get(0).id==81&&c.actions.get(11).id==83;
+  }
   void turn(int n){index=Math.max(0,Math.min(list().size()-1,index+n));selected=top=0;}
   void click(int id){
    if(id==-1){turn(1);return;}if(id==-2){turn(-1);return;}
@@ -229,6 +232,8 @@ public final class Stage {
    if(c==null){middle(g,"尚无记录 · Esc 返回",f_96543_/2,h/2,WHITE);return;}
    var lines=wrap(c.text,w-55);
    int head=28+Math.min(5,Math.max(2,lines.size()))*10,limit=Math.min(7,Math.max(2,(h-head-46)/19)),rows=history?0:Math.min(limit,c.actions.size());
+   boolean grid=radio(c)&&w>=270&&h>=head+6*19+35;
+   if(grid){rows=6;limit=12;}
    int y=h-head-rows*19-35;
    rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
    label(g,history?"回看   /   "+c.who:c.who,x+44,y+8,tint(c));
@@ -237,7 +242,15 @@ public final class Stage {
    selected=Math.max(0,Math.min(selected,c.actions.size()-1));
    top=Math.max(0,Math.min(top,Math.max(0,c.actions.size()-limit)));
    if(selected<top)top=selected;if(selected>=top+limit)top=selected-limit+1;
-   for(int i=0;i<rows;i++){
+   if(grid){
+    int cell=(w-16)/2;
+    for(int i=0;i<c.actions.size();i++){
+     int a=x+7+(i%2)*(cell+2),b=y+head+(i/2)*19;
+     Option o=c.actions.get(i);
+     String prefix=i<10?((i+1)%10)+"   ":"";
+     button(a,b,cell,17,o.id,prefix+o.label,mx>=a&&mx<a+cell&&my>=b&&my<b+17||selected==i);
+    }
+   }else for(int i=0;i<rows;i++){
     int b=y+head+i*19;Option o=c.actions.get(i+top);
     button(x+7,b,w-14,17,o.id,(i+1)+"   "+o.label,mx>=x+7&&mx<x+w-7&&my>=b&&my<b+17||selected==i+top);
    }
@@ -259,6 +272,7 @@ public final class Stage {
    if(k==265||k==264){selected+=k==265?-1:1;return true;}
    Card c=current();
    if(!history&&c!=null){
+    if(radio(c)&&k>=48&&k<=57){click(c.actions.get(k==48?9:k-49).id);return true;}
     int i=k==257?selected:k>=49&&k<=55?top+k-49:-1;
     if(i>=0&&i<c.actions.size()){click(c.actions.get(i).id);return true;}
    }

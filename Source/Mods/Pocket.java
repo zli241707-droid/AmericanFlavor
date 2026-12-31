@@ -229,7 +229,8 @@ public final class Pocket {
    middle(g,cut(s,w-5),x+a+w/2,y+b+(h-8)/2,on?WHITE:color);
    buttons.add(new Hit(a+x,b+y,w,h,action));
   }
-  static final String[] tracks={"已停止","主题曲","机场","love me","战斗","Corona","自我介绍","Petty","近况","重逢","I Need U"};
+  static final String[] tracks={"已停止","爱在痛苦后作数","机场片段","love me","战斗片段","Corona","自我介绍","Petty","近况","changeonce","I Need U"};
+  static final int[] trackActions={81,975,84,976,85,970,971,972,973,974};
   static String stamp(int ticks){
    int s=ticks/20;
    return (s/60)+":"+(s%60<10?"0":"")+s%60;
@@ -284,7 +285,15 @@ public final class Pocket {
     case 4->{text(10,40,"约定倒计时 "+(get(t,"clock")/20)+" 秒",WHITE);row(1,"日程详情",102);pair(2,"马上到",110,"在路上",111);pair(3,"刚出门",112,"快了",113);pair(4,"今天有事",114,"下次一定",115);row(5,"查看来电与邀请",900);}
     case 5->{text(10,40,cut(goal(t),141),SEA);row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",900);if(fin==1)row(6,"已解锁结局",601);}
     case 6->{text(10,45,"关闭终端后拍摄当前画面",WHITE);text(10,61,"保存到 screenshots",GRAY);row(2,"拍照并尝试地标打卡",-103);row(3,"取景册 "+get(t,"album")+" / 5",741);}
-    case 7->{row(0,"主题曲 · 爱在痛苦后作数",81);pair(1,"love me",84,"Corona",85);pair(2,"自我介绍",970,"Petty",971);pair(3,"近况",972,"changeonce",973);row(4,"I Need U",974);pair(5,"停止",82,get(t,"quiet")==1?"自动关":"自动开",83);playback(t);}
+    case 7->{
+     int current=get(t,"cue");
+     for(int i=0;i<trackActions.length;i++){
+      int col=i%2;
+      btn(10+72*col,36+19*(i/2),69+col,17,tracks[i+1],trackActions[i],current==i+1?GOLD:col==0?WHITE:SEA);
+     }
+     pair(5,"停止",82,get(t,"quiet")==1?"自动关":"自动开",83);
+     playback(t);
+    }
     case 8->{row(0,"陈嘉乐 · 共同记忆 "+get(t,"trust"),4);row(1,"曹子 · 耐心 "+get(t,"patience"),901);row(2,"万学斌 · 约自习",902);row(3,"阿桑 · 演出",903);row(4,"小瑶绪 · 账单",101);}
     case 9->{row(0,"送最近队友 25",905);row(1,"送最近队友一条鱼",906);row(2,"邀请最近队友换位",907);row(3,"同意换位",908);row(4,"拒绝换位",909);text(10,143,"近距离有效，换位需双方同意",GRAY);}
     case 10->{row(0,"回公寓站",804);row(1,"查看购房与装修",910);row(2,"桌面程序",911);row(3,"个人收支",209);if(fin==1)row(4,"结局后生活",602);}
@@ -297,7 +306,7 @@ public final class Pocket {
    if(mouse!=0)return false;
    for(Hit hit:buttons)if(a>=hit.x&&a<hit.x+hit.w&&b>=hit.y&&b<hit.y+hit.h){
     int id=hit.action;
-    if(page==7&&((id>=81&&id<=85)||(id>=970&&id<=974))){
+    if(page==7&&id>0&&id!=900){
      var t=state();
      if(t!=null&&id!=82&&id!=83&&(get(t,"night")>0||get(t,"q")==24))Stage.notice("场景音乐优先 · 可停止播放");
      else send(id);

@@ -208,7 +208,7 @@ functions['step/6'].push(say('按 9 查看城市地图。用 F 换到副手可�
 fn('interact','execute if entity @s[tag=af_pearl] if score #dive af matches 1 on target at @s run function af:pearl',keys.map(k=>'execute if entity @s[tag=af_'+k+'] on target at @s run function af:click/'+k),'data remove entity @s interaction')
 live.push('execute as @e[type=interaction,tag=af_prop] if data entity @s interaction run function af:interact')
 require('./touch.cjs')({functions,live,fn,iff,at,cmd,set,say,J,txt})
-require('./music.cjs')({functions,live,pick,fn,cmd,menu,say,when})
+require('./music.cjs')({button,functions,live,pick,fn,cmd,menu,say,when})
 require('./entry.cjs')({functions,pick,fn,cmd,menu,say})
 require('./story4.cjs')({F:functions,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})
 require('./loop.cjs')({F:functions,live,pick,fn,cmd,menu,say,go,at,iff,set,inc,title,sound,dist,txt,J})

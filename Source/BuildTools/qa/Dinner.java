@@ -11,6 +11,14 @@ public class Dinner extends Smoke {
         expect(key,value);
     }
     static void verify(Object a, Object b) throws Exception {
+        int[] actions={81,975,84,976,85,970,971,972,973,974};
+        pick(a,80);
+        for(int i=0;i<actions.length;i++){
+            pick(a,actions[i]);
+            if(personal("PlayerA","cue")!=i+1 || personal("PlayerA","left")<=0 ||
+               ((java.util.Set<?>)call(a,"ag")).contains("af_battle_audio"))
+                throw new AssertionError("manual radio action "+actions[i]);
+        }
         pick(a,970);
         if (personal("PlayerA","cue")!=6 || personal("PlayerA","length")!=219)
             throw new AssertionError("intro duration");

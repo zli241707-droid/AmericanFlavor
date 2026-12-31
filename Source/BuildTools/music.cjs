@@ -1,5 +1,5 @@
 // Soundtrack controller. Only the receiving player is addressed by each command.
-module.exports=({functions:F,live,pick,fn,cmd,menu,say,when})=>{
+module.exports=({button,functions:F,live,pick,fn,cmd,menu,say,when})=>{
  const name='《爱在痛苦后作数》  sctemtwave  ·  prod. Xsoloey'
  const audio=require('./audio/audio.json')
  const ids=['theme','arrival','love_me','boss','corona','intro','petty','recent','change','need']
@@ -16,7 +16,19 @@ module.exports=({functions:F,live,pick,fn,cmd,menu,say,when})=>{
  }
  const stop=Object.keys(require('./audio/audio.json')).map(id=>'stopsound @s record af:'+id).concat(cmd('music/reset'))
  const play=cue=>[stop,'stopsound @s music','playsound af:'+cue+' record @s ~ ~ ~ 0.82 1',cmd('music/start/'+cue)]
- const controls=menu('♫  潮汐电台  /  sctemtwave\n01  爱在痛苦后作数   02:47\n02  love me   03:08\n03  Corona   02:31',[['主题曲',81],['战斗曲',84],['爵士学院',85],['停止',82],['自动播放开关',83]])
+ // Keep the cue order used by af_cue and Pocket. Scene previews never set story tags.
+ const actions=[81,975,84,976,85,970,971,972,973,974]
+ const titles={theme:'爱在痛苦后作数',arrival:'机场片段',love_me:'love me',boss:'战斗片段',corona:'Corona'}
+ const controls=['','♫  潮汐电台  /  sctemtwave  ·  '+ids.length+' 首']
+ for(const [i,key] of ids.entries()){
+  const seconds=Math.round(audio[key].duration)
+  const time=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+  controls.push(button((titles[key]||audio[key].title)+'  '+time,actions[i]))
+  const route=key==='boss'||key==='arrival'?'music/preview/'+key:titles[key]?'music/'+key:'cue/'+key
+  if(route.startsWith('music/preview/'))fn(route,play(key))
+  pick.push('execute if score @s af_pick matches '+actions[i]+' unless score #q af matches 24 run function af:'+route)
+ }
+ controls.push(button('停止',82),button('自动播放开关',83))
  fn('music/corona',play('corona'))
  const venue='x=35,y=61,z=5,dx=14,dy=11,dz=13'
  fn('music/stage',stop,'stopsound @s music','playsound af:corona record @s ~ ~ ~ 0.62 1',cmd('music/start/corona'),'tag @s add af_stage_audio','tag @s add af_stage_visit',say('♫  BLUE SEVEN    /    sctemtwave · Corona','@s','gray'))
@@ -31,7 +43,7 @@ module.exports=({functions:F,live,pick,fn,cmd,menu,say,when})=>{
  F['step/24'].push('execute as @a[tag=!af_quiet] at @s run function af:music/boss')
  F.join.push('execute if score #q af matches 24 unless entity @s[tag=af_quiet] at @s run function af:music/boss')
  for(const outcome of ['fail','win'])F[outcome].push('execute as @a[tag=af_battle_audio] run function af:music/clear')
- fn('music/menu',controls,'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭','@s','gray'))
+ fn('music/menu','tellraw @s '+JSON.stringify(controls),'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭','@s','gray'))
  fn('music/arrival',play('arrival'),say('♫  '+name,'@s','gray'))
  fn('music/theme',play('theme'))
  fn('music/stop',stop,say('已停止播放','@s','gray'))
@@ -41,7 +53,8 @@ module.exports=({functions:F,live,pick,fn,cmd,menu,say,when})=>{
  'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭。仍可手动点歌。','@s'),
  'execute unless entity @s[tag=af_quiet] if score #q af matches 24 at @s run function af:music/boss',
  'execute unless entity @s[tag=af_quiet] run '+say('剧情自动播放已开启。','@s'))
- for(const [i,key] of ['menu','theme','stop','toggle','love_me','corona'].entries())pick.push('execute if score @s af_pick matches '+(80+i)+([1,4,5].includes(i)?' unless score #q af matches 24':'')+' run function af:music/'+key)
+ for(const [id,key] of [[80,'menu'],[82,'stop'],[83,'toggle']])
+  pick.push('execute if score @s af_pick matches '+id+' run function af:music/'+key)
  F['time/16_65'].push('execute as @a[tag=!af_quiet] at @s run function af:music/arrival')
  when(27,75,'execute as @a[tag=!af_quiet] at @s run function af:music/theme')
 }

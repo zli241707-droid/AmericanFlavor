@@ -1,0 +1,93 @@
+package af.pocket;
+
+import java.util.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.nbt.CompoundTag;
+import static net.minecraft.client.multiplayer.ClientPacketListener.sent;
+
+public class RadioUI {
+    static final int[] ids = {81,975,84,976,85,970,971,972,973,974,82,83};
+    static final GuiGraphics g = new GuiGraphics();
+
+    static void check(boolean ok, String what) {
+        if (!ok) throw new AssertionError(what);
+    }
+    static void checkBounds(List<java.awt.Rectangle> boxes, int w, int h) {
+        var screen = new java.awt.Rectangle(w,h);
+        for(int i=0;i<boxes.size();i++) {
+            var box=boxes.get(i);
+            check(screen.contains(box),"button outside screen "+box);
+            for(int j=0;j<i;j++) check(!box.intersects(boxes.get(j)),"overlap "+box);
+        }
+    }
+    static void expect(int id) {
+        check(sent.equals(List.of("trigger af_pick set "+id)), "expected "+id+", sent "+sent);
+        sent.clear();
+    }
+    static Stage.Dialog open(Stage.Card card, int w, int h) {
+        Stage.choices.clear();
+        Stage.choices.add(card);
+        Stage.Dialog dialog = new Stage.Dialog(false);
+        dialog.f_96543_=w;
+        dialog.f_96544_=h;
+        dialog.m_88315_(g,-1,-1,0);
+        return dialog;
+    }
+    static void run(Stage.Card card, int w, int h) {
+        Pocket.Phone phone = new Pocket.Phone(0);
+        phone.f_96543_=w;
+        phone.f_96544_=h;
+        phone.m_88315_(g,-1,-1,0);
+        var music = phone.buttons.stream().filter(b->b.action()==-7).findFirst().orElseThrow();
+        phone.m_6375_(music.x()+5,music.y()+5,0);
+        check(phone.page==7,"music icon");
+        phone.m_88315_(g,-1,-1,0);
+        check(phone.buttons.size()==14,"phone controls");
+        checkBounds(phone.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        var panel=open(card,w,h);
+        check(panel.hit.size()==15,"panel controls");
+        checkBounds(panel.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        for (int i=0;i<ids.length;i++) {
+            int id=ids[i];
+            var p=phone.buttons.get(i);
+            check(p.action()==id,"phone "+id);
+            phone.m_6375_(p.x()+p.w()/2,p.y()+p.h()/2,0);
+            expect(id);
+            var d=open(card,w,h);
+            var b=d.hit.stream().filter(o->o.id()==id).findFirst().orElseThrow();
+            d.m_6375_(b.x()+b.w()/2,b.y()+b.h()/2,0);
+            expect(id);
+            if(i<10) {
+                open(card,w,h).m_7933_(48+(i+1)%10,0,0);
+                expect(id);
+            }
+        }
+        for(int mode=0;mode<2;mode++) {
+            CompoundTag.night=mode;
+            CompoundTag.q=mode==0?24:1;
+            for(int i=0;i<ids.length;i++) {
+                var p=phone.buttons.get(i);
+                phone.m_6375_(p.x()+2,p.y()+2,0);
+                if(i<10) check(sent.isEmpty(),"scene lock "+ids[i]);
+                else expect(ids[i]);
+            }
+        }
+        CompoundTag.night=CompoundTag.q=0;
+        System.out.println("RADIO UI PASS "+w+"x"+h+" phone, panel, numeric keys, scene locks");
+    }
+    public static void main(String[] args) {
+        check(args.length==1+2*ids.length,"panel count");
+        List<Stage.Option> options=new ArrayList<>();
+        for(int i=0;i<ids.length;i++) {
+            int id=Integer.parseInt(args[2*i+1]);
+            String title=args[2*i+2];
+            check(id==ids[i],"panel order "+id);
+            if(i<10) check(title.startsWith(Pocket.Phone.tracks[i+1]+"  "),"title "+title);
+            options.add(new Stage.Option(id,title));
+        }
+        var card=new Stage.Card(1,Stage.scene,Stage.room,"潮汐港",args[0],options,false);
+        run(card,320,240);
+        run(card,427,240);
+        run(card,640,360);
+    }
+}

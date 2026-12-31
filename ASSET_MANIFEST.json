@@ -105,9 +105,9 @@
     }
   },
   "development": {
-    "version": "6.0.0-dev.2",
+    "version": "6.0.0-dev.3",
     "scene": "Source/BuildTools/dinner.cjs",
-    "world": "Reel60-Radio02",
+    "world": "Reel60-Radio03",
     "musicChanged": false,
     "localAudioVerified": true,
     "musicControllerChanged": true
