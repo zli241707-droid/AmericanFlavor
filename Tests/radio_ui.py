@@ -60,7 +60,7 @@ def run(root):
     with TemporaryDirectory(dir=root.parent) as tmp:
         work = Path(tmp)
         with ZipFile(root/'Client/Pocket-Forge.zip') as z:
-            (work/'pocket.jar').write_bytes(z.read('mods/afpocket-5.6.0.jar'))
+            (work/'pocket.jar').write_bytes(z.read('mods/afpocket-6.0.0.jar'))
         # Resolve the client-side annotation on Stage without loading Forge.
         (work/'Dist.java').write_text('package net.minecraftforge.api.distmarker; public enum Dist {CLIENT}')
         files = ['Dist.java']

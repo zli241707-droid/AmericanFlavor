@@ -34,4 +34,32 @@ module.exports=(s,f,sign)=>{
  for(let z of [38,41,45]){s(15,64,z,'bookshelf');s(15,65,z,'flower_pot')}
  for(let x of [17,23,26])s(x,68,42,'lantern[hanging=true]')
  sign(25,65,40,4,['今晚限定','一人一只','迟到者','自备柠檬'])
+ // Counter sightline is from the north-east. Keep the table and camera dolly clear.
+ for(const x of [15,16,17,18,19,23,24,25,26,27,28]){
+  s(x,68,34,x%2?'red_wool':'orange_wool')
+  s(x,68,33,x%2?'red_wool':'orange_wool')
+ }
+ for(const x of [15,17,25,28]){
+  s(x,64,36,'stripped_mangrove_log')
+  s(x,65,36,x%2?'potted_red_tulip':'lantern')
+ }
+ for(const x of [15,18,22,26,28]){
+  bar(x,64,47,x,68,47,'stripped_spruce_log')
+  s(x,67,46,'lantern[hanging=true]')
+ }
+ bar(15,68,46,28,68,46,'dark_oak_planks')
+ bar(19,65,47,21,67,47,'orange_stained_glass')
+ bar(23,65,47,25,67,47,'orange_stained_glass')
+ bar(15,64,42,15,66,43,'iron_block')
+ s(15,65,43,'light_blue_stained_glass')
+ sign(15,67,43,12,['请勿代领','七月底一定见','只为一个人','留到下一年'])
+ bar(28,66,37,28,66,45,'spruce_slab[type=top]')
+ for(const z of [38,40,42,44])s(28,67,z,z===42?'brewing_stand':'flower_pot')
+ s(25,65,44,'sea_pickle[pickles=3,waterlogged=false]')
+ s(25,65,39,'lantern')
+ s(26,64,46,'barrel[facing=up]')
+ bar(27,65,46,28,67,46,'bookshelf')
+ bar(15,71,40,28,71,43,'dark_prismarine_slab')
+ bar(27,69,44,27,73,44,'bricks')
+ s(27,74,44,'brick_slab')
 }

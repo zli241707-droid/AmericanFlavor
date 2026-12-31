@@ -81,9 +81,9 @@ public class RadioUI {
             jobs.f_96544_=h;
             jobs.m_88315_(g,-1,-1,0);
             checkBounds(jobs.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
-            check(jobs.buttons.stream().filter(b->b.action()==980).count()==(scene==1||scene==2?1:0),"cold store gate");
+            check(jobs.buttons.stream().filter(b->b.action()==1090).count()==(scene==1||scene==2?1:0),"cold store gate");
             if(scene==0)continue;
-            for(int action:scene==3?new int[]{410,411}:new int[]{980}){
+            for(int action:scene==3?new int[]{410,411}:new int[]{1090}){
                 var btn=jobs.buttons.stream().filter(b->b.action()==action).findFirst().orElseThrow();
                 jobs.m_6375_(btn.x()+2,btn.y()+2,0);
                 expect(action);

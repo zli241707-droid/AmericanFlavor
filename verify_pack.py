@@ -58,11 +58,38 @@ def verify(root, save, version, audio):
             require(data.startswith(b'OggS') and sha256(data).hexdigest()==spec['sha256'],cue)
     with ZipFile(client/'Pocket-Forge.zip') as pocket:
         safe(pocket)
-        mod = 'mods/afpocket-5.6.0.jar'
+        mod = 'mods/afpocket-6.0.0.jar'
         jar = pocket.read(mod)
+    with ZipFile(BytesIO(jar)) as ui:
+        safe(ui)
+        require(ui.read("af/pocket/menu-save.txt").decode("ascii")==save, "menu target")
+        for name in ("HarborMenu","HarborMenu$Entry","Pocket","Pocket$Guide","Stage"):
+            require(ui.read("af/pocket/"+name+".class").startswith(bytes.fromhex("cafebabe")),name)
+        for name in ("diner","logo"):
+            require(ui.read("assets/afpocket/textures/gui/"+name+".png").startswith(bytes.fromhex("89504e47")),"menu "+name)
+        require(sha256(ui.read("assets/afpocket/sounds/theme.ogg")).hexdigest()==audio["theme"]["sha256"], "menu music")
+        require("theme" in json.loads(ui.read("assets/afpocket/sounds.json")), "menu music mapping")
     with ZipFile(root/'World/AmericanFlavor-World.zip') as world:
         safe(world)
         verify_radio(world, save, audio)
+        def fn(name):
+            return world.read(save+"/datapacks/af/data/af/functions/"+name+".mcfunction").decode()
+        # Compare the shipped commands, since later story modules rewrite scenes.
+        for i in range(5):
+            cue = fn("time/5_"+str(40+i*65))
+            require("title @a" not in cue and cue.count("af:panel/item")==1, "bus caption "+str(i))
+        blackout = fn("option/23")
+        require(blackout.count("招生办公室拒绝")==1 and "af:panel/item" not in blackout, "blackout duplicate")
+        require("af:panel/item" not in fn("step/13"), "power clue interrupted")
+        for k in ["option/"+str(n) for n in range(10,16)]+["use/2","use/3","use/12"]:
+            lines=fn(k)
+            require(lines.index("af:step/")<lines.index("af:panel/item"),k+" reply must survive transition")
+        for event,clip in [("music/arrival","arrival"),("music/boss","boss"),("music/theme","theme")]:
+            require("playsound af:"+clip+" record" in fn(event),event)
+        for k in ["pier/clean","cargo/clean","win","music/exit","step/26","enter/7"]:
+            require("af:music/clear" in fn(k),k+" music cleanup")
+        require("#flame af 2" in fn("parcel/open"),"north parcel")
+        require("#parcel60 af 1" in fn("slip60/open"),"ticket investigation")
         require(all(n.startswith(save+'/') for n in world.namelist()),'world directory')
         files = {n:sha256(world.read(n)).digest() for n in world.namelist()}
         require(save+'/level.dat' in files and files[save+'/resources.zip']==sha256(harbor).digest(),'world resources')

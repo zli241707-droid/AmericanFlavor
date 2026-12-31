@@ -1,6 +1,6 @@
 module.exports=({functions:F,live,fn,iff,at,cmd,set,say,J,txt})=>{
  F.hud.push('execute as @a unless data entity @s Inventory[{id:"minecraft:filled_map",tag:{map:327}}] run item replace entity @s hotbar.8 with filled_map{map:327}','kill @e[type=item,nbt={Item:{id:"minecraft:filled_map",tag:{map:327}}}]')
- F['step/13'].push(say('看向配电箱正面，依次右键三枚开关。相片背面的字就是顺序。'))
+ // The photograph supplies the clue. A second prompt here displaces it.
  for(let [i,label] of ['玄关','厨房','书桌'].entries()){
   let n=30+i,x=70.5+i
   F['step/13'].push('summon interaction '+x+' 64.95 13.45 {Tags:["af_prop","af_switch","af_wire'+n+'"],width:0.89f,height:0.88f,response:1b}',

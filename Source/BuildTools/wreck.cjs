@@ -75,7 +75,7 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  F.safe.push(...reset('@s').map(c=>wet(c)),wet('scoreboard players set @s af_air 600'))
  F['tap/410'].push(...reset('@a').map(c=>wet(c)))
  F.backstreet.unshift(wet(cmd('cargo/clean')))
- fn('cargo/clean','effect clear @a water_breathing','effect clear @a night_vision','kill @e[tag=shellalarm]')
+ fn('cargo/clean','effect clear @a water_breathing','effect clear @a night_vision','execute as @a[scores={af_cue=4}] run function af:music/clear','kill @e[tag=shellalarm]')
  const buoys=[6,21,36,50,57]
  const ticks=['effect give @a water_breathing 4 0 true','effect give @a night_vision 14 0 true','scoreboard players remove @a af_air 1',
  buoys.flatMap(x=>['scoreboard players set @a[x='+(x+.5)+',y=-29,z=22.5,distance=..2.7] af_air 600','particle bubble '+(x+.5)+' -29 22.5 .2 .3 .2 .01 3 force']),
@@ -96,7 +96,7 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  fn('cargo/list',set('#cargo',2),say('冷柜 327 · 六只蚝，一盒生日蜡烛。运费付款人把姓名划掉了。'))
  item('bulkhead',47,22,'03 舱门',step('..1',say('请核验冷柜封签。')),step(2,cmd('cargo/unseal')))
  fn('cargo/unseal',set('#cargo',3),thaw,checkpoint(57),set('#wave',0),set('#breach',0),set('#dive60',0),set('#shield',3),
- 'execute as @a[tag=!af_quiet] at @s run function af:music/love_me',title('吞潮者','紫壳抬起时敲击发光侧的共鸣器'),say('闭壳时退回蓝灯，或在开壳期敲对目标。三次失误重置本场。'))
+ 'execute as @a[tag=!af_quiet] at @s run function af:music/preview/boss',title('吞潮者','紫壳抬起时敲击发光侧的共鸣器'),say('闭壳时退回蓝灯，或在开壳期敲对目标。三次失误重置本场。'))
  const tune=[['蓝',58,16],['红',58,28],['金',66,22]]
  const lift='fill 59 -27 18 65 -27 26 water'
  const close='fill 59 -27 18 65 -27 26 purpur_block'

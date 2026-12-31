@@ -50,7 +50,7 @@ module.exports=(set,fill,sign)=>{
  // Plane, tail and boarding collar
  strip(-2,-22,2,8,'light_gray_wool')
  for(let z=-21;z<=6;z++){
- for(let x of [-3,3]){post(x,z,66,W,63);set(x,65,z,z%3===0?F:'blue_concrete');set(x,67,z,stair('quartz',x<0?'east':'west'));set(x,62,z,'blue_concrete')}
+ for(let x of [-3,3]){post(x,z,66,W,63);set(x,65,z,Math.abs(z)<=1?'glass':z%3===0?F:'blue_concrete');set(x,67,z,stair('quartz',x<0?'east':'west'));set(x,62,z,'blue_concrete')}
  strip(-2,z,2,z,Q,67);if(z%4===0)set(0,67,z,L)
  if(z%3===1||z%3===-2)for(let x of [-2,-1,1,2])if(z!==1||x>0)seat(x,z,'north','dark_oak')
  for(let x of [-2,2])set(x,66,z,'smooth_quartz_slab[type=top]')
@@ -87,7 +87,7 @@ module.exports=(set,fill,sign)=>{
  note(14,17,'03|车票 07 路|单程票|不出售返程',65)
  for(let x of [16,21])post(x,22,68,Q)
  strip(15,21,22,23,'cyan_stained_glass',69)
- note(21,22,'04 • 07 路|机场 → 潮汐街|候车请向南|站台在斑马线',64)
+ note(21,23,'04 • 07 路|机场 → 潮汐街|候车请向南|站台在斑马线',64)
  // Waterfront: mooring piles, launch and lobster shack
  pier(59,33,70,44,P);strip(63,45,67,50,P)
  for(let x of [59,70])for(let z of [35,39,44]){post(x,z,64,'stripped_spruce_log',59);set(x,65,z,'lantern')}
@@ -106,7 +106,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [27,29,31]){set(x,64,11,T);set(x,65,11,K);seat(x,13,'south','dark_oak')}
  for(let z of [10,14,16])set(26,64,z,'cobweb')
  note(30,19,'五缺一网吧|停业第七年|遗失会员卡|请到港口认领')
- panel(29,69,18,'我的天津职业学院|西岸异地招生|专业服从调剂|年份也是')
+ panel(29,69,18,'我的天津大学|西岸异地招生|专业服从调剂|年份也是')
  // Jazz theatre, gold relief, suspended marquee, stage and upright piano
  strip(35,5,49,18,T);rim(35,5,49,18,64,'purple_terracotta',71);strip(35,5,49,18,D,72)
  for(let x of [35,37,39,45,47,49]){post(x,19,71,'polished_blackstone_bricks');post(x,19,70,'ochre_froglight',68);set(x,71,19,'gold_block')}
@@ -131,8 +131,6 @@ module.exports=(set,fill,sign)=>{
  }
  fill(66,64,18,66,65,18,A);set(66,66,18,'chiseled_stone_bricks');strip(65,19,67,19,'brick_slab',67)
  note(67,19,'潮汐街 • 327|合租公寓|门禁故障|请使用钥匙')
- for(let i=0;i<10;i++)seat(74,8+i,'south','polished_andesite',64+i)
- strip(74,17,75,18,I,74);strip(75,17,75,18,'iron_bars',75)
  for(let x of [60,69])for(let z of [9,14]){strip(x,z,x+2,z+2,'red_carpet',69);set(x,73,z,L);set(x+2,69,z,'bookshelf')}
  // Noodles, fridge, kettle, desk, jazz scores, bed, suitcase, photo
  strip(60,8,62,10,'polished_diorite');strip(60,8,62,8,'quartz_pillar',64)
@@ -162,12 +160,13 @@ module.exports=(set,fill,sign)=>{
  for(let i=0;i<=5;i++)strip(78+i,18,89-i,19,'dark_prismarine',72+i)
  fill(82,73,9,87,82,16,B);strip(81,8,88,17,'dark_prismarine',83);strip(82,9,87,16,'dark_prismarine',84);strip(83,10,86,15,'dark_prismarine',85)
  fill(83,77,16,86,80,16,'ochre_froglight');fill(84,78,16,84,80,16,K);set(85,78,16,K)
- panel(84,71,19,'天津职业学院|西岸校区|第 327 考场|迟到七年内有效',B)
+ panel(84,71,19,'天津大学|西岸校区|第 327 考场|迟到七年内有效',B)
  for(let z of [4,8,12,15]){for(let x of [79,80,88]){set(x,64,z,'lectern[facing=south]');seat(x,z+1,'south','dark_oak');set(x,71,z,L)}post(78,z,68,'bookshelf');post(89,z,68,'bookshelf')}
  fill(81,65,1,87,68,1,'green_terracotta');strip(82,9,86,9,T,64);set(85,65,9,'lectern[facing=south]');pot(82,9)
  for(let x of [81,85])for(let z of [6,13]){post(x,z,72,'chain',70);set(x,69,z,'lantern[hanging=true]')}
  for(let x of [25,31,39,45,55,61,70,81,88])tree(x,-8,5,'cherry')
  for(let x of [-4,3,8,18,24,29,80,87])tree(x,39,6)
+ require('./streets.cjs')(set,fill,sign)
 }
 
 

@@ -20,11 +20,11 @@ public class Dinner extends Smoke {
                 throw new AssertionError("manual radio action "+actions[i]);
         }
         pick(a,970);
-        if (personal("PlayerA","cue")!=6 || personal("PlayerA","length")!=1760)
+        if (personal("PlayerA","cue")!=6 || personal("PlayerA","length")!=219)
             throw new AssertionError("intro duration");
         int left=personal("PlayerA","left");
         tick(10);
-        if (left<1757 || personal("PlayerA","left")!=left-10) throw new AssertionError("radio clock");
+        if (left<216 || personal("PlayerA","left")!=left-10) throw new AssertionError("radio clock");
         if (!solo) {
             pick(b,85);
             if (personal("PlayerB","cue")!=5 || personal("PlayerA","cue")!=6)

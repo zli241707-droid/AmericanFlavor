@@ -22,7 +22,7 @@ module.exports=({F,fn,live,pick,cmd,iff,at,set,inc,title,sound,say,menu,J})=>{
  F['time/0_122'].push('tp @e[tag=seat1] 19.5 64.5 43.5 -135 3',sound('block.wooden_button.click_on'))
  F['time/0_182'].push('particle dust 0.88 0.72 0.46 0.6 21.5 65.1 41.5 .19 .1 .18 .01 12')
  F['tap/100'].push('effect give @a blindness 2 0 true',sound('entity.minecart.riding',0.55))
- scene('cabin','太平洋上空  /  07A',flight,'t',34,96,[-.45,64,.48,45,4],[-1.45,64,.48,99,-4])
+ scene('cabin','太平洋上空  /  07A',flight,'t',34,96,[-.45,64,.48,81,1],[-1.38,64,.48,93,3])
  scene('land','潮汐港  /  327 ms',flight,'t',129,169,[.5,64,-4.5,4,3],[.5,64,.33,0,1])
  const bus=q(5)
  live.splice(0,live.length,...live.filter(c=>!(typeof c==='string'&&c.includes('~0.125 64 26.5'))))

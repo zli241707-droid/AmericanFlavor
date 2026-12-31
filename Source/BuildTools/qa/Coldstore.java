@@ -16,11 +16,14 @@ public final class Coldstore extends Dinner {
         return result;
     }
     static void enter(Object a,Object b)throws Exception{
-        pick(a,980); pick(a,981);
-        if(!solo){expect("night",0);pick(b,981);}
+        pick(a,1090); pick(a,1091);
+        if(!solo){expect("night",0);pick(b,1091);}
         expect("night",21);expect("cold",1);expect("battleDiff",1);expect("oldDiff",0);
         require(tagged("pierMob").size()==(solo?4:5),"initial attackers");
         expect("rescues",solo?2:3);
+        if(!((Set<?>)call(a,"ag")).contains("af_quiet")){
+            require(personal("PlayerA","cue")==4&&personal("PlayerA","length")==399,"wrong cold store clip");
+        }
     }
     static void equip(Object player,boolean combat)throws Exception {
         Object inv=call(player,"fN");
@@ -70,9 +73,9 @@ public final class Coldstore extends Dinner {
     }
     static void verify(Object a,Object b)throws Exception{
         first=a;second=b;
-        pick(a,980);pick(a,981);expect("night",0);
+        pick(a,1090);pick(a,1091);expect("night",0);
         seed("q",16);seed("exam",0);
-        pick(a,980);pick(b,982);pick(a,981);expect("night",0);
+        pick(a,1090);pick(b,1092);pick(a,1091);expect("night",0);
         enter(a,b);equip(a,true);
         pick(a,411);expect("night",0);expect("restored60",0);equip(a,false);
         require(tagged("pierMob").isEmpty(),"abandoned mobs");

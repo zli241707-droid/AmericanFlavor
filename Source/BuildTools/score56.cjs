@@ -8,8 +8,8 @@ module.exports=({F,fn,cmd,iff,set})=>{
  F['step/5'].push(play('recent'))
  F.class.unshift(iff('#intro56',0,play('intro')),set('#intro56',1))
  F['enter/6'].push(iff('#petty56',0,play('petty')),set('#petty56',1))
-
+ F['enter/7'].unshift('execute as @a[scores={af_cue=7}] run function af:music/clear')
  F.toast.push(play('change'))
  F.walk.push(play('need'))
-
+ F['step/26'].unshift('execute as @a[scores={af_cue=10}] run function af:music/clear')
 }

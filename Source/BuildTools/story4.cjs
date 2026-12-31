@@ -21,7 +21,7 @@ F.init.push(...['cash','paid','sub','late','clock','order','cancel','finish','wa
 F.join=F.join.filter(l=>!l.startsWith('tellraw')&&!l.endsWith('af:hint'))
 F.safe[0]=at(0,'tp @s 22.5 65 36.5 21 19')
 F.safe[16]=at(16,'tp @s 66.5 64 26.5 90 0')
-F.safe[27]=at(27,'tp @s 21.5 64 36.5 0 6')
+F.safe[27]=at(27,'tp @s 21.5 65 36.5 0 6')
 for(let i=0;i<28;i++)F['step/'+i]=F['step/'+i].filter(l=>!l.includes('◆ '))
 const cast=[]
 for(let x of [19,20,21])for(let z of [40,43]){
@@ -39,7 +39,7 @@ when(0,202,'tp @a 22.5 65 37.3 17 19',menu('陈嘉乐    到哪了？',[['马上
 fn('first',menu('陈嘉乐    到哪了？',[['马上到',100]]))
 action(100,'if score #old af matches 0 if score #ready af matches 1',go(1),line('风味人','马上到。'),set('#flight',1),unlock('fly','国际航班'))
 when(1,34,'tp @a -1.5 64 0.5 90 4',sound('entity.minecart.riding',.5),line('机长','距离目的地还有十三个小时。'))
-when(1,97,'effect give @a blindness 4 0 true',title('AMERICAN FLAVOR','无人赴约'))
+when(1,97,'effect give @a blindness 4 0 true',title('AMERICAN FLAVOR','爱只在300ms后作数'))
 when(1,171,'tp @a 0.5 64 1.5 0 0','time set 9000',set('#flight',0),line('乘务员','国服延迟 327 毫秒。对此深表遗憾。'))
 F['use/1']=[iff('#flight',0,F['use/1'][0])]
 F.phone=F.phone.filter(l=>!l.includes('af:hint')&&!l.includes('通讯录')&&!l.includes('潮汐电台'))
@@ -69,7 +69,7 @@ fn('time/16_65',title('信用危机','手机 → 账单   /   借款 300'),F['ti
 // Classroom: choices are accepted only in the relevant phase and place.
 fn('class',menu('教授   哪件事发生得最早？',[['攻占巴士底狱',121],['美国独立宣言',120],['拿破仑称帝',122]]))
 for(let n of [121,122])subpick(n,0,'wan',set('#ego',20),unlock('update','历史更新了'),line('万学斌','你不是历史很厉害吗？'),cmd('class'))
-subpick(120,0,'wan',inc('#history'),set('#sub',1),set('#silence',90),line('教授','上周四，谁在这间教室替你签的到？'))
+subpick(120,0,'wan',inc('#history'),set('#sub',1),set('#silence',90),'execute as @a[scores={af_cue=6}] run function af:music/clear',line('教授','上周四，谁在这间教室替你签的到？'))
 live.push(iff('#silence','1..','scoreboard players remove #silence af 1'),iff('#silence',43,'function af:mock'),iff('#silence',1,'execute as @a at @s if entity '+dist('wan',9)+' run function af:argue'))
 fn('mock','execute as @a at @s if entity '+dist('wan',8)+' run tp @s ~ ~ ~ facing 83.5 65.5 12.5',line('万学斌','就这？怎么，今天历史更新了？'),set('#ego',0))
 fn('argue',menu('万学斌    就这？',[['冷静解释',123],['质疑题目',124],['引经据典',125],['听不懂',126],['我跟你爆了',127]]))
@@ -105,7 +105,7 @@ fn('audition',line('风味人','我练了七年爵士，就为了追姑娘。'),
 F['beat/2'].push(inc('#cash',200),unlock('jazz','七年青春'),say('阿桑   伴奏费 200。失踪的萨克斯手把工牌留给你了。'))
 fn('use/19',line('小周','曹记的冷链，运的是没发出去的消息。'),go(20),cmd('use/20'),menu('水下有张旧会员卡。',[['潜水',71]]))
 fn('option/52',sound('block.conduit.activate'),line('录音','他说明天还。我只怕他又不来了。'),go(21))
-fn('use/21',line('档案员','天津职业学院的实验，把承诺缓存了七年。'),go(22),cmd('use/22'))
+fn('use/21',line('档案员','天津大学的实验，把承诺缓存了七年。'),go(22),cmd('use/22'))
 fn('use/22',iff('#wan',1,say('万学斌   签到表上，替你按下重连的也是他。','@s')),menu('档案室   谁在等你重连？',[['曹子',55],['陈嘉乐',56],['招生办',57]]))
 fn('win',F.win[0],go(25),title('鸽子的迁徙','回公寓，翻过那张合影。'),iff('#late',1,line('曹子','那桌菜，我热了三回。')),F.win.filter(l=>l.includes('bossbar')||l.includes('kill ')||l.includes('stopsound')||l.includes('remove af_')||l.endsWith('run function af:music/clear')||l==='tag @a remove af_battle_audio'))
 fn('use/25',menu('爱只在痛苦后作数   那晚他替你做了什么？',[['替我打完比赛',61],['给我留饭',62]]))
@@ -121,7 +121,7 @@ live.splice(live.findIndex(l=>l.includes('af:time/27_75')),1)
 live.push(at(27,iff('#finish',1,iff('#t',310,cmd('time/27_75')))))
 
 const hud=(text)=>iff('#speech',0,'title @a actionbar '+J(txt(text,'gold')))
-fn('nav/0',iff('#ready',1,hud('按 1 右键手机 · 按 T 选择回复')))
+fn('nav/0',iff('#ready',1,hud('回复「马上到」 · R 重开选项')))
 F['nav/1']=F['nav/1'].map(l=>iff('#flight',0,l))
 fn('nav/16',...['钟楼 · 右键万学斌，按 T 答题','听完嘲讽 · 右键万学斌','限时答辩 · 右键万学斌','踩金砖 1776','踩蓝砖 1789','找万学斌作答','机场站南侧 · 曹记找曹子','右键曹子 · 采购','右键曹子 · 烹饪','右键六号桌 · 上菜','前往爵士吧 · 右键阿桑'].map((s,i)=>sub(i,hud(s))),
  ...['0..5','6..8','9','10'].map((n,i)=>sub(n,'particle minecraft:end_rod '+['83.5 66.7 12.5','24.5 66.7 41.5','21.5 66.7 39.5','42.5 66.7 12.5'][i]+' 0.2 0.3 0.2 0 6 force @a')))

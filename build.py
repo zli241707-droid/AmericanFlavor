@@ -13,9 +13,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-dev.6'
-SAVE = 'Reel60-Coldstore06'
-NAME = '美国风味 · 这次我真的到了 ' + VERSION
+VERSION = '6.0.0-internal.7'
+SAVE = 'Reel60-Definitive'
+NAME = '美国风味 · 爱只在300ms后作数 ' + VERSION
 
 
 def archive(path, folders, files=None):
@@ -93,13 +93,14 @@ def main():
                 copy = work/path.relative_to(SOURCE)
                 copy.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(path,copy)
-        if args.deps:
-            subprocess.run([sys.executable,'compile-mac.py','--jdk',os.environ['JAVA_HOME'],
-                            '--deps',str(args.deps.resolve())],cwd=work,check=True)
         if args.full:
             for cue in json.loads((work/'audio/audio.json').read_text(encoding='utf8')):
                 file = SOURCE/'audio'/(cue+'.ogg')
                 shutil.copyfile(file,work/'audio'/file.name)
+        (work/'menu-save.txt').write_text(SAVE, encoding='ascii')
+        if args.deps:
+            subprocess.run([sys.executable,'compile-mac.py','--jdk',os.environ['JAVA_HOME'],
+                            '--deps',str(args.deps.resolve())],cwd=work,check=True)
         subprocess.run(['node','build.cjs']+([] if args.full else ['--world-only']),
                        env=dict(os.environ, AF_LEVEL_NAME=NAME),cwd=work,check=True)
         for mode in ('--smoke','--dinner','--pier'):
@@ -121,9 +122,9 @@ def main():
         for item in ('WorldMap.png','Locations.json'):
             shutil.copyfile(build/item,dest/'World'/item)
         if args.deps:
-            mod = build/'afpocket-5.6.0.jar'
+            mod = build/'afpocket-6.0.0.jar'
             with ZipFile(mod) as jar:
-                for key in ('af/pocket/Pocket.class','af/pocket/Stage.class','META-INF/mods.toml','pack.mcmeta'):
+                for key in ('af/pocket/Pocket.class','af/pocket/Stage.class','af/pocket/HarborMenu.class','af/pocket/menu-save.txt','META-INF/mods.toml','pack.mcmeta'):
                     jar.getinfo(key)
             archive(dest/'Client/Pocket-Forge.zip',{}, {'mods/'+mod.name:mod})
         if args.full:

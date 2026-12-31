@@ -10,6 +10,6 @@ py -3 -B build.py --server ..\server.jar --deps ..\libraries
 py -3 -B build.py --server ..\server.jar --full --deps ..\libraries
 ```
 
-依赖版本与音频要求见 BUILD_MACOS.md。世界包解压至独立 5.6 实例的 saves，启用原 Harbor.zip。完整构建成功后才会生成 Client/AmericanFlavor-PCL.zip，导入时使用新实例并保持版本隔离。检查 Forge 47.4.29、唯一 afpocket 模组、Reel60-Coldstore06/level.dat 与内嵌 resources.zip。请勿覆盖 Reel56。
+依赖版本与音频要求见 BUILD_MACOS.md。世界包解压至独立且同版的 6.0 实例的 saves，启用本次构建的 Harbor.zip。完整构建成功后才会生成 Client/AmericanFlavor-PCL.zip，导入时使用新实例并保持版本隔离。检查 Forge 47.4.29、唯一 afpocket 模组、Reel60-Definitive/level.dat 与内嵌 resources.zip。请勿覆盖 Reel56。
 
 保留 compile55.ps1 和 deps55.ps1。本版未做 PCL 客户端实机测试，旧 Tests/import56.py 针对 5.6 格式，不能代替新版实机验收。

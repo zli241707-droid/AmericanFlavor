@@ -29,6 +29,21 @@ public final class Stage {
   return c.voice?3:2;
  }
  static Object world;
+ static int creditsAt=-1,previousFinish=-1;
+ static final String[] endings={"转账框","重装游戏","门口的灯","这次我到了","第三声敲门"};
+ static boolean credits(){return creditsAt>=0 && clock>=creditsAt && clock<creditsAt+236;}
+ static void roll(GuiGraphics g,int w,int h,CompoundTag t){
+  int t0=clock-creditsAt;
+  int shade=Math.min(242,Math.min(t0,236-t0)*16);
+  rect(g,0,0,w,h,(shade<<24)|0x09121d);
+  if(shade<160)return;
+  int id=Math.max(0,Math.min(4,get(t,"curtain60")));
+  String[] lines={"AMERICAN FLAVOR","爱只在300ms后作数","",endings[id],"","故事与制作   /   American Flavor","鸣谢   /   今晚愿意赴约的你","主题曲   /   爱在痛苦后作数","音乐   /   sctemtwave   ·   0000","","结局图章   "+get(t,"album60")+" / 6","回到曹记，右键门边的蓝伞。"};
+  int y=(int)(h*.8-(t0-10)*(h*.55+160)/216.);
+  for(int i=0;i<lines.length;i++,y+=19)if(y>12&&y<h-27)
+   middle(g,lines[i],w/2,y,i==0||i==3?GOLD:i==1||i>9?SEA:WHITE);
+  label(g,"Enter 跳过",w-65,h-16,GRAY);
+ }
  static int serial,epoch=-1,clock,start,scene=-1,room=-1,lastChoice,toastEnd;
  static Card active;
  static String toast="";
@@ -66,7 +81,7 @@ public final class Stage {
  }
  static int tint(Card c){return switch(c.who){case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
  static void reset(){
-  serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
+  creditsAt=previousFinish=-1;serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
  }
  static void notice(String s){toast=s;toastEnd=clock+56;}
  static int generation=-1,lastArrival=-100;
@@ -127,6 +142,7 @@ public final class Stage {
  static void open(boolean history){if(state()!=null)mc().m_91152_(new Dialog(history));}
  @SubscribeEvent public static void input(InputEvent.Key e){
   if(e.getAction()!=1||mc().f_91080_!=null||state()==null)return;
+  if(creditsAt>=0 && (e.getKey()==257||e.getKey()==335||e.getKey()==75)){creditsAt=-1;return;}
   switch(e.getKey()){
    case 88 -> hidden=true;
    case 82 -> {if(choices.isEmpty())notice("暂无选项 · 右键人物或物件");else open(false);}
@@ -148,6 +164,10 @@ public final class Stage {
   if(get(t,"epoch")!=epoch||get(t,"story56")!=generation){reset();epoch=get(t,"epoch");generation=get(t,"story56");}
   clock++;shot(t);
   int q=get(t,"q"),n=get(t,"night");
+  int finished=get(t,"finished");
+  if(q==27&&finished==1&&previousFinish==0)creditsAt=clock+80;
+  if(q!=27||n!=0||get(t,"rejoin60")>0||clock>=creditsAt+236)creditsAt=-1;
+  previousFinish=finished;
   if(scene!=q||room!=n){
    boundary(q,n);
    if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
@@ -179,11 +199,13 @@ public final class Stage {
   int y=bottom-49;
   rect(g,x,y,w,48,0xe7101927);rect(g,x,y,2,48,tint(active));portrait(g,x+7,y+9,active);
   label(g,active.who,x+43,y+5,tint(active));label(g,auto?"J  手动":"Enter  继续",x+w-66,y+5,GRAY);
-  for(int i=Math.max(0,lines.size()-3),row=0;i<lines.size();i++,row++)label(g,lines.get(i),x+43,y+16+row*10,WHITE);
+  int first=Math.max(0,lines.size()-2);
+  for(int i=first;i<lines.size();i++)label(g,lines.get(i),x+43,y+19+(i-first)*12,WHITE);
  }
  @SubscribeEvent public static void overlay(RenderGuiEvent.Post e){
   if(state()==null||mc().f_91080_!=null||Pocket.shutter>0)return;
   GuiGraphics g=e.getGuiGraphics();int w=g.m_280182_(),h=g.m_280206_();
+  if(credits()){roll(g,w,h,state());return;}
   bars(g,w,h);caption(g,w,h-51);
   if(clock<toastEnd&&get(state(),"cinema")==0){String line=cut(toast,Math.min(w-24,247));rect(g,6,25,width(line)+12,18,BG);label(g,line,12,30,GOLD);}
   if(!choices.isEmpty())label(g,"R  选项",8,h-17,SEA);

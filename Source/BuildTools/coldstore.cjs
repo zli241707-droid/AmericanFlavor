@@ -42,19 +42,19 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
  const arch=(x,z)=>spawn('skeleton',x,z,'失约的弓手','raider',',HandItems:[{id:"minecraft:bow",Count:1b},{}]')
  const scaled=(n,c)=>iff('#coldSize',n+'..',c)
  const hud=s=>'bossbar set af:pier name '+J(txt(s,'aqua'))
- const invite=menu('曹子  冷库里有人在敲门。今晚谁值班？',[['零号冷库 · PvE',980]])
+ const invite=menu('曹子  冷库里有人在敲门。今晚谁值班？',[['零号冷库 · PvE',1090]])
  F.init.push(set('#pierWon',0),set('#accept60',0),'team add pierCrew','team modify pierCrew friendlyFire false','team add pierPlayers','team modify pierPlayers friendlyFire false','team modify pierPlayers collisionRule never')
  F.load.unshift('scoreboard objectives add af_vitals dummy','scoreboard objectives add af_med dummy','scoreboard objectives add af_pier dummy')
  F['leave/12'].push(say('曹子  手机夜班页有张冷库工单。带朋友来，别带外卖。'))
  for(const g of ['if score #q af matches 16','if score #finished af matches 1']){
   F.phone.push('execute '+gate+' '+g+' run '+invite)
  }
- for(const [id,path] of [[980,'brief'],[981,'ready']]){
+ for(const [id,path] of [[1090,'brief'],[1091,'ready']]){
   pick.push('execute if score @s af_pick matches '+id+' '+gate+' run function af:pier/gate'+id)
   fn('pier/gate'+id,iff('#q',16,cmd('pier/'+path)), 'execute unless score #q af matches 16 if score #finished af matches 1 run function af:pier/'+path)
  }
  fn('pier/brief','execute unless score #accept60 af matches 1.. run function af:pier/offer')
- fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('零号冷库 · 全队同行，临时切换简单难度。剑、弓、盾进场发放。蓝灯回血。剩三颗心自动救援，手机可全队撤离。',[['准备好了',981],['暂不接单',982]],'@a'))
+ fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('零号冷库 · 全队同行，临时切换简单难度。剑、弓、盾进场发放。蓝灯回血。剩三颗心自动救援，手机可全队撤离。',[['准备好了',1091],['暂不接单',1092]],'@a'))
  fn('pier/ready',iff('#accept60','1..','tag @s add pierOK'),
    'execute if score #accept60 af matches 1.. unless entity @a[tag=!pierOK] run function af:pier/start',
    iff('#accept60','1..',say('正在等队友确认。','@s')))
@@ -64,7 +64,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
    'execute if score #accept60 af matches 1.. unless score #night af matches 0 run function af:pier/cancel',
    'execute if score #accept60 af matches 1.. unless score #q af matches 16 unless score #finished af matches 1 run function af:pier/cancel')
  F.join.push('tag @s remove pierOK')
- pick.push('execute if score @s af_pick matches 982 if score #accept60 af matches 1.. run function af:pier/cancel')
+ pick.push('execute if score @s af_pick matches 1092 if score #accept60 af matches 1.. run function af:pier/cancel')
  fn('pier/kit',cleanGear,'team join pierPlayers @s','tag @s add pierGuest','scoreboard players set @s af_med 0',teleport,
   gear.map(([id,name,ench=''])=>'give @s minecraft:'+id+'{Pier60:1b,Unbreakable:1b,'+ench+'display:{Name:'+label(name)+'}} 1'),
   'effect give @s instant_health 1 5 true','effect give @s saturation 1 5 true')
@@ -73,7 +73,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   'execute store result score #oldDiff af run difficulty','difficulty easy',clearMobs,
   'execute store result score #coldSize af if entity @a','scoreboard players operation #rescues af = #coldSize af',inc('#rescues'),
   'bossbar remove af:pier','bossbar add af:pier {"text":"零号冷库"}','bossbar set af:pier color blue','bossbar set af:pier max 3','bossbar set af:pier value 3',
-  all(cmd('pier/kit')),all('execute unless entity @s[tag=af_quiet] run function af:music/love_me'),
+  all(cmd('pier/kit')),all('execute unless entity @s[tag=af_quiet] run function af:music/preview/boss'),
   title('零号冷库','左键挥剑 · 右键拉弓 · 持盾按 F 放副手'),hud('卸货区  /  清理追兵 · 蓝灯可回血'),
   spawn('husk',99,-6,'夜班搬运工'),spawn('husk',115,-6,'迟到的领班'),spawn('husk',107,-4,'无主订单'),arch(107,-7),
   scaled(2,arch(97,1)),scaled(3,spawn('husk',117,2,'加急件')),scaled(5,arch(117,-6)),scaled(7,spawn('husk',97,-6,'退货单')))
@@ -100,7 +100,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   iff('#pulse',102,'execute at @e[tag=chief60] as @a[distance=..4] run damage @s 6 minecraft:magic'),
   iff('#pulse',102,sound('entity.generic.explode')),iff('#pulse',103,set('#pulse',0)))
  F.init.push(set('#two60',2))
- fn('pier/clean',clearMobs,'bossbar remove af:pier',all(cmd('pier/disarm')),
+ fn('pier/clean','execute as @a[scores={af_cue=4}] run function af:music/clear',clearMobs,'bossbar remove af:pier',all(cmd('pier/disarm')),
   ['peaceful','easy','normal','hard'].map((d,i)=>iff('#oldDiff',i,'difficulty '+d)),'execute store result score #restored60 af run difficulty',set('#cold',0),set('#night',0),'tp @a 66.5 64 26.5 180 0')
  fn('pier/win','scoreboard players add @a af_pier 0','scoreboard players add @a[scores={af_pier=0}] af_cash 120',
   'execute as @a[scores={af_pier=0}] run title @s actionbar {"text":"首次值班 +120","color":"gold"}','scoreboard players set @a af_pier 1',set('#pierWon',1),cmd('pier/clean'),

@@ -54,7 +54,12 @@ public final class Pocket {
   int q=get(t,"q"),n=get(t,"night"),s=get(t,"sub");
   if(n>0)return n<NIGHT.length?NIGHT[n]:"剧情中";
   if(get(t,"finished")==1)return "散场后 · 自由探索";
-  if(q==16)return s<6?"钟楼 · 万学斌":get(t,"case54")<3?"东岸 · 档案馆":s==10?"爵士吧 · 阿桑":"曹记 · 接单";
+  if(q==16){
+   if(s<6)return s==3?"踩金砖 1776":s==4?"踩蓝砖 1789":"钟楼 · 万学斌";
+   if(get(t,"case54")==1)return get(t,"seal54")==0?"查试卷":get(t,"print54")==0?"查值班表":"核对借阅机";
+   if(get(t,"case54")==2)return "铜门内 · 复写件";
+   return s==10?"爵士吧 · 阿桑":s==9?"六号桌 · 上菜":s==11?"曹子 · 看火候":"曹记 · 找曹子";
+  }
   if(q==21&&get(t,"quay54")==3)return "学院 · 交信";
   if(q==23&&get(t,"fare54")==1)return "公寓站 · 接入";
   if(q==25&&get(t,"walk")==1)return "走向空椅子";
@@ -62,7 +67,12 @@ public final class Pocket {
  }
  static int[] target(CompoundTag t){
   int q=get(t,"q"),s=get(t,"sub");
-  if(q==16&&s>=6)return get(t,"case54")<3?new int[]{100,14}:s==10?POINTS[17]:POINTS[27];
+  if(q==16){
+   if(s<6)return s==3?new int[]{82,14}:s==4?new int[]{86,14}:POINTS[16];
+   if(get(t,"case54")==1)return get(t,"seal54")==0?new int[]{96,5}:get(t,"print54")==0?new int[]{103,0}:new int[]{100,14};
+   if(get(t,"case54")==2)return new int[]{100,-8};
+   return s==10?POINTS[17]:s==9?POINTS[27]:new int[]{24,41};
+  }
   if(q==21&&get(t,"quay54")==3)return POINTS[22];
   if(q==23&&get(t,"fare54")==1)return POINTS[24];
   return POINTS[Math.max(0,Math.min(27,q))];
@@ -82,8 +92,75 @@ public final class Pocket {
   int px=x+Math.max(2,Math.min(w-3,(int)((p.m_20185_()+7)*w/128))),py=y+Math.max(2,Math.min(h-3,(int)((p.m_20189_()+8)*h/64)));
   rect(g,px-2,py-2,5,5,INK);rect(g,px-1,py-1,3,3,SEA);
  }
+ // Follow a route on the current floor only. Never interact, skip a puzzle or teleport.
+ static final class Guide {
+  record Cell(int x,int z){}
+  static final java.util.ArrayDeque<Cell> route=new java.util.ArrayDeque<>();
+  static int scene=-1,stall;
+  static Cell goal;
+  static double height(int x,int y,int z){
+   var w=mc().f_91073_;var pos=new net.minecraft.core.BlockPos(x,y,z);
+   var shape=w.m_8055_(pos).m_60812_(w,pos);
+   return shape.m_83281_()?0:shape.m_83297_(net.minecraft.core.Direction.Axis.Y);
+  }
+  static boolean road(Cell c){
+   int x=c.x,z=c.z;if(x< -12||x>120||z< -10||z>46)return false;
+   double floor=height(x,63,z);
+   return floor>=.96 && floor<=1.01 && height(x,64,z)<=.13 && height(x,65,z)==0;
+  }
+  static boolean allowed(CompoundTag t){
+   if(t==null||get(t,"night")!=0||get(t,"finished")!=0||get(t,"cinema")!=0)return false;
+   int q=get(t,"q");
+   return q>=1&&q<=4||q==6||q==7||q==11||q==12||q==13||q==14||q==18||q==19||q==22||q==26||q==27;
+  }
+  static void stop(){scene=-1;route.clear();}
+  static void toggle(CompoundTag t){
+   var p=mc().f_91074_;
+   if(scene>=0){stop();return;}
+   if(p==null||!allowed(t)||Math.abs(p.m_20186_()-64)>.2){Stage.notice("此处请手动探索");return;}
+   var dest=target(t);
+   goal=new Cell(dest[0],dest[1]);
+   var here=new Cell((int)Math.floor(p.m_20185_()),(int)Math.floor(p.m_20189_()));
+   var prev=new java.util.HashMap<Cell,Cell>();var queue=new java.util.ArrayDeque<Cell>();
+   prev.put(here,null);queue.add(here);
+   while(!queue.isEmpty()){
+    var v=queue.removeFirst();
+    int dx=goal.x-v.x,dz=goal.z-v.z;
+    boolean atSwitches=get(t,"q")==13;
+    if(atSwitches ? dx==0 && (dz==-3||dz==-4) : dx*dx+dz*dz<=5 && (Math.abs(dx)<2||height(v.x+Integer.signum(dx),65,v.z)==0)
+        && (Math.abs(dz)<2||height(v.x,65,v.z+Integer.signum(dz))==0)){
+     while(prev.get(v)!=null){route.addFirst(v);v=prev.get(v);}
+     scene=get(t,"q");stall=0;Stage.notice("沿路步行 · 按方向键或 G 停下");return;
+    }
+    for(var next:new Cell[]{new Cell(v.x+1,v.z),new Cell(v.x-1,v.z),new Cell(v.x,v.z+1),new Cell(v.x,v.z-1)}){
+     if(!prev.containsKey(next)&&road(next)){prev.put(next,v);queue.addLast(next);}
+    }
+   }
+   Stage.notice("暂时不通 · N 查看地图");
+  }
+  static void walk(net.minecraftforge.client.event.MovementInputUpdateEvent e){
+   if(scene<0)return;
+   var p=mc().f_91074_;var t=state();var in=e.getInput();
+   if(p==null||!allowed(t)||scene!=get(t,"q")||mc().f_91080_!=null||!mc().m_91302_()||
+      in.f_108566_!=0||in.f_108567_!=0||in.f_108572_||in.f_108573_||++stall>30){stop();return;}
+   double x=p.m_20185_(),z=p.m_20189_();
+   while(!route.isEmpty()&&Math.hypot(route.peek().x+.5-x,route.peek().z+.5-z)<.24){
+    route.removeFirst();stall=0;
+   }
+   var next=route.isEmpty()?goal:route.peek();
+   double dx=next.x+.5-x,dz=next.z+.5-z;
+   if(!route.isEmpty()&&(!road(next)||Math.hypot(dx,dz)>2)){stop();Stage.notice("前方有障碍 · 请手动绕行");return;}
+   double yaw=Math.IEEEremainder(Math.toDegrees(Math.atan2(-dx,dz))-p.m_146908_(),360);
+   p.m_146922_((float)(p.m_146908_()+Math.max(-18,Math.min(18,yaw))));
+   p.m_146926_(route.isEmpty()?(scene==13?6f:12f):3f);
+   if(Math.abs(yaw)>20)return;
+   if(route.isEmpty()){stop();Stage.notice("已抵达 · 右键互动");return;}
+   in.f_108567_=Math.hypot(dx,dz)<.5?.54f:1f;
+  }
+ }
  @Mod.EventBusSubscriber(modid="afpocket",value=Dist.CLIENT)
  public static final class Hooks {
+  @SubscribeEvent public static void walk(net.minecraftforge.client.event.MovementInputUpdateEvent e){Guide.walk(e);}
   @SubscribeEvent public static void use(InputEvent.InteractionKeyMappingTriggered e){
    if(!e.isUseItem()||mc().f_91080_!=null||state()==null)return;
    var p=mc().f_91074_;
@@ -94,6 +171,7 @@ public final class Pocket {
   }
   @SubscribeEvent public static void key(InputEvent.Key e){
    if(e.getAction()!=1||mc().f_91080_!=null||state()==null)return;
+   if(e.getKey()==71)Guide.toggle(state());
    if(e.getKey()==77)openPhone();
    if(e.getKey()==78){
     if(atDinner(state()))Stage.notice("手机已关 · 按 M 暂离");
@@ -117,12 +195,14 @@ public final class Pocket {
   @SubscribeEvent public static void trim(RenderGuiOverlayEvent.Pre e){
    var a=e.getOverlay();var t=state();if(t==null)return;
    if((Stage.active!=null||mc().f_91080_ instanceof Stage.Dialog||get(t,"speech")>0)&&a==VanillaGuiOverlay.RECORD_OVERLAY.type())e.setCanceled(true);
+   if(Stage.credits()){e.setCanceled(true);return;}
    if(get(t,"cinema")==0||get(t,"free")==1)return;
    if(a==VanillaGuiOverlay.HOTBAR.type()||a==VanillaGuiOverlay.PLAYER_HEALTH.type()||a==VanillaGuiOverlay.CROSSHAIR.type()||a==VanillaGuiOverlay.FOOD_LEVEL.type()||a==VanillaGuiOverlay.ARMOR_LEVEL.type()||a==VanillaGuiOverlay.EXPERIENCE_BAR.type()||a==VanillaGuiOverlay.ITEM_NAME.type())e.setCanceled(true);
   }
   @SubscribeEvent public static void overlay(RenderGuiEvent.Post e){
    CompoundTag t=state();if(t==null||mc().f_91080_!=null||shutter>0)return;
    GuiGraphics g=e.getGuiGraphics();int w=g.m_280182_(),h=g.m_280206_();
+   if(Stage.credits())return;
    if(get(t,"cinema")!=0&&get(t,"free")==0){
     int b=Math.max(9,h/13);rect(g,0,0,w,b,0xff03070b);rect(g,0,h-b,w,b,0xff03070b);
     label(g,"AF   /   "+t.m_128461_("shot"),9,Math.max(1,b/2-4),GRAY);
@@ -130,7 +210,7 @@ public final class Pocket {
     int x=w-98;rect(g,x,6,92,69,0xcb0b1824);atlas(g,x+3,9,86,t);
     label(g,cut(goal(t),87),x+3,54,GOLD);
     var p=mc().f_91074_;int[] a=target(t);int d=(int)Math.round(Math.hypot(p.m_20185_()-a[0],p.m_20189_()-a[1]));
-    label(g,get(t,"finished")==1?"M 手机   N 地图":d+" m   "+(d>40?"手机叫车":"步行"),x+3,65,WHITE);
+    label(g,get(t,"q")==5?"环港线 · 乘车中":get(t,"finished")==1?"M 手机   N 地图":d+" m  "+(Guide.scene>=0?"G 停下":Guide.allowed(t)?"G 带路":d>40?"手机叫车":"步行"),x+3,65,WHITE);
    }
   }
  }
@@ -154,7 +234,7 @@ public final class Pocket {
   int tab=0,file=-1,offX,offY,dx,dy,x,y;
   boolean drag;
   final String[] apps={"访达","国服","邮件","日历","钱包","地图","旅行","相册"};
-  final String[] names={"我的天津职业学院","美国独立战争最终版","最终版 2.pptx","北海道攻略 · 曹子","嘉乐欠款处理方案","七年爵士学习成果","广州巡演行程表","杭州紧急学术交流","签证没必要办.pdf","最高档加急付款.pdf","以后一定会还.xlsx"};
+  final String[] names={"我的天津大学","美国独立战争最终版","最终版 2.pptx","北海道攻略 · 曹子","嘉乐欠款处理方案","七年爵士学习成果","广州巡演行程表","杭州紧急学术交流","签证没必要办.pdf","最高档加急付款.pdf","以后一定会还.xlsx"};
   final String[] notes={"选修课退课失败。","第二页是嘉乐来电。","来电已静音。","新千岁、札幌、小樽。","打开第二份演示。","试音顺序：低、高、中。","七月十四，月底搬酒。","不许带萨克斯。","有效期至收到邀请。","已归档到特殊情况。","当前文件存在循环引用。"};
   Desk(){super(Component.m_237113_("327 / macOS"));}
   @Override public boolean m_7043_(){return false;}
@@ -182,7 +262,7 @@ public final class Pocket {
      if(file<0){for(int i=0;i<11;i++)label(g,cut(names[i],149),p,r+10*i,(b>=r+10*i&&b<r+10*i+10&&a>=p)?GOLD:WHITE);}
      else{label(g,names[file],p,r,GOLD);label(g,notes[file],p,r+22,WHITE);button(g,112,"返回 Macintosh HD");}
     }
-    case 1->{label(g,"国服连接器",p,r,SEA);label(g,q==8?"陈嘉乐邀请你加入":q==9?"327 ms · 未响应":q==10?"999 ms · 路由异常":q>=27?"30 ms · 已连接":"校园专线暂不可用",p,r+22,WHITE);if(q>=8&&q<=10)button(g,112,q==8?"登录":q==9?"重新连接":"天津职业学院专线");}
+    case 1->{label(g,"国服连接器",p,r,SEA);label(g,q==8?"陈嘉乐邀请你加入":q==9?"327 ms · 未响应":q==10?"999 ms · 路由异常":q>=27?"30 ms · 已连接":"校园专线暂不可用",p,r+22,WHITE);if(q>=8&&q<=10)button(g,112,q==8?"登录":q==9?"重新连接":"天津大学专线");}
     case 2->{label(g,"未投递 / 生日邀请",p,r,GOLD);label(g,get(t,"radio54")==0?"先调谐屋顶电台":"来自七年前的附件",p,r+24,WHITE);button(g,112,get(t,"radio54")==1?"下载附件":"查收邮件");}
     case 3->{label(g,"12 月 · 广州巡演归档",p,r,WHITE);label(g,"1 月 · 曹子放假",p,r+18,WHITE);label(g,"7 月底 · 曹记见面",p,r+36,GOLD);button(g,112,"日程管理");}
     case 4->{label(g,"现金  "+get(t,"cash"),p,r,SEA);label(g,"嘉乐  "+get(t,"debt"),p,r+20,WHITE);label(g,"旅行  "+get(t,"loan"),p,r+40,WHITE);button(g,112,"转账与还款");}
@@ -240,7 +320,7 @@ public final class Pocket {
    int elapsed=Math.max(0,len-left);
    String name=cue>0&&cue<tracks.length?tracks[cue]:tracks[0];
    text(10,153,cut(name,68),SEA);
-   if(len>0)text(81,153,stamp(elapsed)+" / "+stamp(len),WHITE);
+   if(len>0)text(81,153,stamp(elapsed)+" / "+stamp(len+10),WHITE);
    box(10,166,142,3,0xff354654);
    if(len>0)box(10,166,Math.min(142,142*elapsed/len),3,SEA);
   }
@@ -298,7 +378,7 @@ public final class Pocket {
     case 9->{row(0,"送最近队友 25",905);row(1,"送最近队友一条鱼",906);row(2,"邀请最近队友换位",907);row(3,"同意换位",908);row(4,"拒绝换位",909);text(10,143,"近距离有效，换位需双方同意",GRAY);}
     case 10->{row(0,"回公寓站",804);row(1,"查看购房与装修",910);row(2,"桌面程序",911);row(3,"个人收支",209);if(fin==1)row(4,"结局后生活",602);}
     case 11->{row(0,map?"隐藏小地图":"显示小地图",-104);row(1,full?"逐字对白":"整句对白",-105);row(2,"关闭手机",-99);pair(3,"自由视角",915,"跟随运镜",916);text(10,120,"M 手机   N 地图   V 字幕",GRAY);text(10,137,"拖动顶栏可移动窗口",WHITE);}
-    case 12->{if(n==21){row(0,"返回蓝灯",410);row(1,"全队撤回城市",411);text(10,91,"蓝灯每 13 秒充能",SEA);text(10,111,"手持盾按 F 装入副手",WHITE);text(10,131,"右键举盾 · 离开红圈",GOLD);}else if(n>0){row(0,"返回入口",410);row(1,"回到城市",411);}else if(q==16||fin==1){pair(0,"旧网吧",401,"博物馆",402);pair(1,"地窖",403,"午夜机场",404);row(2,"北海道没有回程票",405);pair(3,"夜市",716,"游乐厅",717);if(fin==0)row(4,"零号冷库 · PvE",980);if(fin==1){pair(4,"北环线",600,"冷库 PvE",980);row(5,"提议下一周目",603);row(6,"回声放映室",960);}}else{row(0,"当前可玩活动",900);}}
+    case 12->{if(n==21){row(0,"返回蓝灯",410);row(1,"全队撤回城市",411);text(10,91,"蓝灯每 13 秒充能",SEA);text(10,111,"手持盾按 F 装入副手",WHITE);text(10,131,"右键举盾 · 离开红圈",GOLD);}else if(n>0){row(0,"返回入口",410);row(1,"回到城市",411);}else if(q==16||fin==1){pair(0,"旧网吧",401,"博物馆",402);pair(1,"地窖",403,"午夜机场",404);row(2,"北海道没有回程票",405);pair(3,"夜市",716,"游乐厅",717);if(fin==0)row(4,"零号冷库 · PvE",1090);if(fin==1){pair(4,"北环线",600,"冷库 PvE",1090);row(5,"提议下一周目",603);row(6,"回声放映室",960);}}else{row(0,"当前可玩活动",900);}}
    }
    btn(10,179,69,15,page==0?"关闭":"主屏",page==0?-99:-100,GRAY);btn(82,179,70,15,"快捷菜单",900,SEA);
   }

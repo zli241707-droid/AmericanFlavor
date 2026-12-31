@@ -77,7 +77,13 @@ public class Smoke extends Parse {
   mode(a);mode(b);check(0);pick(a,603);pick(a,604);check(0);
   // A client can resend a stale prompt. This must never skip the story.
   pick(b,64);check(0);
-  phone(a);pick(a,100);tick(180);check(1);click(a,"customs");pick(a,solo?10:15);check(2);
+  phone(a);pick(a,100);tick(180);check(1);
+  if(!solo){
+   move(b,0.5,7.5);tick(2);call(list,"c",b);tick(1);b=join("PlayerB");tick(3);
+   if(Math.abs((double)call(b,"dt")-7.5)>.55)throw new AssertionError("early rejoin moved");
+   System.out.println("Terminal rejoin PASS");
+  }
+  click(a,"customs");pick(a,solo?10:15);check(2);
   click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
   click(a,"door");check(7);click(a,"pc");check(8);pick(a,630);
   if(week==0&&score("#night")!=0)throw new AssertionError("room gate");
@@ -96,6 +102,7 @@ public class Smoke extends Parse {
   if(!solo)pick(b,83);
   tick(70);check(16);
   if(!((Set<?>)call(a,"ag")).contains("af_listening")||(!solo&&((Set<?>)call(b,"ag")).contains("af_listening")))throw new AssertionError("arrival");
+  if(personal("PlayerA","cue")!=2 || personal("PlayerA","length")!=295)throw new AssertionError("short arrival");
   pick(a,80);pick(a,82);
   if(((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("stop");
   if(score("#night")!=12)throw new AssertionError("night shift");
@@ -104,6 +111,12 @@ public class Smoke extends Parse {
   pick(a,81);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("manual");
   pick(a,82);if(!solo)pick(b,83);
   check(16);
+  pick(a,1102);if(score("#parcel60")!=0)throw new AssertionError("premature pickup");
+  click(a,"counter60");pick(a,1100);click(b,"roof60");click(a,"counter60");pick(a,1101);
+  if(score("#parcel60")!=2)throw new AssertionError("roof investigation");
+  int beforeTrust=score("#trust");pick(a,1102);pick(a,1102);
+  if(score("#parcel60")!=3||score("#trust")!=beforeTrust+1)throw new AssertionError("parcel double claim");
+  System.out.println("Ticket investigation PASS");
   Coldstore.enter(a,b);
   pick(b,411);check(16);
   if(score("#night")!=0 || !Coldstore.tagged("pierMob").isEmpty())throw new AssertionError("cold store exit");
@@ -302,6 +315,9 @@ public class Smoke extends Parse {
   check(27);
   click(a,"table");tick(410);if(score("#finish")!=1||score("#ahere")!=1||score("#finished")!=1||score("#owed")!=(solo?0:600))throw new AssertionError("last scene");
   if(!((Set<?>)call(a,"ag")).contains("af_listening")||!((Set<?>)call(b,"ag")).contains("af_listening"))throw new AssertionError("ending music");
+  click(a,"lastumbrella");pick(a,1040);click(a,"lastrain");tick(38);click(a,"table");
+  if(score("#rejoin60")!=3||(week==1&&solo&&score("#stamp5")!=1))throw new AssertionError("reunion");
+  pick(a,601);pick(a,1046);pick(a,1047);pick(a,1043);
   System.out.println("Theme trigger states PASS");
   if(week==1&&solo&&score("#stamp4")!=1)throw new AssertionError("third knock");
   if(score("#cycle")!=week+1)throw new AssertionError("cycle");
@@ -315,7 +331,7 @@ public class Smoke extends Parse {
     pick(a,600);click(a,"turnstile");if(score("#leg")!=0)throw new AssertionError("closed");
     click(a,"toggle0");click(b,"toggle1");click(b,"turnstile");tick(170);
     if(score("#leg")!=2||score("#railPassed")!=1)throw new AssertionError("train");
-    click(a,"hearth");click(b,"parcelnorth");click(b,"drum");tick(300);
+    click(a,"hearth");click(b,"parcelnorth");if(score("#flame")!=2)throw new AssertionError("north parcel lock");click(b,"drum");tick(300);
     if(score("#duel")!=0||score("#northern")!=0)throw new AssertionError("timeout");
     click(a,"drum");tick(155);
     for(int x:new int[]{69,77,73,77,69,73}){

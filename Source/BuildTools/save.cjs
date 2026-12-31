@@ -197,7 +197,7 @@ function writeGuide(dir,get){
  for(const [x,z] of [[0,0],[0,14],[8,18],[16,18],[20,26],[66,26],[66,18],[66,10],[42,12],[85,10],[43,38],[65,41]])dot(x,z,34);
  rect(-4,-50,-4,-41,34);
  for(let i=0;i<4;i++){dot(-4+i,-50+i,34);dot(-4-i,-50+i,34)}
- const labels=[[100,0,'档案馆','orange'],[113,14,'合奏厅','purple'],[99,41,'货场','yellow'],[114,34,'地铁','green'],[21,35,'曹记','red'],[0,-6,'机舱','cyan'],[0,10,'海关','cyan'],[20,23,'机场站','yellow'],[42,9,'爵士吧','purple'],[66,7,'公寓','red'],[66,23,'公寓站','yellow'],[85,7,'天津职业学院','green'],[43,37,'研究所','cyan'],[65,40,'码头','orange']];
+ const labels=[[100,0,'档案馆','orange'],[113,14,'合奏厅','purple'],[99,41,'货场','yellow'],[114,34,'地铁','green'],[21,35,'曹记','red'],[0,-6,'机舱','cyan'],[0,10,'海关','cyan'],[20,23,'机场站','yellow'],[42,9,'爵士吧','purple'],[66,7,'公寓','red'],[66,23,'公寓站','yellow'],[85,7,'天津大学','green'],[43,37,'研究所','cyan'],[65,40,'码头','orange']];
  const banners=list(10,labels.map(([X,Z,text,Color])=>({Pos:{X,Y:64,Z},Color,Name:JSON.stringify({text})})));
  const data={dimension:'minecraft:overworld',xCenter,zCenter,scale:byte(0),locked:byte(1),trackingPosition:byte(1),unlimitedTracking:byte(1),colors:typed(7,colors),banners,frames:list(10)};
  fs.mkdirSync(path.join(dir,'data'),{recursive:true});
@@ -316,7 +316,7 @@ mark '售票' 16 18 43 -64 $ivory
 mark '到达厅站' 20 26 -67 35 $sun
 mark '爵士酒吧' 42 12 -40 -108 $mint
 mark '公寓' 66 10 -12 -91 $mint
-mark '天津职业学院' 85 10 -29 -122 $mint
+mark '天津大学' 85 10 -29 -122 $mint
 mark '公寓站' 66 26 100 -48 $sun
 mark '研究所' 43 38 -78 60 $mint
 mark '曹记生蚝' 21 41 -78 54 $mint

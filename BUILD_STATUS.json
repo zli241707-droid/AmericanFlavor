@@ -9,22 +9,28 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-dev.6",
-    "save": "Reel60-Coldstore06",
+    "version": "6.0.0-internal.7",
+    "save": "Reel60-Definitive",
     "compiled": [
       "Pocket",
-      "Stage"
+      "Stage",
+      "HarborMenu"
     ],
     "offlineUI": true,
     "archiveVerification": true,
-    "gameLaunched": false,
+    "gameLaunched": true,
     "remoteTest": false,
     "embeddedSolo": true,
     "embeddedDuo": true,
     "coldstoreSolo": true,
     "coldstoreDuo": true,
-    "pclSHA256": "2571cb11c83df85b49191b79869f552480b0bfbd8ef160c83d0cafa89cf1e89e",
-    "clientImported": false
+    "pclSHA256": "17b70515933ffabe28d751b6c31383fba543454d1151e5f16bb743d263e2f194",
+    "clientImported": false,
+    "manualClear": false,
+    "released": false,
+    "walkthrough": "diner through first night shift register",
+    "parseErrors": 0,
+    "verifiedTracks": 10
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",
