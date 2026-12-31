@@ -103,5 +103,12 @@
       "peak": 0.478,
       "sha256": "072ead23e40e35ed93bab0e50384689efd6ba22bca61478a62f0061ed76da3be"
     }
+  },
+  "development": {
+    "version": "6.0.0-dev.1",
+    "scene": "Source/BuildTools/dinner.cjs",
+    "world": "Reel60-Dinner01",
+    "musicChanged": false,
+    "localAudioVerified": false
   }
 }

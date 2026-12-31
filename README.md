@@ -1,5 +1,10 @@
 # American Flavor · 美国风味：回声放映室
 
+## 6.0.0-dev.1 · 这次我真的到了
+
+这是开发分支。请先读 [HANDOFF.md](HANDOFF.md) 和 [测试记录](TEST_REPORT.md)。下方 5.6 的下载链接保留供旧版玩家使用。
+
+
 ![潮汐港](World/WorldMap.png)
 
 [下载 PCL 整合包](Client/AmericanFlavor-PCL.zip) · [玩家手册](Documentation/玩家手册.md) · [测试记录](TEST_REPORT.md)

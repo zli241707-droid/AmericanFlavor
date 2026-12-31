@@ -7,5 +7,35 @@
   "tests": "skipped by request",
   "clientOpening": false,
   "normalClear": false,
-  "remoteTest": false
+  "remoteTest": false,
+  "development": {
+    "version": "6.0.0-dev.1",
+    "baseline": "5.6.0",
+    "compiled": [
+      "Pocket",
+      "Stage",
+      "Parse",
+      "Smoke",
+      "Dinner"
+    ],
+    "packaged": [
+      "world",
+      "dataPack",
+      "clientMod"
+    ],
+    "tests": {
+      "embeddedSoloCycles": 2,
+      "embeddedDuoCycles": 2,
+      "dinner": [
+        "solo",
+        "duo"
+      ],
+      "parseErrors": 0
+    },
+    "clientLaunched": false,
+    "manualClear": false,
+    "fullPackage": false,
+    "blockedBy": "Local OGG inputs missing",
+    "released": false
+  }
 }

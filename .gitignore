@@ -3,3 +3,5 @@ Source/BuildTools/qa/run-*
 *.jar
 *.class
 .env
+
+/outputs/
