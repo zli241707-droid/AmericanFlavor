@@ -11,6 +11,26 @@ public class Dinner extends Smoke {
         expect(key,value);
     }
     static void verify(Object a, Object b) throws Exception {
+        pick(a,970);
+        if (personal("PlayerA","cue")!=6 || personal("PlayerA","length")!=219)
+            throw new AssertionError("intro duration");
+        int left=personal("PlayerA","left");
+        tick(10);
+        if (left<216 || personal("PlayerA","left")!=left-10) throw new AssertionError("radio clock");
+        if (!solo) {
+            pick(b,85);
+            if (personal("PlayerB","cue")!=5 || personal("PlayerA","cue")!=6)
+                throw new AssertionError("shared playback");
+        }
+        tick(220);
+        if (personal("PlayerA","cue")!=0 || personal("PlayerA","left")!=0 ||
+            personal("PlayerA","length")!=0 || ((java.util.Set<?>)call(a,"ag")).contains("af_listening"))
+            throw new AssertionError("track expiry");
+        pick(a,81); pick(a,82);
+        if (personal("PlayerA","cue")!=0 || (!solo && personal("PlayerB","cue")!=5))
+            throw new AssertionError("per-player stop");
+        if (!solo) pick(b,82);
+        System.out.println("RADIO PASS " + (solo ? "solo" : "duo"));
         // Scope the fixture to a completed itinerary. Do not bypass any dinner step.
         seed("q",16); seed("trip",8); seed("save8",6); seed("done3",solo ? 1 : 0);
         seed("patience",4);

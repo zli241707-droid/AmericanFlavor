@@ -13,8 +13,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-dev.1'
-SAVE = 'Reel60-Dinner01'
+VERSION = '6.0.0-dev.2'
+SAVE = 'Reel60-Radio02'
 NAME = '美国风味 · 这次我真的到了 ' + VERSION
 
 
@@ -73,6 +73,12 @@ def main():
     args = parser.parse_args()
     if (args.full or args.deps) and not (args.deps and os.getenv('JAVA_HOME')):
         parser.error('--full requires --deps and JAVA_HOME')
+    if args.full:
+        from sync_audio import sync
+        try:
+            sync()
+        except (ValueError, OSError) as exc:
+            sys.exit(str(exc))
     print(platform.system(), platform.machine(), VERSION, flush=True)
     output = ROOT / 'outputs'
     output.mkdir(exist_ok=True)
@@ -101,7 +107,7 @@ def main():
                                  cwd=work,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             log = run.stdout.decode('utf8',errors='replace')
             expected = (['Integration path PASS: solo','Integration path PASS: two embedded players']
-                        if mode=='--smoke' else ['DINNER PASS solo','DINNER PASS duo'])
+                        if mode=='--smoke' else ['DINNER PASS solo','DINNER PASS duo','RADIO PASS solo','RADIO PASS duo'])
             if run.returncode or '/ERROR]' in log or not all(marker in log for marker in expected):
                 print(log)
                 sys.exit('Validation failed '+mode)
@@ -121,7 +127,9 @@ def main():
                     jar.getinfo(key)
             archive(dest/'Client/Pocket-Forge.zip',{}, {'mods/'+mod.name:mod})
         if args.full:
-            clients(dest,world,build/'afpocket-5.6.0.jar')
+            clients(dest,world,mod)
+            from verify_pack import verify
+            verify(dest, SAVE, VERSION, json.loads((work/'audio/audio.json').read_text(encoding='utf8')))
         (dest/'README.txt').write_text(NAME+'\n'+
             ('Forge 47.4.29 · Java 17 · 服务器需另备原版 1.20.1 server.jar 并自行阅读 EULA。' if args.full else
              ('含开发模组。将 Client/Pocket-Forge.zip 解压到全新 Forge 47.4.29 实例，保留唯一 afpocket。' if args.deps else '仅世界开发包。使用独立的 5.6.0 实例。')+

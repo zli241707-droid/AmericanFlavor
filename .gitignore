@@ -5,3 +5,5 @@ Source/BuildTools/qa/run-*
 .env
 
 /outputs/
+
+/Source/BuildTools/audio/*.ogg

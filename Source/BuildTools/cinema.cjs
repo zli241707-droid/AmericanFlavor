@@ -45,7 +45,7 @@ module.exports=({F,fn,live,pick,cmd,iff,at,set,inc,title,sound,say,menu,J})=>{
  F['last/116'].unshift('particle smoke 21.5 65.3 41.5 .1 .1 .1 .01 5')
  F['last/155'].push(sound('block.wooden_door.open'))
  F['last/198'].push(sound('block.wooden_door.close'))
- F['last/238'].push('stopsound @a record',sound('block.note_block.bit',.63))
+ F['last/238'].push(sound('block.note_block.bit',.63))
  F['last/396'].push('tp @a[tag=!af_freecam] 22.5 65 37.5 18 15')
  fn('lens/tick',set('#cinema',0),seq,iff('#reel55','1..46',inc('#reel55')))
  live.push(cmd('lens/tick'))

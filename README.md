@@ -1,8 +1,8 @@
 # American Flavor · 美国风味：回声放映室
 
-## 6.0.0-dev.1 · 这次我真的到了
+## 6.0.0-dev.2 · 这次我真的到了
 
-这是开发分支。请先读 [HANDOFF.md](HANDOFF.md) 和 [测试记录](TEST_REPORT.md)。下方 5.6 的下载链接保留供旧版玩家使用。
+本开发分支已在 macOS 完成含全部 10 个音轨的构建。参见 [Mac 构建](BUILD_MACOS.md) 和 [Windows 构建](BUILD_WINDOWS.md)。请先读 [HANDOFF.md](HANDOFF.md) 和 [测试记录](TEST_REPORT.md)。下方 5.6 的下载链接保留供旧版玩家使用。
 
 
 ![潮汐港](World/WorldMap.png)

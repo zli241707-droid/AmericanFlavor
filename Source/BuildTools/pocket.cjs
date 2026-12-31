@@ -1,6 +1,6 @@
 // After story compilation. Party-owned objectives stay shared. Each spending action runs as its caller.
 module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,dist,write,data})=>{
- const fields=['cash','debt','paid','credit','loan','inflation','delay','settled','remind','fish','skin','earn','spent','prev','change','gift','received','epoch','cd','perm','journal','rent','stock','stockdue','net','last','older','oldest']
+ const fields=['cue','left','length','cash','debt','paid','credit','loan','inflation','delay','settled','remind','fish','skin','earn','spent','prev','change','gift','received','epoch','cd','perm','journal','rent','stock','stockdue','net','last','older','oldest']
  const state=(k,n)=>'scoreboard players set @s af_'+k+' '+n
  const own=(k,n,c)=>'execute if score @s af_'+k+' matches '+n+' run '+c
  const asAll=c=>'execute as @a at @s run '+c
@@ -85,8 +85,8 @@ module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,di
  write(data+'af/item_modifiers/pocket.json',{function:'minecraft:copy_nbt',source:{type:'minecraft:storage',source:'af:feed'},ops:[{source:'ui',target:'AF55',op:'replace'}]})
  const pack=(k,target,objective)=>'execute store result storage af:feed ui.'+k+' int 1 run scoreboard players get '+target+' '+objective
  const common='q sub night exam race phase finished ready radio54 clock slot trust patience case54 quay54 fare54 walk album speech frame cinema flat54'.split(' ')
- const local='cash debt paid credit loan inflation delay fish earn spent last older oldest'.split(' ')
- fn('pocket/private','data modify storage af:feed ui.free set value 0','execute if entity @s[tag=af_freecam] run data modify storage af:feed ui.free set value 1',local.map(k=>pack(k,'@s','af_'+k)),
+ const local='cue left length cash debt paid credit loan inflation delay fish earn spent last older oldest'.split(' ')
+ fn('pocket/private','data modify storage af:feed ui.quiet set value 0','execute if entity @s[tag=af_quiet] run data modify storage af:feed ui.quiet set value 1','data modify storage af:feed ui.free set value 0','execute if entity @s[tag=af_freecam] run data modify storage af:feed ui.free set value 1',local.map(k=>pack(k,'@s','af_'+k)),
   'execute if data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.8 af:pocket','execute if data entity @s Inventory[{Slot:0b,id:"minecraft:carrot_on_a_stick",tag:{CustomModelData:327}}] unless data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.0 af:pocket')
  fn('pocket/update',set('#sync55',0),common.map(k=>pack(k,'#'+k,'af')),'data modify storage af:feed ui.history set from storage af:phone history','data modify storage af:feed ui.line set value ""','data modify storage af:feed ui.line set from storage af:phone history[0]',asAll(cmd('pocket/private')))
  F.init.push('data modify storage af:feed ui set value {shot:""}')

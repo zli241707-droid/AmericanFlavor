@@ -9,7 +9,7 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-dev.1",
+    "version": "6.0.0-dev.2",
     "baseline": "5.6.0",
     "compiled": [
       "Pocket",
@@ -21,7 +21,12 @@
     "packaged": [
       "world",
       "dataPack",
-      "clientMod"
+      "clientMod",
+      "PCL",
+      "Modrinth",
+      "macOS",
+      "ServerPack",
+      "Harbor"
     ],
     "tests": {
       "embeddedSoloCycles": 2,
@@ -30,12 +35,20 @@
         "solo",
         "duo"
       ],
-      "parseErrors": 0
+      "parseErrors": 0,
+      "radio": [
+        "solo",
+        "duo"
+      ],
+      "python": 15,
+      "archives": 4
     },
     "clientLaunched": false,
     "manualClear": false,
-    "fullPackage": false,
-    "blockedBy": "Local OGG inputs missing",
-    "released": false
+    "fullPackage": true,
+    "blockedBy": null,
+    "released": false,
+    "verifiedTracks": 10,
+    "checksums": "Tests/dev2/SHA256.txt"
   }
 }
