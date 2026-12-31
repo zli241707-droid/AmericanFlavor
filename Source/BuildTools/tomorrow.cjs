@@ -285,7 +285,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  // Recreate the three sounds on the stage before committing the mix.
  const studio=stages[13]
  fn('loop53',set('#track',0),set('#delay53',65),say('回放三段声纹。按听到的顺序右键音轨。总控台可重听。'))
- F.isolated=[set('#act13',3),'execute as @a run function af:music/clear',cmd('loop53')]
+ F.isolated=[set('#act13',3),'tag @a remove af_stage_audio',cmd('loop53')]
  F['x/listen'].unshift(studio.state(3,cmd('loop53')))
  studio.ticks.push(studio.state(3,iff('#delay53','1..',dec('delay53'))))
  for(const [i,t] of ['掌声','人声','电话'].entries()){

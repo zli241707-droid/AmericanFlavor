@@ -9,8 +9,8 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-dev.4",
-    "save": "Reel60-Dialogue04",
+    "version": "6.0.0-dev.5",
+    "save": "Reel60-Resonance05",
     "compiled": [
       "Pocket",
       "Stage"
@@ -18,7 +18,9 @@
     "offlineUI": true,
     "archiveVerification": true,
     "gameLaunched": false,
-    "remoteTest": false
+    "remoteTest": false,
+    "embeddedSolo": true,
+    "embeddedDuo": true
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",

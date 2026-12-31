@@ -128,7 +128,7 @@ fn('hit',sound('entity.lightning_bolt.impact'),'scoreboard players remove #life 
 for(let [r,l] of [true,false,false,true,false,true].entries()){
  let a=l?60:66,b=l?66:72
  fn('warn/'+r,'fill '+a+' 63 24 '+b+' 63 29 red_concrete',title(l?'→  向东':'←  向西',r<3?'延迟 2 秒':'二阶段 · 延迟 1 秒'),sound('block.beacon.power_select'))
- fn('strike/'+r,'particle minecraft:electric_spark '+((a+b)/2+.5)+' 64.4 27 2 0.2 2 0.25 140 force','execute if entity @a[x='+a+',y=62,z=24,dx=6,dy=6,dz=5] run function af:hit',resetRoad,inc('#round'),set('#t',0),iff('#life','..0',cmd('fail')),at(24,iff('#round',6,cmd('win'))))
+ fn('strike/'+r,'particle minecraft:electric_spark '+((a+b)/2+.5)+' 64.4 27 2 0.2 2 0.25 140 force','execute if entity @a[x='+a+',y=62,z=24,dx=6,dy=6,dz=5] run function af:hit',resetRoad,inc('#round'),set('#t',0),iff('#life','..0',cmd('fail')))
  live.push(at(24,iff('#round',r,iff('#t',r<3?45:28,cmd('warn/'+r)))),at(24,iff('#round',r,iff('#t',r<3?85:48,cmd('strike/'+r)))))
 }
 live.push(at(24,'execute as @a unless entity @s[x=60,y=63,z=24,dx=12,dy=4,dz=5] run tp @s 66.5 64 26.5 180 25'))
@@ -219,6 +219,9 @@ require('./theatre.cjs').events({F:functions,fn,cmd,pick,live,set,inc,iff,sound,
 require('./score56.cjs')({F:functions,fn,cmd,iff,set,pick})
 require('./direction.cjs')({F:functions,fn,cmd,iff,set,inc,sound,J,live,at})
 require('./dinner.cjs')({F:functions,fn,cmd,iff,set,inc,sound,J,txt,live,pick,menu,say})
+require('./resonance.cjs')({F:functions,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})
+require('./encore.cjs')({F:functions,fn,cmd,set,inc,iff,at,live,sound,title,menu,J,txt})
+require('./umbrella.cjs')({F:functions,fn,cmd,set,inc,iff,at,say,sound,J,txt})
 fn('live',live)
 fn('pick',pick)
 require('./panels.cjs')({F:functions,fn,cmd,iff,set,inc,J})

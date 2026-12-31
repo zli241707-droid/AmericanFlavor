@@ -244,8 +244,8 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  F['last/155'].push(iff('#bday54',2,say('桌上留了一小块蛋糕。上面插着两根用过的蜡烛。')))
  F.init.push('setblock 111 64 4 air')
  // Per-player transport and invitations. No mount can be claimed without being at the stand.
- node('hire',107,22,'东岸马场 · 借骑','hay_block',menu('沿港骑行 · 空格跳跃，潜行下马',[['领一匹马',850],['归还空鞍',851]]))
- move(850,close(107,22)+' unless entity @s[tag=owner54]','summon horse 106.5 64 25.5 {Tags:["af_hire54","ready54"],Tame:1b,SaddleItem:{id:"minecraft:saddle",Count:1b},Invulnerable:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.245d}]}','ride @s mount @e[tag=ready54,sort=nearest,limit=1]','tag @e[tag=ready54] remove ready54','tag @s add owner54')
+ node('hire',107,22,'东岸马场 · 小瑶绪','hay_block',menu('沿港骑行 · 空格跳跃，潜行下马',[['骑小瑶绪',850],['归还空鞍',851]]))
+ move(850,close(107,22)+' unless entity @s[tag=owner54]','summon horse 106.5 64 25.5 {Tags:["af_hire54","ready54"],CustomName:\'{"text":"小瑶绪","color":"light_purple","italic":false}\',CustomNameVisible:1b,Tame:1b,SaddleItem:{id:"minecraft:saddle",Count:1b},Invulnerable:1b,PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.245d}]}','ride @s mount @e[tag=ready54,sort=nearest,limit=1]','tag @e[tag=ready54] remove ready54','tag @s add owner54')
  move(851,close(107,22),'execute as @e[tag=af_hire54] unless data entity @s Passengers run kill @s','tag @s remove owner54',note('空鞍已归还。'))
  F.join.push('tag @s remove owner54')
  // Counter at the old loading bay. Choose the size of the order and respond to changes in demand.

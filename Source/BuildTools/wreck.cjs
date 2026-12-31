@@ -54,6 +54,7 @@ exports.build=(s,f)=>{
   f(x,-27,22-r,x,-27,22+r,'purpur_block')
  }
  f(45,-22,15,53,-20,29,'weathered_copper')
+ for(const [x,z] of [[56,22],[65,16],[65,28]])s(x,-30,z,'cut_copper')
  f(45,-21,16,53,-21,28,'cyan_stained_glass')
  f(49,-19,21,49,-14,21,'polished_basalt')
 }
@@ -74,7 +75,7 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  F.safe.push(...reset('@s').map(c=>wet(c)),wet('scoreboard players set @s af_air 600'))
  F['tap/410'].push(...reset('@a').map(c=>wet(c)))
  F.backstreet.unshift(wet(cmd('cargo/clean')))
- fn('cargo/clean','effect clear @a water_breathing','effect clear @a night_vision','execute as @a[scores={af_cue=3}] run function af:music/clear','kill @e[tag=shellalarm]')
+ fn('cargo/clean','effect clear @a water_breathing','effect clear @a night_vision','kill @e[tag=shellalarm]')
  const buoys=[6,21,36,50,57]
  const ticks=['effect give @a water_breathing 4 0 true','effect give @a night_vision 14 0 true','scoreboard players remove @a af_air 1',
  buoys.flatMap(x=>['scoreboard players set @a[x='+(x+.5)+',y=-29,z=22.5,distance=..2.7] af_air 600','particle bubble '+(x+.5)+' -29 22.5 .2 .3 .2 .01 3 force']),
@@ -94,7 +95,7 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  item('manifest',32,27,'02 冷柜封签',step(0,say('停电。先取橙色支路的保险丝。')),step(1,cmd('cargo/list')))
  fn('cargo/list',set('#cargo',2),say('冷柜 327 · 六只蚝，一盒生日蜡烛。运费付款人把姓名划掉了。'))
  item('bulkhead',47,22,'03 舱门',step('..1',say('请核验冷柜封签。')),step(2,cmd('cargo/unseal')))
- fn('cargo/unseal',set('#cargo',3),thaw,checkpoint(57),set('#wave',0),set('#breach',0),set('#shield',3),
+ fn('cargo/unseal',set('#cargo',3),thaw,checkpoint(57),set('#wave',0),set('#breach',0),set('#dive60',0),set('#shield',3),
  'execute as @a[tag=!af_quiet] at @s run function af:music/love_me',title('吞潮者','紫壳抬起时敲击发光侧的共鸣器'),say('闭壳时退回蓝灯，或在开壳期敲对目标。三次失误重置本场。'))
  const tune=[['蓝',58,16],['红',58,28],['金',66,22]]
  const lift='fill 59 -27 18 65 -27 26 water'
@@ -103,15 +104,47 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  for(let [i,[name,x,z]] of tune.entries()){
    const cond=(a)=>iff('#breach',i,a),end=216-i*20
    item('chime'+i,x,z,name+' · 共鸣器',step(3,'execute if score #breach af matches '+i+' if score #wave af matches 46..'+(end-1)+' run function af:shell/hit'+i),step(3,iff('#wave','1..45',say('壳还没打开。','@s'))))
-   fn('shell/hit'+i,sound('block.amethyst_block.chime',1+i*.2),set('#wave',0),inc('#breach'),i===2?cmd('shell/win'):say('壳出现裂纹。换边，先回蓝灯补气。'))
+   fn('shell/hit'+i,sound('block.amethyst_block.chime',1+i*.2),set('#wave',0),inc('#breach'),i===2?cmd('shell/dive'):say('壳出现裂纹。换边，先回蓝灯补气。'))
    wave.push(cond(iff('#wave','1..45',bar('蓄潮 · 准备去'+name+'色共鸣器    余量 ',count('shield')))),
     cond(iff('#wave','46..','execute as @a run title @s actionbar '+J(['',txt('开壳 · 右键'+name+'色   ','yellow'),txt('氧气 '),{score:{name:'@s',objective:'af'}},txt(' 秒')]))),
     cond('particle end_rod '+(x+.5)+' -28.6 '+(z+.5)+' .2 .2 .2 .01 4 force'),
     cond(iff('#wave',end-35,sound('entity.guardian.ambient'))),cond(iff('#wave',end,cmd('shell/surge'))))
  }
- fn('shell/tick',wave)
+ // Once the shell cracks, read the arrows, then replay the colours backwards.
+ fn('shell/dive',set('#dive60',1),set('#wave',0),lift,checkpoint(57),'scoreboard players set @a af_air 600',title('倒灌','跟随气泡 · 先到蓝灯旁的排水阀'))
+ const valves=[[56,22,'排水阀'],[65,16,'右舷阀'],[65,28,'尾舱阀']]
+ const flood=[inc('#wave')]
+ valves.forEach(([x,z,name],i)=>{
+  const v=i+1
+  item('valve60'+v,x,z,name,step(3,iff('#dive60',v,cmd('shell/turn'+v))))
+  fn('shell/turn'+v,inc('#dive60'),set('#wave',0),sound('block.iron_trapdoor.open'),i===2?checkpoint(57):'particle bubble '+x+' -29 '+z+' .4 .5 .4 .02 32 force')
+  flood.push(iff('#dive60',v,'particle end_rod '+(x+.5)+' -29 '+(z+.5)+' .2 .4 .2 .02 6 force'),iff('#dive60',v,bar('右键'+name+' · '+['蓝灯边','东北角','东南角'][i]+'    氧气 ',{score:{name:'@s',objective:'af'}})))
+ })
+ const order=[2,0,1]
+ for(let j=0;j<3;j++){
+  const [name,x,z]=tune[order[j]]
+  flood.push(iff('#dive60',4,iff('#wave',15+j*38,sound('block.conduit.activate'))),
+    iff('#dive60',4,iff('#wave',(15+j*38)+'..'+(45+j*38),bar('声呐 '+(j+1)+' / 3   '+name+' · 稍后倒序敲击'))),
+    iff('#dive60',4,iff('#wave',(15+j*38)+'..'+(45+j*38),'particle end_rod '+(x+.5)+' -29 '+(z+.5)+' .4 .3 .4 .01 10 force')))
+ }
+ flood.push(iff('#dive60',4,iff('#wave',125,set('#dive60',5))))
+ for(let i=0;i<3;i++){
+  const old=F['cargo/chime'+i]
+  fn('shell/normal'+i,old)
+  F['cargo/chime'+i]=[step(3,iff('#dive60',0,cmd('shell/normal'+i))), 'scoreboard players operation #echo60 af = #dive60 af']
+  for(let j=0;j<3;j++){
+   const ok=i===order[2-j]
+   F['cargo/chime'+i].push(step(3,iff('#echo60',5+j,cmd('shell/'+(ok?'answer'+j:'replay')))))
+  }
+  flood.push(iff('#dive60',5+i,bar('倒序敲击   '+i+' / 3   ·   敲错重听    氧气 ',{score:{name:'@s',objective:'af'}})))
+  fn('shell/answer'+i,sound('block.conduit.activate'),i===2?cmd('shell/win'):inc('#dive60'))
+ }
+ fn('shell/replay',set('#dive60',4),set('#wave',0),checkpoint(57),sound('block.note_block.bass'))
+ fn('shell/flood',flood)
+ fn('shell/first',wave)
+ fn('shell/tick',iff('#dive60',0,cmd('shell/first')),iff('#dive60','1..',cmd('shell/flood')))
  fn('shell/surge',set('#wave',0),'execute unless entity @a[x=57.5,y=-29,z=22.5,distance=..2.7] run scoreboard players remove #shield af 1',checkpoint(57),sound('entity.generic.splash'),iff('#shield',0,cmd('shell/lose')))
- fn('shell/lose',set('#shield',3),set('#breach',0),title('氧压归零','从蓝色重新开始，不重走货舱。'))
+ fn('shell/lose',set('#shield',3),set('#breach',0),set('#dive60',0),title('氧压归零','从蓝色重新开始，不重走货舱。'))
  fn('shell/win',set('#cargo',4),set('#night',0),set('#killshell',1),inc('#cash',150),inc('#trust'),cmd('cargo/clean'),'tp @a 64.5 64 42.5 180 0',title('曹子最后的菜单','打捞费 150 · 找回蜡烛盒'),say('七年前的收据背面是陈嘉乐的字。「就说是店里送的，别让他以为生日也要还钱。」'))
  F['use/22'].unshift(iff('#killshell',1,say('档案员   蜡烛盒上的水印跟签名一样。陈嘉乐。','@s')))
  F['last/155'].push(iff('#killshell',1,'particle flame 21.5 65.35 40.5 .2 0 .2 0 8 force'))

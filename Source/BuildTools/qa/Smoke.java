@@ -151,7 +151,12 @@ public class Smoke extends Parse {
   if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
   if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
   click(a,"club");tick(140);
-  if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{pick(a,42);pick(a,41);pick(a,43);}check(18);
+  if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{pick(a,42);pick(a,41);pick(a,43);}
+  for(int[] response:new int[][]{{3,2,1,3},{2,1,3,2},{3,2,1,2,3}}){
+   tick(220);check(17);
+   for(int note:response)pick(a,40+note);
+  }
+  check(18);
   if(score("#night")!=13)throw new AssertionError("studio entry");
   click(a,"af53tape53");click(a,"af53stem1");click(a,"af53listen");pick(a,730);
   if(score("#night")!=13)throw new AssertionError("missing phone track accepted");
@@ -184,6 +189,9 @@ public class Smoke extends Parse {
     }
     int wage=personal("PlayerA","cash");
     for(int ch=0;ch<3;ch++){tick(50);click(ch==1?b:a,"chime"+ch);}
+    for(int v=1;v<=3;v++)click(a,"valve60"+v);
+    tick(130);
+    for(int ch:new int[]{1,0,2})click(a,"chime"+ch);
     click(a,"pier");pick(a,620);
     if(score("#night")!=0||score("#killshell")!=1||personal("PlayerA","cash")!=wage+150)throw new AssertionError("cargo "+score("#cargo")+" breach="+score("#breach"));
     System.out.println("Sunken hold, pressure and one-time reward PASS");
@@ -235,6 +243,19 @@ public class Smoke extends Parse {
    System.out.println("life="+score("#life")+" round="+score("#round"));
    if(score("#life")!=initialLife)throw new AssertionError("dodging");
   }
+  String[] routes={"LR","DC","ML","BA","D","A","B","C","LMR","DMC","AMB","RML","ABM","CDM","LRM","BAM"};
+  for(int i=0;i<routes.length;i++){
+   check(24);
+   if(score("#round")!=6+i)throw new AssertionError("relay "+i+" round="+score("#round"));
+   int[] stops=new int[][]{{56,112},{96},{40,73,112},{51,103,148}}[i/4];
+   for(int j=0;j<stops.length;j++){
+    char pad=routes[i].charAt(j);
+    double x="LAC".indexOf(pad)>=0?62.5:pad=='M'?66.5:70.5;
+    double z="AD".indexOf(pad)>=0?25.5:"BC".indexOf(pad)>=0?28.5:26.5;
+    move(a,x,z);move(b,x,z);
+    tick(stops[j]-score("#t"));
+   }
+  }
   check(25);
   if(((Set<?>)call(a,"ag")).contains("af_battle_audio")||((Set<?>)call(b,"ag")).contains("af_battle_audio"))throw new AssertionError("music after win");
   System.out.println("Battle soundtrack trigger, mute, stop and retry PASS");
@@ -253,6 +274,12 @@ public class Smoke extends Parse {
   }
   click(a,"birdlast");pick(a,solo?881:880);
   tick(50); // Allow the memory corridor camera to release the player.
+  if(solo){
+   for(int i=0;i<3;i++){
+    click(a,"draft60"+i);click(a,"stamp60"+new int[]{0,5,3}[i]);
+    if(score("#pair60")!=i+1)throw new AssertionError("umbrella "+i);
+   }
+  }
   click(a,"empty");pick(a,solo?153:152);check(26);
   click(a,"af53bell53");
   for(int i=score("#act15");i<=5;i++){
