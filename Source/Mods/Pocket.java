@@ -26,6 +26,17 @@ public final class Pocket {
   if(t==null||!t.m_128441_("AF55"))t=p.m_150109_().m_8020_(0).m_41783_();
   return t==null||!t.m_128441_("AF55")?null:t.m_128469_("AF55");
  }
+ static boolean atDinner(CompoundTag t){
+  if(t==null||get(t,"night")!=8)return false;
+  int phase=get(t,"phase");
+  return phase>=7&&phase<=10;
+ }
+ static void openPhone(){
+  if(atDinner(state())){
+   Stage.notice("手机已关 · 可暂离，回来继续");
+   send(900);
+  }else mc().m_91152_(new Phone(0));
+ }
  static int get(CompoundTag t,String k){return t.m_128451_(k);}
  static final int INK=0xff101928,SEA=0xff77ead3,WHITE=0xfff7f5ef,GRAY=0xffa6bccd,GOLD=0xffffca73,PINK=0xffff9688;
  static int shutter,previous=-1;
@@ -79,18 +90,24 @@ public final class Pocket {
    if(p==null||!p.m_6144_())return;
    var tag=p.m_21205_().m_41783_();
    if(tag==null||tag.m_128451_("CustomModelData")!=327)return;
-   e.setCanceled(true);e.setSwingHand(false);mc().m_91152_(new Phone(0));
+   e.setCanceled(true);e.setSwingHand(false);openPhone();
   }
   @SubscribeEvent public static void key(InputEvent.Key e){
    if(e.getAction()!=1||mc().f_91080_!=null||state()==null)return;
-   if(e.getKey()==77)mc().m_91152_(new Phone(0));
-   if(e.getKey()==78)mc().m_91152_(new BigMap());
+   if(e.getKey()==77)openPhone();
+   if(e.getKey()==78){
+    if(atDinner(state()))Stage.notice("手机已关 · 按 M 暂离");
+    else mc().m_91152_(new BigMap());
+   }
    if(e.getKey()==86)full=!full;
    if(e.getKey()==66&&atDesk()&&get(state(),"q")>=8)mc().m_91152_(new Desk());
   }
   @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
    if(e.phase!=TickEvent.Phase.END)return;
    var status=state();int q=status==null?-1:get(status,"q");
+   if(atDinner(status)&&(mc().f_91080_ instanceof Phone||mc().f_91080_ instanceof BigMap)){
+    mc().m_91152_(null);
+   }
    if(q==8&&previous==7&&mc().f_91080_==null&&atDesk())mc().m_91152_(new Desk());
    previous=q;
    if(shutter<=0)return;
