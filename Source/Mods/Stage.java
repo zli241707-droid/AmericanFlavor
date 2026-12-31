@@ -69,14 +69,46 @@ public final class Stage {
   serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
  }
  static void notice(String s){toast=s;toastEnd=clock+56;}
+ static int generation=-1,lastArrival=-100;
+ static void boundary(int q,int n){
+  active=null;queue.clear();choices.clear();pending=false;toastEnd=0;
+  scene=q;room=n;lastArrival=-100;lastChoice=-100;
+ }
+ static boolean same(Card a,Card b){
+  return a!=null&&a.q==b.q&&a.room==b.room&&a.who.equals(b.who)&&a.text.equals(b.text);
+ }
+ static int visible(){
+  if(active==null)return 0;
+  return finish||Pocket.full?active.text.length():Math.min(active.text.length(),2*(clock-start+1));
+ }
+ static void playNext(){
+  if(active!=null&&auto&&clock-start>=Math.max(32,Math.min(100,20+active.text.length()))){
+   seen.add(active.text);active=null;
+  }
+  if(active==null&&!queue.isEmpty()){active=queue.removeFirst();start=clock;finish=false;}
+ }
  static void receive(Card c){
   if(c.id<=serial)return;
   serial=c.id;
+  boolean current=c.q==scene&&c.room==room;
+  if(current&&c.actions.isEmpty()){
+   if(same(active,c))return;
+   for(Card queued:queue)if(same(queued,c))return;
+   if(clock-lastArrival<=6&&!log.isEmpty()&&same(log.get(log.size()-1),c))return;
+  }
+  lastArrival=clock;
   log.add(c);if(log.size()>150)log.remove(0);
+  if(!current)return;
   if(!c.actions.isEmpty()){
-   if(c.q!=scene||c.room!=room)return;
+   // Carry the immediately preceding spoken question into the choice panel.
+   Card prompt=queue.peekLast()!=null?queue.peekLast():active;
+   if(prompt!=null&&prompt.voice&&!c.voice&&c.text.length()<30&&!c.text.contains(prompt.text)
+       &&(prompt!=active||clock-start<12)&&priority(c)>=2){
+    c=new Card(c.id,c.q,c.room,prompt.who,prompt.text+"\n"+c.text,c.actions,true);
+   }
+   active=null;queue.clear();
    if(clock-lastChoice>3&&!(mc().f_91080_ instanceof Dialog))choices.clear();
-   choices.removeIf(p->p.actions.equals(c.actions));
+   var buttons=c.actions;choices.removeIf(p->p.actions.equals(buttons));
    choices.add(c);choices.sort(Comparator.comparingInt(Stage::priority));lastChoice=clock;
    if(!(mc().f_91080_ instanceof Pocket.Desk)&&!(mc().f_91080_ instanceof Pocket.Phone))pending=true;
    else notice("R  查看新选项");
@@ -84,8 +116,12 @@ public final class Stage {
   }
   if(c.text.isEmpty())return;
   if(c.text.startsWith("✦")||c.text.startsWith("◆")){notice(c.text);return;}
-  if(!c.voice&&queue.size()>3){notice(c.text);return;}
-  if(active!=null&&active.text.equals(c.text)&&clock-start<20)return;
+  if(!c.voice){
+   if((active!=null&&active.voice)||!queue.isEmpty()||pending){notice(c.text);return;}
+   active=null;
+  }else if(active!=null&&!active.voice)active=null;
+  // Keep a short exchange. Earlier lines remain available via L.
+  if(queue.size()>=2){active=null;queue.removeFirst();}
   queue.addLast(c);
  }
  static void open(boolean history){if(state()!=null)mc().m_91152_(new Dialog(history));}
@@ -102,24 +138,24 @@ public final class Stage {
  }
  static void advance(){
   if(active==null)return;
-  if(!finish&&!Pocket.full&&clock-start<active.text.length()){finish=true;return;}
+  if(visible()<active.text.length()){finish=true;return;}
   seen.add(active.text);active=null;
  }
  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
   if(e.phase!=TickEvent.Phase.END)return;
   if(world!=mc().f_91073_){reset();world=mc().f_91073_;cutId=-1;}
   var t=state();if(t==null)return;
-  if(get(t,"epoch")!=epoch){reset();epoch=get(t,"epoch");}
+  if(get(t,"epoch")!=epoch||get(t,"story56")!=generation){reset();epoch=get(t,"epoch");generation=get(t,"story56");}
   clock++;shot(t);
   int q=get(t,"q"),n=get(t,"night");
   if(scene!=q||room!=n){
-   choices.clear();pending=false;scene=q;room=n;
+   boundary(q,n);
    if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
   }
   var a=t.m_128437_("panels",10);
   for(int i=a.size()-1;i>=0;i--){var c=a.m_128728_(i);if(get(c,"id")>serial)receive(decode(c));}
-  if(active!=null&&auto&&clock-start>Math.max(42,Math.min(140,active.text.length()*2+20))){seen.add(active.text);active=null;}
-  if(active==null&&!queue.isEmpty()){active=queue.removeFirst();start=clock;finish=false;}
+  if(mc().f_91080_==null&&(!pending||get(t,"cinema")!=0))playNext();
+  else if(active!=null)start++;
   if(pending&&!choices.isEmpty()&&mc().f_91080_==null&&clock-lastChoice>=1&&get(t,"cinema")==0){pending=false;open(false);}
   if(mc().f_91080_ instanceof Dialog d&&!d.history)pending=false;
  }
@@ -132,13 +168,13 @@ public final class Stage {
   rect(g,x+10,y+12,2,lid,INK);rect(g,x+17,y+12,2,lid,INK);
   if(c.who.equals("万学斌"))rect(g,x+7,y+11,15,1,INK);
   if(c.who.equals("曹子"))rect(g,x+5,y+2,19,4,WHITE);
-  rect(g,x+13,y+17,4,active==c&&clock-start<c.text.length()&&clock%6<3?2:1,0xff904334);
+  rect(g,x+13,y+17,4,active==c&&visible()<c.text.length()&&clock%6<3?2:1,0xff904334);
  }
  static void caption(GuiGraphics g,int width,int bottom){
   if(active==null)return;
   int w=Math.min(332,width-14),x=(width-w)/2;
   String s=active.text;
-  if(!finish&&!Pocket.full)s=s.substring(0,Math.min(s.length(),Math.max(1,clock-start+1)));
+  s=s.substring(0,visible());
   var lines=wrap(s,w-54);
   int y=bottom-49;
   rect(g,x,y,w,48,0xe7101927);rect(g,x,y,2,48,tint(active));portrait(g,x+7,y+9,active);
@@ -149,7 +185,7 @@ public final class Stage {
   if(state()==null||mc().f_91080_!=null||Pocket.shutter>0)return;
   GuiGraphics g=e.getGuiGraphics();int w=g.m_280182_(),h=g.m_280206_();
   bars(g,w,h);caption(g,w,h-51);
-  if(clock<toastEnd){String line=cut(toast,Math.min(w-24,247));rect(g,6,25,width(line)+12,18,BG);label(g,line,12,30,GOLD);}
+  if(clock<toastEnd&&get(state(),"cinema")==0){String line=cut(toast,Math.min(w-24,247));rect(g,6,25,width(line)+12,18,BG);label(g,line,12,30,GOLD);}
   if(!choices.isEmpty())label(g,"R  选项",8,h-17,SEA);
  }
  static int cutId=-1;
@@ -218,7 +254,7 @@ public final class Stage {
    if(id==-3){m_7379_();return;}
    Card c=current();if(history||c==null||c.room!=room||c.q!=scene)return;
    if(c.actions.stream().noneMatch(o->o.id==id))return;
-   choices.remove(c);pending=false;m_7379_();send(id);
+   choices.remove(c);active=null;queue.clear();pending=false;m_7379_();send(id);
   }
   void button(int a,int b,int w,int h,int id,String s,boolean sel){
    rect(graphics,a,b,w,h,sel?SEA:PANEL);
@@ -256,7 +292,7 @@ public final class Stage {
    }
    int bw=(w-18)/3;
    button(x+6,h-29,bw,16,-1,"← 上一条",false);button(x+9+bw,h-29,bw,16,-2,"下一条 →",false);button(x+12+bw*2,h-29,bw,16,-3,"Esc 返回",false);
-   if(y>56&&!history)caption(g,f_96543_,y-3);
+
    if(!history&&c.actions.size()>limit)label(g,"滚轮查看更多",x,y-10,GOLD);
   }
   @Override public boolean m_6375_(double x,double y,int b){

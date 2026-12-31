@@ -1,11 +1,9 @@
 module.exports=({F,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})=>{
-const colors={'曹子':'gold','陈嘉乐':'aqua','万学斌':'red','风味人':'yellow'}
+// Keep server timing for navigation, but only panel packets carry speech.
 let serial=0
 const line=(a,b)=>{
- const id=++serial,draw=t=>'title @a actionbar '+J(['',txt('  '+a+'   ',colors[a]||'gray'),txt(t,'white')])
- fn('talk/'+id,'data modify storage af:phone history prepend value '+J(a+'  '+b),'data remove storage af:phone history[24]',set('#speech',id),set('#frame',0),draw(b.slice(0,1)))
- fn('draw/'+id,...Array.from(b,(_,i)=>iff('#frame',i+1,draw(b.slice(0,i+1)))),iff('#frame',35,draw(b)))
- live.push(iff('#speech',id,cmd('draw/'+id)))
+ const id=++serial
+ fn('talk/'+id,'data modify storage af:phone history prepend value '+J(a+'  '+b),'data remove storage af:phone history[24]',set('#speech',id),set('#frame',0))
  F.messages.push(iff('#speech',id,say(a+'  '+b,'@s')))
  return cmd('talk/'+id)
 }

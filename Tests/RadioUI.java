@@ -76,6 +76,24 @@ public class RadioUI {
         System.out.println("RADIO UI PASS "+w+"x"+h+" phone, panel, numeric keys, scene locks");
     }
     public static void main(String[] args) {
+        Stage.reset();
+        Stage.boundary(4,0);
+        for(int i=1;i<=8;i++){
+            Stage.receive(new Stage.Card(i,4,0,"曹子","回忆"+i,List.of(),true));
+            Stage.playNext();
+        }
+        check(Stage.queue.size()<=2 && Stage.log.size()==8,"bounded playback, intact history");
+        Stage.boundary(5,0);
+        Stage.receive(new Stage.Card(9,4,0,"曹子","刚才",List.of(),true));
+        Stage.playNext();
+        check(Stage.active==null && Stage.log.size()==9,"late line history only");
+        Stage.receive(new Stage.Card(10,5,0,"陈嘉乐","到了没？",List.of(),true));
+        Stage.playNext();
+        Stage.receive(new Stage.Card(11,5,0,"陈嘉乐","到了没？",List.of(),true));
+        check(Stage.queue.isEmpty() && Stage.visible()==2,"no echo");
+        Stage.boundary(5,6);
+        check(Stage.active==null && Stage.queue.isEmpty(),"room transition");
+        Stage.reset();
         check(args.length==1+2*ids.length,"panel count");
         List<Stage.Option> options=new ArrayList<>();
         for(int i=0;i<ids.length;i++) {

@@ -116,7 +116,7 @@ public final class Pocket {
   }
   @SubscribeEvent public static void trim(RenderGuiOverlayEvent.Pre e){
    var a=e.getOverlay();var t=state();if(t==null)return;
-   if(get(t,"speech")>0&&a==VanillaGuiOverlay.RECORD_OVERLAY.type())e.setCanceled(true);
+   if((Stage.active!=null||mc().f_91080_ instanceof Stage.Dialog||get(t,"speech")>0)&&a==VanillaGuiOverlay.RECORD_OVERLAY.type())e.setCanceled(true);
    if(get(t,"cinema")==0||get(t,"free")==1)return;
    if(a==VanillaGuiOverlay.HOTBAR.type()||a==VanillaGuiOverlay.PLAYER_HEALTH.type()||a==VanillaGuiOverlay.CROSSHAIR.type()||a==VanillaGuiOverlay.FOOD_LEVEL.type()||a==VanillaGuiOverlay.ARMOR_LEVEL.type()||a==VanillaGuiOverlay.EXPERIENCE_BAR.type()||a==VanillaGuiOverlay.ITEM_NAME.type())e.setCanceled(true);
   }

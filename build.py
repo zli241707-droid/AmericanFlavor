@@ -13,8 +13,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-dev.3'
-SAVE = 'Reel60-Radio03'
+VERSION = '6.0.0-dev.4'
+SAVE = 'Reel60-Dialogue04'
 NAME = '美国风味 · 这次我真的到了 ' + VERSION
 
 
