@@ -73,16 +73,32 @@ subpick(120,0,'wan',inc('#history'),set('#sub',1),set('#silence',90),'execute as
 live.push(iff('#silence','1..','scoreboard players remove #silence af 1'),iff('#silence',43,'function af:mock'),iff('#silence',1,'execute as @a at @s if entity '+dist('wan',9)+' run function af:argue'))
 fn('mock','execute as @a at @s if entity '+dist('wan',8)+' run tp @s ~ ~ ~ facing 83.5 65.5 12.5',line('万学斌','就这？怎么，今天历史更新了？'),set('#ego',0))
 fn('argue',menu('万学斌    就这？',[['冷静解释',123],['质疑题目',124],['引经据典',125],['听不懂',126],['我跟你爆了',127]]))
-for(let n=123;n<=127;n++)action(n,near('wan')+' if score #sub af matches 1 if score #silence af matches 0',set('#sub',2),set('#exam',700),set('#stance',n),n===127?[unlock('rage','我跟你爆了'),title('历史的见证者','第一阶段 · 你不是很懂吗'),sound('entity.lightning_bolt.thunder')]:[inc('#history'),line('万学斌',n===126?'那我讲中文。':'那就拿证据说话。')],cmd('quiz'))
+for(let n=123;n<=127;n++)action(n,near('wan')+' if score #sub af matches 1 if score #silence af matches 0',set('#sub',2),set('#exam',700),set('#stance',n),n===127?[unlock('rage','我跟你爆了'),sound('entity.lightning_bolt.thunder')]:[iff('#stancePoint',0,inc('#history')),set('#stancePoint',1),line('万学斌',n===126?'那我讲中文。':'那就拿证据说话。')],cmd('quiz'))
 fn('quiz',menu('黑板   1789 年的法国，哪张票是伪造的？',[['三级会议',130],['拿破仑加冕礼',131]]))
 subpick(130,2,'wan',line('万学斌','你给他提前十五年加了冕。'),sound('entity.generic.hurt'),cmd('quiz'))
-subpick(131,2,'wan',set('#sub',3),inc('#history'),set('#exam',650),'fill 83 65 1 86 66 1 cracked_stone_bricks','setblock 82 63 14 gold_block','setblock 86 63 14 diamond_block',title('历史更新了','先到 1776 金砖，再到 1789 蓝砖'))
-for(let [s,x] of [[3,82],[4,86]])live.push(at(16,sub(s,'execute if entity @a[x='+x+',y=64,z=14,dx=0,dy=1,dz=0] run function af:cross/'+s)))
+// Snapshot a single rising edge per tick. A teammate already on a date has to step off.
+const dates=[[82,14,1776,'gold_block','gold'],[86,14,1789,'diamond_block','aqua'],[84,16,1804,'redstone_block','red']]
+const zones=dates.map(([x,z])=>'x='+x+',y=64,z='+z+',dx=0,dy=1,dz=0')
+const mark=zones.map(box=>'tag @a['+box+'] add af_onDate')
+const clearYears=['kill @e[type=text_display,tag=af_year60]','tag @a remove af_onDate']
+F.init.push(...clearYears,set('#quizPoint',0),set('#stancePoint',0))
+subpick(131,2,'wan',set('#sub',3),iff('#quizPoint',0,inc('#history')),set('#quizPoint',1),set('#exam',650),
+ 'fill 83 65 1 86 66 1 cracked_stone_bricks',clearYears,mark,
+ dates.flatMap(([x,z,year,block,color])=>['setblock '+x+' 63 '+z+' '+block,
+  'summon text_display '+(x+.5)+' 64.65 '+(z+.5)+' {Tags:["af_year60"],billboard:"center",text:'+J(J(txt(String(year),color)))+'}']),
+ sound('block.glass.break'))
+live.push(at(16,sub('3..4','execute if score #night af matches 0 run function af:cross/check')))
+fn('cross/check','execute as @a '+zones.map(box=>'unless entity @s['+box+']').join(' ')+' run tag @s remove af_onDate',
+ 'scoreboard players operation #examStage af = #sub af',
+ ...[3,4].flatMap((stage,i)=>[i,1-i,2].map(j=>'execute if score #examStage af matches '+stage+' if score #sub af matches '+stage+
+  ' if entity @a[tag=!af_onDate,'+zones[j]+'] run function af:cross/'+(j===i?stage:'miss'))),mark)
+fn('cross/miss',set('#examStage',0),'scoreboard players remove #exam af 40',iff('#exam','..1',set('#exam',2)),
+ sound('block.fire.extinguish'),sub(3,line('万学斌','先有北美十三州独立，再有法国大革命。')),sub(4,line('万学斌','法国大革命开始时，拿破仑还没加冕。')))
 fn('cross/3',set('#sub',4),sound('block.lever.click'))
-fn('cross/4',set('#sub',5),set('#exam',0),title('我跟你爆了','回万学斌身边，决定最后一句话'),cmd('restore'))
-fn('restore','fill 83 65 1 86 66 1 green_terracotta','setblock 82 63 14 smooth_quartz','setblock 86 63 14 smooth_quartz')
+fn('cross/4',set('#sub',5),set('#exam',0),sound('entity.player.levelup'),cmd('restore'))
+fn('restore',clearYears,'fill 83 65 1 86 66 1 green_terracotta','setblock 82 63 14 smooth_quartz','setblock 86 63 14 smooth_quartz','setblock 84 63 16 stripped_spruce_wood')
 live.push(iff('#exam',1,cmd('timeout')))
-fn('timeout',cmd('restore'),set('#sub',1),line('万学斌','下课了。给你补考，不扣钱。'))
+fn('timeout',cmd('restore'),set('#exam',0),set('#sub',1),line('万学斌','下课了。回来找我补考，不扣钱。'))
 fn('resolve',menu('万学斌  替你签字的，是陈嘉乐。',[['对不起',132],['接着辩',133],['掀桌',134]]))
 for(let n of [132,133,134])subpick(n,5,'wan',set('#wan',n===134?-1:1),set('#sub',6),n===133?unlock('debate','学术交流'):null,line('万学斌',n===134?'行。下次你自己来。':'我去帮你查签到表。'))
 F['click/wan'].push(at(16,cmd('lecture')))
@@ -123,7 +139,7 @@ live.push(at(27,iff('#finish',1,iff('#t',310,cmd('time/27_75')))))
 const hud=(text)=>iff('#speech',0,'title @a actionbar '+J(txt(text,'gold')))
 fn('nav/0',iff('#ready',1,hud('回复「马上到」 · R 重开选项')))
 F['nav/1']=F['nav/1'].map(l=>iff('#flight',0,l))
-fn('nav/16',...['钟楼 · 右键万学斌，按 T 答题','听完嘲讽 · 右键万学斌','限时答辩 · 右键万学斌','踩金砖 1776','踩蓝砖 1789','找万学斌作答','机场站南侧 · 曹记找曹子','右键曹子 · 采购','右键曹子 · 烹饪','右键六号桌 · 上菜','前往爵士吧 · 右键阿桑'].map((s,i)=>sub(i,hud(s))),
+fn('nav/16',...['机场站南侧 · 曹记找曹子','右键曹子 · 采购','右键曹子 · 烹饪','右键六号桌 · 上菜','前往爵士吧 · 右键阿桑'].map((s,i)=>sub(i+6,hud(s))),
  ...['0..5','6..8','9','10'].map((n,i)=>sub(n,'particle minecraft:end_rod '+['83.5 66.7 12.5','24.5 66.7 41.5','21.5 66.7 39.5','42.5 66.7 12.5'][i]+' 0.2 0.3 0.2 0 6 force @a')))
 fn('nav/27',iff('#finish',0,hud('这次我到了 · 机场站南侧曹记六号桌')))
 F.init.push(set('#walk',0))

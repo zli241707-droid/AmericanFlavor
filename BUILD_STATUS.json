@@ -24,13 +24,15 @@
     "embeddedDuo": true,
     "coldstoreSolo": true,
     "coldstoreDuo": true,
-    "pclSHA256": "17b70515933ffabe28d751b6c31383fba543454d1151e5f16bb743d263e2f194",
+    "pclSHA256": "d96fd25be8304354b6b29ebf91dea781767a73a2067e23f521ee4977ea3f0f83",
     "clientImported": false,
     "manualClear": false,
     "released": false,
-    "walkthrough": "diner through first night shift register",
+    "walkthrough": "Fresh QA profile: dinner through market and classroom timeout. QA save copy upgraded to test retake, both dates, resolution and archive taxi.",
     "parseErrors": 0,
-    "verifiedTracks": 10
+    "verifiedTracks": 10,
+    "functions": 2365,
+    "commands": 13065
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",

@@ -35,7 +35,7 @@ public final class Pocket {
   if(atDinner(state())){
    Stage.notice("手机已关 · 可暂离，回来继续");
    send(900);
-  }else mc().m_91152_(new Phone(0));
+  }else mc().m_91152_(new Phone(get(state(),"q")==15?1:0));
  }
  static int get(CompoundTag t,String k){return t.m_128451_(k);}
  static final int INK=0xff101928,SEA=0xff77ead3,WHITE=0xfff7f5ef,GRAY=0xffa6bccd,GOLD=0xffffca73,PINK=0xffff9688;
@@ -47,15 +47,23 @@ public final class Pocket {
  static int width(String s){return mc().f_91062_.m_92895_(s);}
  static void middle(GuiGraphics g,String s,int x,int y,int c){label(g,s,x-width(s)/2,y,c);}
  static void send(int n){if(mc().m_91403_()!=null)mc().m_91403_().m_246623_("trigger af_pick set "+n);}
- static final String[] GOALS={"等曹子摆好碗筷","海关 · 回答梅","行李转盘","找唐叔买票","乘坐机场巴士","入城","公寓 · 开门","右键电脑","登录国服","重连","校园专线","床头抽屉","调查合影","修复配电箱","门外来客","右键手机收信","历史课与夜班","爵士学院","研究所 · 夏","码头 · 小周","挑选生蚝","货场 · 查单","学院答辩","地铁 · 检票","躲开红色车道","公寓合影","电脑前投票","曹记 · 六号桌"};
+ static final String[] GOALS={"等曹子摆好碗筷","海关 · 回答梅","行李转盘","找唐叔买票","乘坐机场巴士","入城","公寓 · 开门","右键电脑","登录国服","重连","校园专线","床头抽屉","调查合影","修复配电箱","门外来客","M · 读门外来信","历史课与夜班","爵士学院","研究所 · 夏","码头 · 小周","挑选生蚝","货场 · 查单","学院答辩","地铁 · 检票","躲开红色车道","公寓合影","电脑前投票","曹记 · 六号桌"};
  static final int[][] POINTS={{21,39},{0,14},{8,18},{16,18},{20,26},{66,26},{66,18},{66,10},{66,10},{66,10},{66,10},{61,12},{61,16},{71,12},{66,18},{66,18},{83,12},{42,12},{43,38},{65,41},{65,41},{100,36},{85,10},{113,39},{66,26},{61,16},{66,10},{21,39}};
  static final String[] NIGHT={"港区","旧网吧","历史博物馆","曹记地窖","午夜机场","签证处","双人旅行","改签风波","地下酒窖","北环线","沉船","宿舍","夜班超市","原声带","实验室","最后一通电话","周四夜市","游乐厅","零号线","失约之桥","回声放映室","零号冷库"};
+ static final String[] marketNames={"收银台 · 接班","黄线 · 取电池","关闭招牌","给急冻柜供电","接通出口","卷闸门 · 交班"};
+ static final int[][] marketPoints={{1,9},{-10,8},{1,-8},{-9,-8},{11,-8},{1,-11}};
+ static int marketGoal(CompoundTag t){
+  int act=get(t,"act12");if(act<2)return Math.max(0,act);
+  return get(t,"codeB")==1?2:get(t,"codeA")==0?3:get(t,"codeC")==0?4:5;
+ }
  static String goal(CompoundTag t){
   int q=get(t,"q"),n=get(t,"night"),s=get(t,"sub");
+  if(n==12)return marketNames[marketGoal(t)];
   if(n>0)return n<NIGHT.length?NIGHT[n]:"剧情中";
   if(get(t,"finished")==1)return "散场后 · 自由探索";
   if(q==16){
-   if(s<6)return s==3?"踩金砖 1776":s==4?"踩蓝砖 1789":"钟楼 · 万学斌";
+   if(get(t,"cleared12")==0)return "M 地图 · 续班";
+   if(s<6)return s==3?"《独立宣言》":s==4?"攻占巴士底狱":s==2?"黑板答辩":s==5?"回去找万学斌":"钟楼 · 万学斌";
    if(get(t,"case54")==1)return get(t,"seal54")==0?"查试卷":get(t,"print54")==0?"查值班表":"核对借阅机";
    if(get(t,"case54")==2)return "铜门内 · 复写件";
    return s==10?"爵士吧 · 阿桑":s==9?"六号桌 · 上菜":s==11?"曹子 · 看火候":"曹记 · 找曹子";
@@ -67,8 +75,10 @@ public final class Pocket {
  }
  static int[] target(CompoundTag t){
   int q=get(t,"q"),s=get(t,"sub");
+  if(get(t,"night")==12)return marketPoints[marketGoal(t)];
   if(q==16){
-   if(s<6)return s==3?new int[]{82,14}:s==4?new int[]{86,14}:POINTS[16];
+   if(get(t,"cleared12")==0)return new int[]{66,14};
+   if(s<6)return POINTS[16];
    if(get(t,"case54")==1)return get(t,"seal54")==0?new int[]{96,5}:get(t,"print54")==0?new int[]{103,0}:new int[]{100,14};
    if(get(t,"case54")==2)return new int[]{100,-8};
    return s==10?POINTS[17]:s==9?POINTS[27]:new int[]{24,41};
@@ -81,6 +91,25 @@ public final class Pocket {
   int h=w/2;
   rect(g,x,y,w,h,0xff123348);
   rect(g,x+2,y+2,w-4,h-5,0xff244656);
+  if(get(t,"night")==12){
+   for(int sx:new int[]{-7,-2,4,9})for(int sz:new int[]{-6,2})
+    rect(g,x+(sx+13)*w/30,y+(sz+14)*h/28,Math.max(2,w/30),5*h/28,0xff557784);
+   rect(g,x+3*w/30,y+22*h/28,11*w/30,1,0xffe1b254);
+   rect(g,x+3*w/30,y+6*h/28,1,16*h/28,0xffe1b254);
+   for(int i=0;i<3;i++){
+    int xx=x+(4+10*i)*w/30;
+    rect(g,xx-2,y+6*h/28-2,5,5,get(t,new String[]{"codeA","codeB","codeC"}[i])==1?SEA:GRAY);
+    rect(g,x+(9+5*i)*w/30-2,y+h/2-1,4,3,0xffee8138);
+    if(w>=225)middle(g,new String[]{"急冻","招牌","出口"}[i],xx,y+6*h/28-15,WHITE);
+   }
+   var p=mc().f_91074_;int[] dest=target(t);
+   rect(g,x+(dest[0]+13)*w/30-2,y+(dest[1]+14)*h/28-2,5,5,GOLD);
+   if(p!=null){
+    int px=x+(int)((p.m_20185_()+12.5)*w/30),pz=y+(int)((p.m_20189_()+13.5)*h/28);
+    rect(g,px-2,pz-2,5,5,INK);rect(g,px-1,pz-1,3,3,SEA);
+   }
+   return;
+  }
   rect(g,x,y+h*34/64,w,3,0xff719598);
   int[][] lots={{0,11,15,10},{20,39,15,11},{42,11,16,15},{65,11,14,13},{84,9,12,17},{100,9,10,18},{113,9,9,18},{43,40,18,12},{66,40,12,8},{100,40,10,11},{113,40,8,9}};
   for(int[] a:lots)rect(g,x+(a[0]+7-a[2]/2)*w/128,y+(a[1]+8-a[3]/2)*h/64,Math.max(2,a[2]*w/128),Math.max(2,a[3]*h/64),0xff476579);
@@ -88,15 +117,57 @@ public final class Pocket {
   var p=mc().f_91074_;
   if(p==null||get(t,"night")>0)return;
   int[] a=target(t);
-  if(get(t,"finished")==0)rect(g,x+(a[0]+7)*w/128-2,y+(a[1]+8)*h/64-2,5,5,GOLD);
+  if(get(t,"finished")==0&&!trial(t))rect(g,x+(a[0]+7)*w/128-2,y+(a[1]+8)*h/64-2,5,5,GOLD);
   int px=x+Math.max(2,Math.min(w-3,(int)((p.m_20185_()+7)*w/128))),py=y+Math.max(2,Math.min(h-3,(int)((p.m_20189_()+8)*h/64)));
   rect(g,px-2,py-2,5,5,INK);rect(g,px-1,py-1,3,3,SEA);
  }
  // Follow a route on the current floor only. Never interact, skip a puzzle or teleport.
+ static boolean trial(CompoundTag t){
+  return t!=null&&get(t,"q")==16&&get(t,"night")==0&&get(t,"exam")>0&&(get(t,"sub")==3||get(t,"sub")==4);
+ }
+ static String timeLeft(CompoundTag t){return ((get(t,"exam")+19)/20)+" 秒";}
+ static final class Years extends Screen{
+  final int stage;
+  static final int[][] pads={{82,14},{86,14},{84,16}};
+  static final String[] years={"1776","1789","1804"};
+  Years(int stage){super(Component.m_237113_("历史更新了"));this.stage=stage;}
+  @Override public boolean m_7043_(){return false;}
+  void choose(int i){
+   var t=state();m_7379_();
+   if(trial(t)&&get(t,"sub")==stage&&Guide.allowed(t))Guide.start(t,pads[i]);
+  }
+  @Override public boolean m_7933_(int k,int scan,int mods){
+   if(k>=49&&k<=51){choose(k-49);return true;}
+   return super.m_7933_(k,scan,mods);
+  }
+  int hit(double x,double y){
+   double u=x-f_96543_/2+117,v=y-f_96544_/2;
+   return u>=0&&u<234&&u%78<74&&v>=0&&v<24?(int)(u/78):-1;
+  }
+  @Override public boolean m_6375_(double x,double y,int b){
+   int i=hit(x,y);if(i<0||b!=0)return false;choose(i);return true;
+  }
+  @Override public void m_88315_(GuiGraphics g,int mx,int my,float dt){
+   var t=state();if(!trial(t)||get(t,"sub")!=stage){m_7379_();return;}
+   int x=f_96543_/2,y=f_96544_/2;
+   rect(g,x-128,y-47,256,98,0xf0101c2b);
+   label(g,"历史更新了    /    "+(stage-2)+" · 2",x-117,y-37,SEA);
+   label(g,timeLeft(t),x+82,y-37,get(t,"exam")<=100?PINK:GOLD);
+   middle(g,goal(t)+"发生在哪一年？",x,y-19,WHITE);
+   for(int i=0;i<3;i++){
+    int a=x-117+78*i,col=i==0?GOLD:i==1?SEA:PINK;
+    boolean hover=hit(mx,my)==i;
+    rect(g,a,y,74,24,hover?col:0xff21394c);
+    rect(g,a,y,74,2,col);
+    middle(g,(i+1)+"   "+years[i],a+37,y+8,hover?INK:col);
+   }
+   middle(g,"选年份后步行前往  ·  Esc 自己走",x,y+34,GRAY);
+  }
+ }
  static final class Guide {
   record Cell(int x,int z){}
   static final java.util.ArrayDeque<Cell> route=new java.util.ArrayDeque<>();
-  static int scene=-1,stall;
+  static int scene=-1,stall,level,room,attempt;
   static Cell goal;
   static double height(int x,int y,int z){
    var w=mc().f_91073_;var pos=new net.minecraft.core.BlockPos(x,y,z);
@@ -104,12 +175,15 @@ public final class Pocket {
    return shape.m_83281_()?0:shape.m_83297_(net.minecraft.core.Direction.Axis.Y);
   }
   static boolean road(Cell c){
-   int x=c.x,z=c.z;if(x< -12||x>120||z< -10||z>46)return false;
-   double floor=height(x,63,z);
-   return floor>=.96 && floor<=1.01 && height(x,64,z)<=.13 && height(x,65,z)==0;
+   int x=c.x,z=c.z;if(x< -12||x>120||z< -12||z>46)return false;
+   if(level==-52&&(x< -12||x>14||z< -11||z>12))return false;
+   double floor=height(x,level-1,z);
+   return floor>=.96 && floor<=1.01 && height(x,level,z)<=.13 && height(x,level+1,z)==0;
   }
   static boolean allowed(CompoundTag t){
-   if(t==null||get(t,"night")!=0||get(t,"finished")!=0||get(t,"cinema")!=0)return false;
+   if(t==null||get(t,"finished")!=0||get(t,"cinema")!=0||get(t,"exam")>0&&!trial(t))return false;
+   if(get(t,"night")!=0)return get(t,"night")==12;
+   if(get(t,"q")==16)return get(t,"cleared12")==1 && (get(t,"sub")<=1||trial(t)||get(t,"sub")==5);
    int q=get(t,"q");
    return q>=1&&q<=4||q==6||q==7||q==11||q==12||q==13||q==14||q==18||q==19||q==22||q==26||q==27;
   }
@@ -117,8 +191,14 @@ public final class Pocket {
   static void toggle(CompoundTag t){
    var p=mc().f_91074_;
    if(scene>=0){stop();return;}
-   if(p==null||!allowed(t)||Math.abs(p.m_20186_()-64)>.2){Stage.notice("此处请手动探索");return;}
-   var dest=target(t);
+   room=t==null?0:get(t,"night");level=room==12?-52:64;
+   if(p==null||!allowed(t)||Math.abs(p.m_20186_()-level)>.2){Stage.notice("此处请手动探索");return;}
+   if(trial(t)){mc().m_91152_(new Years(get(t,"sub")));return;}
+   start(t,target(t));
+  }
+  static void start(CompoundTag t,int[] dest){
+   var p=mc().f_91074_;if(p==null)return;
+   attempt=trial(t)?get(t,"sub"):0;
    goal=new Cell(dest[0],dest[1]);
    var here=new Cell((int)Math.floor(p.m_20185_()),(int)Math.floor(p.m_20189_()));
    var prev=new java.util.HashMap<Cell,Cell>();var queue=new java.util.ArrayDeque<Cell>();
@@ -127,12 +207,14 @@ public final class Pocket {
     var v=queue.removeFirst();
     int dx=goal.x-v.x,dz=goal.z-v.z;
     boolean atSwitches=get(t,"q")==13;
-    if(atSwitches ? dx==0 && (dz==-3||dz==-4) : dx*dx+dz*dz<=5 && (Math.abs(dx)<2||height(v.x+Integer.signum(dx),65,v.z)==0)
+    boolean inFront=goal.z==8 ? dx==-2&&dz==0 : dx==0&&dz==-2;
+    if(attempt>0 ? dx==0&&dz==0 : room==12 ? inFront : atSwitches ? dx==0 && (dz==-3||dz==-4) : dx*dx+dz*dz<=5 && (Math.abs(dx)<2||height(v.x+Integer.signum(dx),65,v.z)==0)
         && (Math.abs(dz)<2||height(v.x,65,v.z+Integer.signum(dz))==0)){
      while(prev.get(v)!=null){route.addFirst(v);v=prev.get(v);}
      scene=get(t,"q");stall=0;Stage.notice("沿路步行 · 按方向键或 G 停下");return;
     }
     for(var next:new Cell[]{new Cell(v.x+1,v.z),new Cell(v.x-1,v.z),new Cell(v.x,v.z+1),new Cell(v.x,v.z-1)}){
+     if(attempt>0&&!next.equals(goal)&&((next.z==14&&(next.x==82||next.x==86))||(next.z==16&&next.x==84)))continue;
      if(!prev.containsKey(next)&&road(next)){prev.put(next,v);queue.addLast(next);}
     }
    }
@@ -141,8 +223,10 @@ public final class Pocket {
   static void walk(net.minecraftforge.client.event.MovementInputUpdateEvent e){
    if(scene<0)return;
    var p=mc().f_91074_;var t=state();var in=e.getInput();
-   if(p==null||!allowed(t)||scene!=get(t,"q")||mc().f_91080_!=null||!mc().m_91302_()||
+   if(p==null||!allowed(t)||room!=get(t,"night")||scene!=get(t,"q")||mc().f_91080_!=null||!mc().m_91302_()||
       in.f_108566_!=0||in.f_108567_!=0||in.f_108572_||in.f_108573_||++stall>30){stop();return;}
+   if(attempt!=(trial(t)?get(t,"sub"):0)){stop();return;}
+   if(room==12){int[] dst=target(t);if(dst[0]!=goal.x||dst[1]!=goal.z){stop();return;}}
    double x=p.m_20185_(),z=p.m_20189_();
    while(!route.isEmpty()&&Math.hypot(route.peek().x+.5-x,route.peek().z+.5-z)<.24){
     route.removeFirst();stall=0;
@@ -154,7 +238,7 @@ public final class Pocket {
    p.m_146922_((float)(p.m_146908_()+Math.max(-18,Math.min(18,yaw))));
    p.m_146926_(route.isEmpty()?(scene==13?6f:12f):3f);
    if(Math.abs(yaw)>20)return;
-   if(route.isEmpty()){stop();Stage.notice("已抵达 · 右键互动");return;}
+   if(route.isEmpty()){stop();if(attempt==0)Stage.notice("已抵达 · 右键互动");return;}
    in.f_108567_=Math.hypot(dx,dz)<.5?.54f:1f;
   }
  }
@@ -206,11 +290,18 @@ public final class Pocket {
    if(get(t,"cinema")!=0&&get(t,"free")==0){
     int b=Math.max(9,h/13);rect(g,0,0,w,b,0xff03070b);rect(g,0,h-b,w,b,0xff03070b);
     label(g,"AF   /   "+t.m_128461_("shot"),9,Math.max(1,b/2-4),GRAY);
-   }else if(map&&get(t,"q")>0&&get(t,"night")==0&&get(t,"walk")==0){
+   }else if(get(t,"night")==0&&get(t,"q")==16&&get(t,"exam")>0){
+    int x=w-136;
+    rect(g,x,6,130,48,0xeb0b1824);
+    label(g,trial(t)?"历史更新了":"限时答辩",x+6,12,SEA);
+    label(g,timeLeft(t),x+90,12,get(t,"exam")<=100?PINK:GOLD);
+    label(g,trial(t)?goal(t)+"是哪年？":"右键万学斌继续",x+6,26,WHITE);
+    label(g,trial(t)?(Guide.scene>=0?"G 停下":"踩年份砖 · G 选择"):"答错扣 2 秒",x+6,40,GRAY);
+   }else if(map&&get(t,"q")>0&&(get(t,"night")==0||get(t,"night")==12)&&get(t,"walk")==0){
     int x=w-98;rect(g,x,6,92,69,0xcb0b1824);atlas(g,x+3,9,86,t);
     label(g,cut(goal(t),87),x+3,54,GOLD);
-    var p=mc().f_91074_;int[] a=target(t);int d=(int)Math.round(Math.hypot(p.m_20185_()-a[0],p.m_20189_()-a[1]));
-    label(g,get(t,"q")==5?"环港线 · 乘车中":get(t,"finished")==1?"M 手机   N 地图":d+" m  "+(Guide.scene>=0?"G 停下":Guide.allowed(t)?"G 带路":d>40?"手机叫车":"步行"),x+3,65,WHITE);
+    var p=mc().f_91074_;int[] a=target(t);int d=(int)Math.round(Math.hypot(p.m_20185_()-a[0]-.5,p.m_20189_()-a[1]-.5));
+    label(g,get(t,"q")==15?"打开手机":get(t,"q")==5?"环港线 · 乘车中":get(t,"finished")==1?"M 手机   N 地图":d+" m  "+(Guide.scene>=0?"G 停下":Guide.allowed(t)?"G 带路":d>40?"手机叫车":"步行"),x+3,65,WHITE);
    }
   }
  }
@@ -225,10 +316,16 @@ public final class Pocket {
    var t=state();if(t==null){m_7379_();return;}
    int w=Math.min(f_96543_-20,2*(f_96544_-70)),x=(f_96543_-w)/2,y=(f_96544_-w/2)/2;
    rect(g,0,0,f_96543_,f_96544_,0xee0a1725);atlas(g,x,y,w,t);
+   if(get(t,"night")==12){
+    label(g,"北 ↑   夜班超市  /  "+goal(t),x,y-19,WHITE);
+    label(g,get(t,"receipt60")==1?"19:27 取餐，提前一分钟寄存。":"橙色 · 保温柜      金色 · 当前目标",x,y+w/2+10,GOLD);
+    return;
+   }
+   if(trial(t)){label(g,goal(t)+" · 返回后按 G 选年份",x,y-19,GOLD);return;}
    label(g,"北 ↑     潮汐港   /   "+goal(t),x,y-19,WHITE);
    label(g,"绿点 你     金色 目标     点击打开叫车",x,y+w/2+10,SEA);
   }
-  @Override public boolean m_6375_(double x,double y,int b){mc().m_91152_(new Phone(3));return true;}
+  @Override public boolean m_6375_(double x,double y,int b){if(trial(state()))m_7379_();else mc().m_91152_(new Phone(3));return true;}
  }
  static final class Desk extends Screen {
   int tab=0,file=-1,offX,offY,dx,dy,x,y;
@@ -346,6 +443,16 @@ public final class Pocket {
    switch(page){
     case 0->{for(int i=0;i<12;i++)icon(i,names[i+1]);}
     case 1->{
+     if(q==15){
+      text(10,40,"曹子  /  门口捡到的信",GOLD);
+      text(10,58,"天津大学 · 七年前寄出",WHITE);
+      text(10,72,"信封里夹着一张夜班工牌。",WHITE);
+      text(10,96,"陈嘉乐",SEA);
+      text(10,110,"借你的三百，是我那个月",WHITE);
+      text(10,124,"的生活费。今晚替我值班？",WHITE);
+      row(6,"收下工牌 · 全队去超市",1110);
+      break;
+     }
      var log=t.m_128437_("history",8);int idx=offset*4;
      for(int i=0;i<4&&idx+i<log.size();i++){
       String s=log.m_128778_(idx+i),head=cut(s,140);
@@ -361,9 +468,16 @@ public final class Pocket {
      pair(4,"下个月",105,"讲历史",106);row(5,"转给最近队友 25",905);
      text(10,154,"收入 "+get(t,"earn")+"  支出 "+get(t,"spent"),GRAY);
     }
-    case 3->{atlas(g,x+10,y+36,142,t);pair(4,"机场",7,"公寓",8);pair(5,"档案馆",800,"合奏厅",801);pair(6,"货场",802,"地铁",803);}
+    case 3->{atlas(g,x+10,y+36,142,t);
+     if(n==12){
+      text(10,114,goal(t),SEA);
+      text(10,128,get(t,"receipt60")==1?"19:27 取餐，提前一分钟存":"橙色标记是保温柜",WHITE);
+      pair(6,"回入口",410,"全队回城",411);break;
+     }
+     if(q==16&&n==0&&get(t,"cleared12")==0)row(6,"返回夜班超市",712);
+     pair(4,"机场",7,"公寓",8);pair(5,"档案馆",800,"合奏厅",801);pair(6,"货场",802,"地铁",803);}
     case 4->{text(10,40,"约定倒计时 "+(get(t,"clock")/20)+" 秒",WHITE);row(1,"日程详情",102);pair(2,"马上到",110,"在路上",111);pair(3,"刚出门",112,"快了",113);pair(4,"今天有事",114,"下次一定",115);row(5,"查看来电与邀请",900);}
-    case 5->{text(10,40,cut(goal(t),141),SEA);row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",900);if(fin==1)row(6,"已解锁结局",601);}
+    case 5->{text(10,40,cut(goal(t),141),SEA);row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",-1);if(fin==1)row(6,"已解锁结局",601);}
     case 6->{text(10,45,"关闭终端后拍摄当前画面",WHITE);text(10,61,"保存到 screenshots",GRAY);row(2,"拍照并尝试地标打卡",-103);row(3,"取景册 "+get(t,"album")+" / 5",741);}
     case 7->{
      int current=get(t,"cue");
@@ -380,7 +494,7 @@ public final class Pocket {
     case 11->{row(0,map?"隐藏小地图":"显示小地图",-104);row(1,full?"逐字对白":"整句对白",-105);row(2,"关闭手机",-99);pair(3,"自由视角",915,"跟随运镜",916);text(10,120,"M 手机   N 地图   V 字幕",GRAY);text(10,137,"拖动顶栏可移动窗口",WHITE);}
     case 12->{if(n==21){row(0,"返回蓝灯",410);row(1,"全队撤回城市",411);text(10,91,"蓝灯每 13 秒充能",SEA);text(10,111,"手持盾按 F 装入副手",WHITE);text(10,131,"右键举盾 · 离开红圈",GOLD);}else if(n>0){row(0,"返回入口",410);row(1,"回到城市",411);}else if(q==16||fin==1){pair(0,"旧网吧",401,"博物馆",402);pair(1,"地窖",403,"午夜机场",404);row(2,"北海道没有回程票",405);pair(3,"夜市",716,"游乐厅",717);if(fin==0)row(4,"零号冷库 · PvE",1090);if(fin==1){pair(4,"北环线",600,"冷库 PvE",1090);row(5,"提议下一周目",603);row(6,"回声放映室",960);}}else{row(0,"当前可玩活动",900);}}
    }
-   btn(10,179,69,15,page==0?"关闭":"主屏",page==0?-99:-100,GRAY);btn(82,179,70,15,"快捷菜单",900,SEA);
+   btn(10,179,69,15,page==0?"关闭":"主屏",page==0?-99:-100,GRAY);btn(82,179,70,15,q==15?"门外的信":"快捷菜单",q==15?-1:900,SEA);
   }
   @Override public boolean m_6375_(double a,double b,int mouse){
    if(mouse!=0)return false;

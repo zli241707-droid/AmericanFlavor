@@ -74,7 +74,7 @@ module.exports=({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,t
  F['tap/126'].push(set('#ego',5))
  F['tap/127'].push(set('#exam',420))
  F.quiz.unshift(iff('#history','2..',say('史料提示   加冕礼比攻占巴士底狱晚十五年。','@s')))
- F['tap/130'].push('scoreboard players remove #exam af 40',iff('#exam','..0',set('#exam',2)))
+ F['tap/130'].push('scoreboard players remove #exam af 40',iff('#exam','..1',set('#exam',2)))
  F['tap/131'].push(iff('#ego','35..',inc('#exam',200)))
  F.restore.splice(1,2,'setblock 82 63 14 polished_granite','setblock 86 63 14 polished_granite')
  F['step/18'].push('setblock 42 68 19 gold_block')

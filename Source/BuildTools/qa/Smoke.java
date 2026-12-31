@@ -98,7 +98,9 @@ public class Smoke extends Parse {
   }pick(a,500);pick(a,501);pick(a,520);pick(a,566);pick(a,564);pick(a,571);pick(a,565);pick(a,572);pick(a,21);pick(a,22);pick(a,23);check(11);
   click(a,"lamp");click(b,"photo");check(13);click(a,"box");
   pick(a,32);check(13);if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);click(a,"wire30");}else{pick(a,31);pick(a,32);pick(a,30);}check(14);
-  click(a,"door");phone(b);System.out.println("NIGHT="+score("#night")+" trip="+score("#trip"));check(16);
+  click(a,"door");check(15);
+  if(week==0)phone(b);else pick(b,1110);
+  pick(a,1110);System.out.println("NIGHT="+score("#night")+" trip="+score("#trip"));check(16);
   if(!solo)pick(b,83);
   tick(70);check(16);
   if(!((Set<?>)call(a,"ag")).contains("af_listening")||(!solo&&((Set<?>)call(b,"ag")).contains("af_listening")))throw new AssertionError("arrival");
@@ -106,7 +108,25 @@ public class Smoke extends Parse {
   pick(a,80);pick(a,82);
   if(((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("stop");
   if(score("#night")!=12)throw new AssertionError("night shift");
-  for(String prop:List.of("till","cell","grid0","grid2","way"))click(a,"af53"+prop);
+  int tillCash=personal("PlayerA","cash"),riceTrust=score("#trust");
+  if(score("#receipt60")!=0)throw new AssertionError("stale receipt");
+  click(a,"af53locker1");click(a,"af53way");click(b,"af53cell");
+  if(score("#receipt60")!=0||score("#act12")!=0)throw new AssertionError("early meal");
+  click(a,"af53till");click(b,"af53cell");
+  if(week==0){
+   click(b,"af53grid1");click(a,"af53locker2");
+   if(score("#receipt60")!=1||score("#trust")!=riceTrust)throw new AssertionError("wrong time");
+   click(a,"af53grid0");click(b,"af53grid2");
+   if(score("#codeA")+score("#codeB")+score("#codeC")!=0)throw new AssertionError("overload");
+   pick(b,411);check(16);pick(a,712);
+   if(score("#night")!=12||score("#receipt60")!=1||score("#act12")!=2)throw new AssertionError("shift resume");
+   click(a,"af53locker1");click(b,"af53locker1");
+   if(score("#trust")!=riceTrust+1||score("#receipt60")!=2)throw new AssertionError("double serving");
+  }
+  click(a,"af53grid0");click(a,"af53way");if(score("#night")!=12)throw new AssertionError("early exit");
+  click(b,"af53grid2");click(a,"af53way");
+  if(personal("PlayerA","cash")!=tillCash+80)throw new AssertionError("shift wage");
+  System.out.println("Sixth meal, power, checkout PASS");
   if(score("#night")!=0||score("#cleared12")!=1)throw new AssertionError("supermarket");
   pick(a,81);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("manual");
   pick(a,82);if(!solo)pick(b,83);
@@ -161,7 +181,30 @@ public class Smoke extends Parse {
   System.out.println("Travel budget PASS");
   click(a,"lastcall");pick(a,solo?555:554);if(solo){click(a,"bag51");click(a,"seat51");click(a,"sit60");pick(a,981);pick(a,982);tick(640);if(score("#winter")!=1)throw new AssertionError("december");}
   if(score("#trip")!=9||score("#stress")!=1||personal("PlayerA","loan")!=(solo?0:180))throw new AssertionError("snow");
-  if(!solo){pick(a,531);pick(a,531);pick(a,531);if(personal("PlayerA","inflation")!=3)throw new AssertionError("inflation");}System.out.println("Hokkaido PASS");check(16);pick(a,102);if(!solo){pick(a,110);pick(a,114);}click(a,"wan");pick(a,3);pick(a,208);pick(a,121);pick(a,120);tick(95);click(a,"wan");pick(a,solo?123:127);pick(a,131);move(a,82.5,14.5);tick(3);move(a,86.5,14.5);tick(3);click(a,"wan");pick(a,solo?132:134);
+  if(!solo){pick(a,531);pick(a,531);pick(a,531);if(personal("PlayerA","inflation")!=3)throw new AssertionError("inflation");}System.out.println("Hokkaido PASS");check(16);pick(a,102);if(!solo){pick(a,110);pick(a,114);}click(a,"wan");pick(a,3);pick(a,208);pick(a,121);pick(a,120);tick(95);click(a,"wan");pick(a,solo?123:127);
+  if(!solo)move(b,86.5,14.5);
+  int quizStart=score("#exam");
+  pick(a,130);
+  if(score("#exam")>quizStart-40||score("#sub")!=2)throw new AssertionError("quiz wrong answer");
+  pick(a,131);
+  if(week==0){
+   int oldHistory=score("#history");
+   tick(score("#exam")+3);
+   if(score("#sub")!=1||score("#exam")!=0)throw new AssertionError("timeout");
+   click(a,"wan");pick(a,solo?123:127);pick(a,131);
+   if(score("#history")!=oldHistory)throw new AssertionError("quiz reward duplicated");
+  }
+  int beforeMiss=score("#exam");
+  move(a,84.5,16.5);tick(5);
+  if(score("#sub")!=3||score("#exam")!=beforeMiss-45)throw new AssertionError("wrong date held");
+  move(a,84.5,12.5);tick(2);
+  move(a,82.5,14.5);tick(3);
+  if(score("#sub")!=4)throw new AssertionError("prepositioned player or missed date");
+  move(solo?a:b,84.5,12.5);tick(2);
+  move(solo?a:b,86.5,14.5);tick(3);
+  if(score("#sub")!=5||score("#exam")!=0)throw new AssertionError("second date sub="+score("#sub")+" exam="+score("#exam"));
+  System.out.println("Classroom dates PASS");
+  click(a,"wan");pick(a,solo?132:134);
   if(score("#case54")!=1)throw new AssertionError("archive entry");
   click(a,"e54sort");pick(a,811);
   if(score("#case54")!=1)throw new AssertionError("archive skip");

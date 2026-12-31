@@ -11,7 +11,7 @@ module.exports=({F,fn,cmd,iff,set,inc,sound,J,live,at})=>{
  ['step/12','一张旧照片',[61,64,12],[61,65,16],'item.flintandsteel.use'],
  ['step/13','相纸背面',[61,65,16],[71,65,12],'item.book.page_turn'],
  ['step/14','一短，两长',[71,65,12],[66,65,18],'block.wooden_door.close'],
- ['step/15','来自七年前的录取信',[66,64,18],[66,65,10],'ambient.underwater.enter'],
+ ['step/15','来自七年前的录取信',[66,64,18],[66,64,18],'ambient.underwater.enter'],
  ['step/17','七年爵士，一场空',[42,66,12],[42,68,9],'block.note_block.chime'],
  ['use/18','研究所的暗号',[43,65,38],[43,64,40],'block.beacon.activate'],
  ['step/20','冷链寄件人',[65,65,41],[65,64,44],'entity.fishing_bobber.splash'],

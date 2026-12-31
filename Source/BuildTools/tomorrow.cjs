@@ -20,8 +20,32 @@ exports.build=(s,f,sign)=>{
   }
   box(-12,-12,-6,-11,'packed_ice',0,3);box(-2,-12,2,-12,'iron_block',0,3)
   box(-1,-12,1,-12,'black_stained_glass',1,2)
-  for(let x of [-10,0,10])box(x,8,x,10,'yellow_concrete',-1)
-  box(-13,8,-10,9,'quartz_block');box(8,-11,12,-10,'melon')
+  // A till, three numbered hot boxes and the two circuits. Floor markings are
+  // flush so a player can cross the aisles from either end.
+  box(-11,8,0,8,'yellow_concrete',-1)
+  box(-11,-8,-11,8,'yellow_concrete',-1)
+  box(-10,-7,10,-7,'light_gray_concrete',-1)
+  for(const x of [-10,0,10]){
+   box(x-1,-12,x+1,-12,'polished_blackstone',1,4)
+   box(x-1,-12,x+1,-12,'redstone_lamp',3)
+   block(x,-7,['cyan','yellow','lime'][x/10+1]+'_concrete',-1)
+  }
+  box(-1,-12,1,-12,'iron_block',0,2)
+  box(-13,8,-12,9,'quartz_block')
+  box(8,-11,12,-10,'melon')
+  for(const x of [-5,0,5]){
+   box(x-1,-1,x+1,-1,'smooth_quartz',0,2)
+   block(x,-1,'orange_stained_glass',1)
+   block(x,-1,'ochre_froglight',2)
+   block(x,1,'orange_concrete',-1)
+  }
+  for(const x of [-8,-3,3,8])for(const z of [-6,2]){
+   for(const u of [0,2,4])block(x,z+u, u===2?'hay_block':x<0?'barrel':'bookshelf',0)
+   block(x,z+1,x<0?'dried_kelp_block':'melon',1)
+   block(x,z+3,x<0?'melon':'honeycomb_block',2)
+  }
+  for(const x of [-2,-1,1,2])block(x,9,'polished_blackstone')
+  block(-2,9,'flower_pot',1);block(2,9,'lantern',1)
  }
  if(id===13){
   box(-13,-12,13,-11,'red_wool',0,5)
@@ -120,7 +144,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  // Blackout: two slots share one circuit. The freezers must stay cold.
  {
   const {state,step,node,route,run,ticks,block}=stages[12]
-  node('till',0,9,'收银台 · 招夜班','lectern',run(0,'shift53',step(1,say('曹子  急冻柜里有六份预订，别让它们化了。'),say('电池只够两路。先在左侧货架拿电池，再选急冻和出口。'))),state(1,hint('沿黄线去左边。')),state(2,hint('急冻柜和出口必须亮，招牌不能亮。')))
+  node('till',0,9,'收银台 · 招夜班','lectern',state(2,hint('急冻柜和出口必须亮，招牌不能亮。')),state(1,hint('沿黄线去左边。')),run(0,'shift53',step(1,say('曹子  电池在黄线那头。急冻柜里有六份预订。'))))
   node('cell',-11,8,'应急电池','lodestone',run(1,'blackout',step(2,'effect give @a darkness 3 0 true','time set 17000',sound('block.glass.break'))))
   for(let [j,x,t] of [[0,-10,'急冻'],[1,0,'招牌'],[2,10,'出口']]){
     const k='#code'+'ABC'[j]
@@ -132,8 +156,9 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
   F.init.push(cmd('gridclear'))
   fn('gridclear',...[-10,0,10].map(x=>block(x,-8,'air',1)))
   node('way',0,-11,'卷闸门 · 交班','iron_block',state(2,'execute if score #codeA af matches 1 if score #codeB af matches 0 if score #codeC af matches 1 run function af:shiftpaid'),state(2,hint('只接急冻和出口。')))
-  fn('shiftpaid',inc('#cash',80),cmd('finish/12'),say('夜班 +80。收据上有六份餐，付款人只给自己点了一碗白饭。'))
-  route(0,'第一份兼职 · 右键收银台');route(1,'左侧取应急电池');route(2,'货架尽头 · 只接急冻和出口，再按卷闸门')
+  fn('shiftpaid',set('#act12',3),inc('#cash',80),cmd('finish/12'))
+  for(let [j,x] of [-5,0,5].entries())node('locker'+j,x,0,['15:27','19:26','19:27'][j]+' · 保温柜','barrel',cmd('market/box'+j))
+  ticks.push('execute if score #codeB af matches 1 if score #receipt60 af matches 1 run particle wax_on 1.5 -49.8 -7.5 .6 .1 .15 0 1')
  }
  // Studio: remove an audience track and reveal the unedited call.
  {

@@ -89,7 +89,45 @@ public class RadioUI {
                 expect(action);
             }
         }
-        CompoundTag.finished=CompoundTag.night=CompoundTag.q=0;
+        CompoundTag.finished=CompoundTag.night=0;
+        CompoundTag.q=15;
+        var inbox=new Pocket.Phone(1);
+        inbox.f_96543_=w; inbox.f_96544_=h; inbox.m_88315_(g,-1,-1,0);
+        checkBounds(inbox.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        var read=inbox.buttons.stream().filter(b->b.action()==1110).findFirst().orElseThrow();
+        inbox.m_6375_(read.x()+2,read.y()+2,0);
+        expect(1110);
+        CompoundTag.q=16;
+        CompoundTag.night=12;
+        var market=new Pocket.Phone(3);
+        market.f_96543_=w; market.f_96544_=h;
+        int[][] goals={{0,0,1,9},{1,0,-10,8},{2,2,1,-8},{2,0,-9,-8},{2,1,11,-8},{2,5,1,-11}};
+        for(int[] dest:goals){
+            CompoundTag.act=dest[0]; CompoundTag.bits=dest[1];
+            market.m_88315_(g,-1,-1,0);
+            check(Arrays.equals(Pocket.target(Pocket.state()),new int[]{dest[2],dest[3]}),"market target");
+            checkBounds(market.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+            check(market.buttons.stream().noneMatch(b->b.action()==7||b.action()==8),"taxi shown underground");
+        }
+        CompoundTag.night=0; CompoundTag.exam=101;
+        for(int step:new int[]{3,4}){
+            CompoundTag.sub=step;
+            check(Pocket.trial(Pocket.state())&&Pocket.Guide.allowed(Pocket.state()),"date mode");
+            check("6 秒".equals(Pocket.timeLeft(Pocket.state())),"round exam up");
+            check(!Pocket.goal(Pocket.state()).matches(".*[0-9].*"),"year leaked");
+            var dates=new Pocket.Years(step);
+            dates.f_96543_=w; dates.f_96544_=h;
+            dates.m_88315_(g,-1,-1,0);
+            for(int i=0;i<3;i++){
+                check(dates.hit(w/2-90+i*78,h/2+12)==i,"date hit");
+                check(dates.hit(w/2-42+i*78,h/2+12)==-1,"date gap");
+            }
+        }
+        CompoundTag.exam=0;
+        check(!Pocket.trial(Pocket.state()),"date expiry");
+        CompoundTag.sub=CompoundTag.finished=CompoundTag.night=CompoundTag.q=CompoundTag.act=CompoundTag.bits=0;
+        System.out.println("CLASSROOM UI PASS "+w+"x"+h);
+        System.out.println("INBOX & MARKET UI PASS "+w+"x"+h);
         System.out.println("COLDSTORE UI PASS "+w+"x"+h);
         System.out.println("RADIO UI PASS "+w+"x"+h+" phone, panel, numeric keys, scene locks");
     }

@@ -174,6 +174,11 @@ public final class Stage {
   }
   var a=t.m_128437_("panels",10);
   for(int i=a.size()-1;i>=0;i--){var c=a.m_128728_(i);if(get(c,"id")>serial)receive(decode(c));}
+  if(q==16&&n==0&&choices.removeIf(card->card.actions.stream().anyMatch(o->
+      o.id>=123&&o.id<=127&&get(t,"sub")!=1||(o.id==130||o.id==131)&&get(t,"sub")!=2))
+      &&choices.isEmpty()){
+   pending=false;if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
+  }
   if(mc().f_91080_==null&&(!pending||get(t,"cinema")!=0))playNext();
   else if(active!=null)start++;
   if(pending&&!choices.isEmpty()&&mc().f_91080_==null&&clock-lastChoice>=1&&get(t,"cinema")==0){pending=false;open(false);}
@@ -295,7 +300,9 @@ public final class Stage {
    int y=h-head-rows*19-35;
    rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
    label(g,history?"回看   /   "+c.who:c.who,x+44,y+8,tint(c));
-   label(g,""+(list().size()-index)+" / "+list().size(),x+w-50,y+8,GRAY);
+   if(!history&&get(state(),"q")==16&&get(state(),"exam")>0)
+    label(g,timeLeft(state()),x+w-50,y+8,get(state(),"exam")<=100?PINK:GOLD);
+   else label(g,""+(list().size()-index)+" / "+list().size(),x+w-50,y+8,GRAY);
    for(int i=0;i<Math.min(5,lines.size());i++)label(g,lines.get(i),x+44,y+20+i*10,WHITE);
    selected=Math.max(0,Math.min(selected,c.actions.size()-1));
    top=Math.max(0,Math.min(top,Math.max(0,c.actions.size()-limit)));

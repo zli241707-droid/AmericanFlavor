@@ -25,6 +25,19 @@ module.exports=(get,F,ok)=>{
  for(const [x,z] of targets)assert(aisle(x,z),'blocked PvE spawn '+x+','+z)
  trace([107,12],aisle,targets)
  ok('零号冷库蓝灯至所有出生点可步行到达。')
+ // Include the blocks placed at runtime by props, even when the world
+ // generator leaves their cells empty. G must stop on the intended side.
+ const shop=[ [1,9],[-10,8],[-9,-8],[1,-8],[11,-8],[1,-11],[-4,0],[1,0],[6,0] ]
+ const stops=[ [1,11],[-8,8],[-9,-6],[1,-6],[11,-6],[1,-9],[-4,2],[1,2],[6,2] ]
+ const fixtures=new Set(shop.map(p=>p.join()))
+ const inShop=(x,z)=>x>=-12&&x<=14&&z>=-11&&z<=12&&!fixtures.has([x,z].join())&&get(x,-53,z)!=='air'&&[-52,-51].every(y=>get(x,y,z)==='air')
+ for(let i=0;i<shop.length;i++){
+  const [x,z]=stops[i], [a,b]=shop[i]
+  assert(inShop(x,z)&&inShop((x+a)/2,(z+b)/2),'market sight line '+x+','+z)
+  assert(F.props.some(c=>c.startsWith('summon interaction '+(a+.5)+' -52 '+(b+.5)+' ')),'missing market interaction '+a+','+b)
+ }
+ trace([1,11],inShop,stops)
+ ok('夜班收银台、电池、三个供电点、卷闸门和三个保温柜的落脚点及正面视线检查通过。')
  const choices=new Set()
  for(const c of F.pick){
    const m=c.match(/@s af_pick matches (\d+) /)

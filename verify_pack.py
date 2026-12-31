@@ -81,6 +81,10 @@ def verify(root, save, version, audio):
         blackout = fn("option/23")
         require(blackout.count("招生办公室拒绝")==1 and "af:panel/item" not in blackout, "blackout duplicate")
         require("af:panel/item" not in fn("step/13"), "power clue interrupted")
+        require("unless score #old af matches 15 run function af:market/apps" in fn("phone"),"inbox fallthrough")
+        require(fn("pocket/900").strip().endswith("run function af:phone"),"post-letter launcher")
+        require("af:panel/item" not in fn("step/16")+fn("letter"),"night job menu collision")
+        require(fn("pick").count("af_pick matches 1110 ")==1, "inbox routing")
         for k in ["option/"+str(n) for n in range(10,16)]+["use/2","use/3","use/12"]:
             lines=fn(k)
             require(lines.index("af:step/")<lines.index("af:panel/item"),k+" reply must survive transition")

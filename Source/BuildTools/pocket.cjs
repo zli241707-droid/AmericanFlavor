@@ -75,7 +75,7 @@ module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,di
  tap(909,match,cmd('pocket/cancel'))
  live.push(iff('#swap55','1..','scoreboard players remove #swap55 af 1'),iff('#swap55',0,'execute if entity @a[tag=af_sender] run function af:pocket/cancel'))
  F.join.push('tag @s remove af_sender','tag @s remove af_receiver')
- tap(900,'',iff('#night',0,cmd('phone')),iff('#night','1..',menu('队伍场景',[['回入口',410],['回城',411]])))
+ tap(900,'',iff('#night','1..',menu('队伍场景',[['回入口',410],['回城',411]])),iff('#night',0,cmd('phone')))
  tap(901,social,menu('曹子 · 今晚来不来？',[['东岸分店',802],['机场站',7],['日程',102]]))
  tap(902,roaming,menu('万学斌 · 先看卷子再讨论。',[['档案馆',800],['历史博物馆',402]]))
  tap(903,social,menu('阿桑 · 双人厅还剩两个空位。',[['东岸合奏厅',801],['爵士吧',9]]))
@@ -84,7 +84,7 @@ module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,di
  // Only our own map stack carries the GUI payload. It is not a command channel.
  write(data+'af/item_modifiers/pocket.json',{function:'minecraft:copy_nbt',source:{type:'minecraft:storage',source:'af:feed'},ops:[{source:'ui',target:'AF55',op:'replace'}]})
  const pack=(k,target,objective)=>'execute store result storage af:feed ui.'+k+' int 1 run scoreboard players get '+target+' '+objective
- const common='q sub night exam race phase finished ready radio54 clock slot trust patience case54 seal54 print54 quay54 fare54 walk album speech frame cinema flat54'.split(' ')
+ const common='q sub night exam race phase finished ready radio54 clock slot trust patience case54 seal54 print54 quay54 fare54 walk album speech frame cinema flat54 act12 cleared12 codeA codeB codeC receipt60'.split(' ')
  const local='cue left length cash debt paid credit loan inflation delay fish earn spent last older oldest'.split(' ')
  fn('pocket/private','data modify storage af:feed ui.quiet set value 0','execute if entity @s[tag=af_quiet] run data modify storage af:feed ui.quiet set value 1','data modify storage af:feed ui.free set value 0','execute if entity @s[tag=af_freecam] run data modify storage af:feed ui.free set value 1',local.map(k=>pack(k,'@s','af_'+k)),
   'execute if data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.8 af:pocket','execute if data entity @s Inventory[{Slot:0b,id:"minecraft:carrot_on_a_stick",tag:{CustomModelData:327}}] unless data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.0 af:pocket')
