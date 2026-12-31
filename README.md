@@ -1,8 +1,16 @@
 # American Flavor · 美国风味：回声放映室
 
+## 开发公告 · 6.0.0-dev.3《这次我真的到了》
+
+这次在曹记酒窖，选了「关掉手机」之后，你还得亲手搬来椅子，坐到曹子对面。那晚你有没有留下来，他下次见面时还记得。
+
+手机和快捷菜单现在都能点播 **10 段音乐**，包括机场和战斗剪辑。每个人可以单独点歌、停止播放，主题曲仍是《爱在痛苦后作数》。
+
+**6.0 仍在开发，当前可下载的 PCL 包为 v5.6.0《回声放映室》。** [查看本次改动与测试进度](CHANGELOG.md) · [查看 6.0 开发分支](https://github.com/zli241707-droid/AmericanFlavor/tree/codex/af60-dinner)
+
 ![潮汐港](World/WorldMap.png)
 
-[下载 PCL 整合包](Client/AmericanFlavor-PCL.zip) · [玩家手册](Documentation/玩家手册.md) · [测试记录](TEST_REPORT.md)
+[下载 v5.6.0 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/tags/v5.6.0/Client/AmericanFlavor-PCL.zip) · [玩家手册](Documentation/玩家手册.md) · [5.6 测试记录](TEST_REPORT.md)
 
 ## 安装
 
