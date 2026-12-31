@@ -20,6 +20,11 @@ module.exports=(get,F,ok)=>{
  trace([57,22],swim,[[58,16],[58,28],[66,22]])
  assert.equal(get(54,-29,22),'blue_ice')
  ok('明天号双格水道、各补氧点、冷柜及共鸣器可达。冰闸关闭时按两个独立舱段检测。')
+ const aisle=(x,z)=>x>=95&&x<=119&&z>=-9&&z<=15&&get(x,-53,z)!=='air'&&[-52,-51].every(y=>get(x,y,z)==='air')
+ const targets=[[99,-6],[115,-6],[107,-4],[107,-7],[97,1],[117,2],[117,-6],[97,-6],[98,-6],[116,-6],[107,-5],[97,3],[117,3],[107,-6]]
+ for(const [x,z] of targets)assert(aisle(x,z),'blocked PvE spawn '+x+','+z)
+ trace([107,12],aisle,targets)
+ ok('零号冷库蓝灯至所有出生点可步行到达。')
  const choices=new Set()
  for(const c of F.pick){
    const m=c.match(/@s af_pick matches (\d+) /)

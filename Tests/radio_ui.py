@@ -39,10 +39,10 @@ STUBS = {
     'world.entity.player.Inventory': 'class Inventory {public ItemStack m_8020_(int i){return new ItemStack();}}',
     'world.item.ItemStack': 'class ItemStack {public CompoundTag m_41783_(){return new CompoundTag();}}',
     'nbt.CompoundTag': '''class CompoundTag {
-        public static int night,q;
+        public static int night,q,finished;
         public boolean m_128441_(String k){return true;}
         public CompoundTag m_128469_(String k){return this;}
-        public int m_128451_(String k){return k.equals("night")?night:k.equals("q")?q:0;}
+        public int m_128451_(String k){return k.equals("night")?night:k.equals("q")?q:k.equals("finished")?finished:0;}
     }''',
 }
 IMPORTS = ''.join('import net.minecraft.'+name+';\n' for name in STUBS)

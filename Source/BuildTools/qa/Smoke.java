@@ -63,6 +63,11 @@ public class Smoke extends Parse {
   board=call(srv,"aF"); level=call(srv,"D"); func=call(srv,"aA"); list=call(srv,"ac");
   tick(1);
   var a=join("PlayerA"); tick(2); var b=solo?a:join("PlayerB"); tick(198);
+  if (Boolean.getBoolean("af.pier")) {
+    Coldstore.verify(a,b);
+    call(srv,"t");
+    return;
+  }
   if (Boolean.getBoolean("af.dinner")) {
     Class.forName("qa.Dinner").getDeclaredMethod("verify", Object.class, Object.class).invoke(null, a, b);
     call(srv,"t");
@@ -99,6 +104,10 @@ public class Smoke extends Parse {
   pick(a,81);if(!((Set<?>)call(a,"ag")).contains("af_listening"))throw new AssertionError("manual");
   pick(a,82);if(!solo)pick(b,83);
   check(16);
+  Coldstore.enter(a,b);
+  pick(b,411);check(16);
+  if(score("#night")!=0 || !Coldstore.tagged("pierMob").isEmpty())throw new AssertionError("cold store exit");
+  System.out.println("Cold store detour PASS");
   int timer=score("#clock");pick(a,401);tick(5);click(a,"boot");click(a,"invoice");click(b,"birthday");click(a,"boot");click(b,"bluekey");phone(a);pick(a,411);pick(a,401);click(a,"redkey");click(b,"recording");pick(b,solo?420:421);
   if(score("#done1")!=1||timer-score("#clock")>12)throw new AssertionError("arcade "+score("#phase"));
   pick(a,402);click(a,"exhibit2");click(b,"exhibit0");click(a,"exhibit1");click(b,"exhibit2");click(a,"examcopy");click(a,"ink");pick(a,solo?422:423);

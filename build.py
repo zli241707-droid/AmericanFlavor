@@ -13,8 +13,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-dev.5'
-SAVE = 'Reel60-Resonance05'
+VERSION = '6.0.0-dev.6'
+SAVE = 'Reel60-Coldstore06'
 NAME = '美国风味 · 这次我真的到了 ' + VERSION
 
 
@@ -102,12 +102,12 @@ def main():
                 shutil.copyfile(file,work/'audio'/file.name)
         subprocess.run(['node','build.cjs']+([] if args.full else ['--world-only']),
                        env=dict(os.environ, AF_LEVEL_NAME=NAME),cwd=work,check=True)
-        for mode in ('--smoke','--dinner'):
+        for mode in ('--smoke','--dinner','--pier'):
             run = subprocess.run([sys.executable,'-B','qa/validate.py',str(args.server.resolve()),mode],
                                  cwd=work,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             log = run.stdout.decode('utf8',errors='replace')
             expected = (['Integration path PASS: solo','Integration path PASS: two embedded players']
-                        if mode=='--smoke' else ['DINNER PASS solo','DINNER PASS duo','RADIO PASS solo','RADIO PASS duo'])
+                        if mode=='--smoke' else ['COLDSTORE PASS solo','COLDSTORE PASS duo'] if mode=='--pier' else ['DINNER PASS solo','DINNER PASS duo','RADIO PASS solo','RADIO PASS duo'])
             if run.returncode or '/ERROR]' in log or not all(marker in log for marker in expected):
                 print(log)
                 sys.exit('Validation failed '+mode)

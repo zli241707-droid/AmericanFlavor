@@ -72,7 +72,25 @@ public class RadioUI {
                 else expect(ids[i]);
             }
         }
-        CompoundTag.night=CompoundTag.q=0;
+        for(int scene=0;scene<4;scene++) {
+            CompoundTag.finished=scene==2?1:0;
+            CompoundTag.night=scene==3?21:0;
+            CompoundTag.q=scene==0?15:scene==2?27:16;
+            var jobs=new Pocket.Phone(12);
+            jobs.f_96543_=w;
+            jobs.f_96544_=h;
+            jobs.m_88315_(g,-1,-1,0);
+            checkBounds(jobs.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+            check(jobs.buttons.stream().filter(b->b.action()==980).count()==(scene==1||scene==2?1:0),"cold store gate");
+            if(scene==0)continue;
+            for(int action:scene==3?new int[]{410,411}:new int[]{980}){
+                var btn=jobs.buttons.stream().filter(b->b.action()==action).findFirst().orElseThrow();
+                jobs.m_6375_(btn.x()+2,btn.y()+2,0);
+                expect(action);
+            }
+        }
+        CompoundTag.finished=CompoundTag.night=CompoundTag.q=0;
+        System.out.println("COLDSTORE UI PASS "+w+"x"+h);
         System.out.println("RADIO UI PASS "+w+"x"+h+" phone, panel, numeric keys, scene locks");
     }
     public static void main(String[] args) {

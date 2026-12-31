@@ -14,4 +14,4 @@ python3 -B build.py --server ../server.jar --full --deps ../libraries
 
 第一条构建命令仅生成世界、地图、地点和数据包，使用已有 5.6 客户端和本地 Harbor.zip。第二条构建命令同时编译开发模组。第三条构建命令还会打包发行资源。依赖包括已安装的 Forge 47.4.29 客户端 libraries（含唯一 client-1.20.1-*-srg.jar 与 forge-1.20.1-47.4.29-universal.jar），以及 Source/BuildTools/audio/audio.json 对应的十份已获授权本地 OGG。缺件时停止完整构建。没有音频下载步骤。
 
-输出在 outputs 下。保留已有输出，重建前先移到独立目录。不要将新世界合并到旧存档。已在 Apple Silicon 上完成 dev.3 完整构建。仅 --full 需要十份 OGG。可用 python3 -B verify_pack.py outputs/AmericanFlavor-6.0.0-dev.3-full 重新校验。
+输出在 outputs 下。保留已有输出，重建前先移到独立目录。不要将新世界合并到旧存档。已在 Apple Silicon 上完成 dev.3 完整构建。仅 --full 需要十份 OGG。可用 python3 -B verify_pack.py outputs/AmericanFlavor-6.0.0-dev.6-full 重新校验。

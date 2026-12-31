@@ -9,8 +9,8 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-dev.5",
-    "save": "Reel60-Resonance05",
+    "version": "6.0.0-dev.6",
+    "save": "Reel60-Coldstore06",
     "compiled": [
       "Pocket",
       "Stage"
@@ -20,7 +20,11 @@
     "gameLaunched": false,
     "remoteTest": false,
     "embeddedSolo": true,
-    "embeddedDuo": true
+    "embeddedDuo": true,
+    "coldstoreSolo": true,
+    "coldstoreDuo": true,
+    "pclSHA256": "2571cb11c83df85b49191b79869f552480b0bfbd8ef160c83d0cafa89cf1e89e",
+    "clientImported": false
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",
