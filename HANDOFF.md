@@ -4,7 +4,7 @@
 
 ## 6.0.0-internal.7 · 归途与短版配乐
 
-基线 4d34a66。新世界 Reel60-Definitive，保留内部版本号。配乐按 423a257 的十个文件哈希恢复。通过 build.py --full 构建，随后运行 Tests/radio_ui.py 和 verify_pack.py 并传入产物根目录。不得将嵌入式测试视作正常玩家通关。夜班和课堂的后续复测见 TEST_REPORT.md。后续先复查东岸档案馆和餐厅的连续引导。
+基线 4d34a66。新世界 Reel60-Definitive，保留内部版本号。配乐按 423a257 的十个文件哈希恢复。通过 build.py --full 构建，随后运行 Tests/radio_ui.py 和 verify_pack.py 并传入产物根目录。不得将嵌入式测试视作正常玩家通关。夜班和课堂的后续复测见 TEST_REPORT.md。本轮复测走完档案馆、曹记和四轮爵士接拍，存于《无人赴约的演唱会》原带之后。接下来从分轨、控制台、研究所和码头继续实机检查。
 
 ## 6.0.0-dev.6 · 零号冷库
 

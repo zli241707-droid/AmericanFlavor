@@ -20,6 +20,5 @@ module.exports=({functions:F,live,fn,iff,at,cmd,set,say,J,txt})=>{
  F['step/14'].push('kill @e[tag=af_switch]')
  fn('panel',F['use/13'],set('#panel',25))
  fn('use/13','execute unless score #panel af matches 1.. run function af:panel')
- F['time/17_80'].push(say('轮到你了！踩地面的蓝、红、金三块彩砖，顺序跟刚才的灯一致。'))
- for(let i of [0,1])F['beat/'+i].push(say('接拍成功  '+(i+1)+' / 3'))
+ // Progress is displayed on the lamp panel itself.
 }

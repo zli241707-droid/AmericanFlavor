@@ -64,14 +64,22 @@ public final class Pocket {
   if(q==16){
    if(get(t,"cleared12")==0)return "M 地图 · 续班";
    if(s<6)return s==3?"《独立宣言》":s==4?"攻占巴士底狱":s==2?"黑板答辩":s==5?"回去找万学斌":"钟楼 · 万学斌";
-   if(get(t,"case54")==1)return get(t,"seal54")==0?"查试卷":get(t,"print54")==0?"查值班表":"核对借阅机";
-   if(get(t,"case54")==2)return "铜门内 · 复写件";
+   if(get(t,"case54")==1)return get(t,"seal54")==0?"西架 · 查试卷":get(t,"print54")==0?"东架 · 值班表":"借阅机 · 核对";
+   if(get(t,"case54")==2)return "铜门 · 复写件";
    return s==10?"爵士吧 · 阿桑":s==9?"六号桌 · 上菜":s==11?"曹子 · 看火候":"曹记 · 找曹子";
   }
   if(q==21&&get(t,"quay54")==3)return "学院 · 交信";
   if(q==23&&get(t,"fare54")==1)return "公寓站 · 接入";
   if(q==25&&get(t,"walk")==1)return "走向空椅子";
   return q>=0&&q<GOALS.length?GOALS[q]:"潮汐港";
+ }
+ static boolean archive(CompoundTag t){
+  return get(t,"q")==16&&get(t,"night")==0&&get(t,"sub")==6&&get(t,"case54")>=1&&get(t,"case54")<=2;
+ }
+ static boolean inStacks(CompoundTag t){
+  if(!archive(t))return false;
+  var p=mc().f_91074_;
+  return p!=null&&p.m_20185_()>=94&&p.m_20185_()<106&&p.m_20189_()>=-10&&p.m_20189_()<23;
  }
  static int[] target(CompoundTag t){
   int q=get(t,"q"),s=get(t,"sub");
@@ -107,6 +115,32 @@ public final class Pocket {
    if(p!=null){
     int px=x+(int)((p.m_20185_()+12.5)*w/30),pz=y+(int)((p.m_20189_()+13.5)*h/28);
     rect(g,px-2,pz-2,5,5,INK);rect(g,px-1,pz-1,3,3,SEA);
+   }
+   return;
+  }
+  if(inStacks(t)){
+   // Floor plan. Use the same aisle spacing and gate state as the physical archive.
+   int u=Math.max(1,h/34),ox=x+w/2-6*u,oy=y+u;
+   rect(g,ox,oy,12*u,32*u,0xff325365);
+   rect(g,ox+5*u,oy+2*u,2*u,29*u,0xff984e48);
+   for(int dz:new int[]{7,13,19})for(int sx:new int[]{1,7})
+    rect(g,ox+sx*u,oy+dz*u,4*u,u,0xffa88d68);
+   rect(g,ox+u,oy+5*u,10*u,u,0xff784e37);
+   if(get(t,"case54")==2)rect(g,ox+5*u,oy+5*u,2*u,u,SEA);
+   var player=mc().f_91074_;
+   int[] dest=target(t);
+   int px=ox+(int)((player.m_20185_()-94)*u),pz=oy+(int)((player.m_20189_()+10)*u);
+   rect(g,ox+(dest[0]-94)*u-1,oy+(dest[1]+10)*u-1,u+2,u+2,GOLD);
+   rect(g,px-1,pz-1,3,3,SEA);
+   if(w>=220){
+    label(g,"西 / 试卷",x+8,y+12,GRAY);
+    label(g,get(t,"seal54")==0?"未拓印":"5.07 纸上压痕",x+8,y+28,get(t,"seal54")==0?GRAY:SEA);
+    label(g,"东 / 值班表",x+w-84,y+12,GRAY);
+    label(g,get(t,"print54")==0?"未翻阅":"5.08 机器补印",x+w-84,y+28,get(t,"print54")==0?GRAY:SEA);
+    label(g,"绿点  你",x+8,y+h-20,SEA);
+    label(g,"金色  目标",x+w-84,y+h-20,GOLD);
+   }else{
+    label(g,"西",x+3,y+h/2-4,GRAY);label(g,"东",x+w-13,y+h/2-4,GRAY);
    }
    return;
   }
@@ -183,7 +217,7 @@ public final class Pocket {
   static boolean allowed(CompoundTag t){
    if(t==null||get(t,"finished")!=0||get(t,"cinema")!=0||get(t,"exam")>0&&!trial(t))return false;
    if(get(t,"night")!=0)return get(t,"night")==12;
-   if(get(t,"q")==16)return get(t,"cleared12")==1 && (get(t,"sub")<=1||trial(t)||get(t,"sub")==5);
+   if(get(t,"q")==16)return get(t,"cleared12")==1 && (get(t,"sub")<=1||trial(t)||get(t,"sub")>=5&&get(t,"sub")<=10);
    int q=get(t,"q");
    return q>=1&&q<=4||q==6||q==7||q==11||q==12||q==13||q==14||q==18||q==19||q==22||q==26||q==27;
   }
@@ -208,7 +242,8 @@ public final class Pocket {
     int dx=goal.x-v.x,dz=goal.z-v.z;
     boolean atSwitches=get(t,"q")==13;
     boolean inFront=goal.z==8 ? dx==-2&&dz==0 : dx==0&&dz==-2;
-    if(attempt>0 ? dx==0&&dz==0 : room==12 ? inFront : atSwitches ? dx==0 && (dz==-3||dz==-4) : dx*dx+dz*dz<=5 && (Math.abs(dx)<2||height(v.x+Integer.signum(dx),65,v.z)==0)
+    boolean archiveStop=goal.x==96 ? dx==-2&&dz==0 : goal.x==103 ? dx==2&&dz==0 : dx==0&&dz==-2;
+    if(attempt>0 ? dx==0&&dz==0 : archive(t) ? archiveStop : room==12 ? inFront : atSwitches ? dx==0 && (dz==-3||dz==-4) : dx*dx+dz*dz<=5 && (Math.abs(dx)<2||height(v.x+Integer.signum(dx),65,v.z)==0)
         && (Math.abs(dz)<2||height(v.x,65,v.z+Integer.signum(dz))==0)){
      while(prev.get(v)!=null){route.addFirst(v);v=prev.get(v);}
      scene=get(t,"q");stall=0;Stage.notice("沿路步行 · 按方向键或 G 停下");return;
@@ -226,7 +261,7 @@ public final class Pocket {
    if(p==null||!allowed(t)||room!=get(t,"night")||scene!=get(t,"q")||mc().f_91080_!=null||!mc().m_91302_()||
       in.f_108566_!=0||in.f_108567_!=0||in.f_108572_||in.f_108573_||++stall>30){stop();return;}
    if(attempt!=(trial(t)?get(t,"sub"):0)){stop();return;}
-   if(room==12){int[] dst=target(t);if(dst[0]!=goal.x||dst[1]!=goal.z){stop();return;}}
+   if(room==12||scene==16&&attempt==0){int[] dst=target(t);if(dst[0]!=goal.x||dst[1]!=goal.z){stop();return;}}
    double x=p.m_20185_(),z=p.m_20189_();
    while(!route.isEmpty()&&Math.hypot(route.peek().x+.5-x,route.peek().z+.5-z)<.24){
     route.removeFirst();stall=0;
@@ -290,6 +325,11 @@ public final class Pocket {
    if(get(t,"cinema")!=0&&get(t,"free")==0){
     int b=Math.max(9,h/13);rect(g,0,0,w,b,0xff03070b);rect(g,0,h-b,w,b,0xff03070b);
     label(g,"AF   /   "+t.m_128461_("shot"),9,Math.max(1,b/2-4),GRAY);
+   }else if(get(t,"night")==0&&get(t,"q")==16&&get(t,"sub")==11){
+    int left=get(t,"oven"),x=w-128;
+    rect(g,x,6,122,37,0xeb0b1824);
+    label(g,left>190?"等白烟 · 还没熟":"右键曹子 · 现在出炉",x+6,12,left>190?GRAY:SEA);
+    rect(g,x+6,28,110,5,0xff374755);rect(g,x+6,28,Math.min(110,Math.max(0,left*110/240)),5,left<50?PINK:GOLD);
    }else if(get(t,"night")==0&&get(t,"q")==16&&get(t,"exam")>0){
     int x=w-136;
     rect(g,x,6,130,48,0xeb0b1824);
@@ -301,7 +341,7 @@ public final class Pocket {
     int x=w-98;rect(g,x,6,92,69,0xcb0b1824);atlas(g,x+3,9,86,t);
     label(g,cut(goal(t),87),x+3,54,GOLD);
     var p=mc().f_91074_;int[] a=target(t);int d=(int)Math.round(Math.hypot(p.m_20185_()-a[0]-.5,p.m_20189_()-a[1]-.5));
-    label(g,get(t,"q")==15?"打开手机":get(t,"q")==5?"环港线 · 乘车中":get(t,"finished")==1?"M 手机   N 地图":d+" m  "+(Guide.scene>=0?"G 停下":Guide.allowed(t)?"G 带路":d>40?"手机叫车":"步行"),x+3,65,WHITE);
+    label(g,get(t,"q")==15?"打开手机":get(t,"q")==5?"环港线 · 乘车中":get(t,"finished")==1?"M 手机   N 地图":archive(t)&&!inStacks(t)&&Guide.scene<0?"M 叫车 · G 走":d+" m  "+(Guide.scene>=0?"G 停下":Guide.allowed(t)?"G 带路":d>40?"手机叫车":"步行"),x+3,65,WHITE);
    }
   }
  }
@@ -321,11 +361,16 @@ public final class Pocket {
     label(g,get(t,"receipt60")==1?"19:27 取餐，提前一分钟寄存。":"橙色 · 保温柜      金色 · 当前目标",x,y+w/2+10,GOLD);
     return;
    }
+   if(inStacks(t)){
+    label(g,"北 ↑   东岸档案馆  /  "+goal(t),x,y-19,WHITE);
+    label(g,get(t,"case54")==2?"铜门已开，沿红毯向北走。":"先查两侧原件，再回南侧借阅机。",x,y+w/2+10,GOLD);
+    return;
+   }
    if(trial(t)){label(g,goal(t)+" · 返回后按 G 选年份",x,y-19,GOLD);return;}
    label(g,"北 ↑     潮汐港   /   "+goal(t),x,y-19,WHITE);
    label(g,"绿点 你     金色 目标     点击打开叫车",x,y+w/2+10,SEA);
   }
-  @Override public boolean m_6375_(double x,double y,int b){if(trial(state()))m_7379_();else mc().m_91152_(new Phone(3));return true;}
+  @Override public boolean m_6375_(double x,double y,int b){if(trial(state())||inStacks(state()))m_7379_();else mc().m_91152_(new Phone(3));return true;}
  }
  static final class Desk extends Screen {
   int tab=0,file=-1,offX,offY,dx,dy,x,y;
@@ -474,10 +519,18 @@ public final class Pocket {
       text(10,128,get(t,"receipt60")==1?"19:27 取餐，提前一分钟存":"橙色标记是保温柜",WHITE);
       pair(6,"回入口",410,"全队回城",411);break;
      }
-     if(q==16&&n==0&&get(t,"cleared12")==0)row(6,"返回夜班超市",712);
+     if(q==16&&n==0&&get(t,"cleared12")==0){row(4,"返回夜班超市",712);row(5,"回到安全点",2);break;}
      pair(4,"机场",7,"公寓",8);pair(5,"档案馆",800,"合奏厅",801);pair(6,"货场",802,"地铁",803);}
     case 4->{text(10,40,"约定倒计时 "+(get(t,"clock")/20)+" 秒",WHITE);row(1,"日程详情",102);pair(2,"马上到",110,"在路上",111);pair(3,"刚出门",112,"快了",113);pair(4,"今天有事",114,"下次一定",115);row(5,"查看来电与邀请",900);}
-    case 5->{text(10,40,cut(goal(t),141),SEA);row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",-1);if(fin==1)row(6,"已解锁结局",601);}
+    case 5->{text(10,40,cut(goal(t),141),SEA);
+     if(archive(t)){
+      text(10,60,"东岸档案馆  /  代签记录",GOLD);
+      text(10,80,get(t,"seal54")==1?"5.07   原卷压痕":"西   原卷待查",WHITE);
+      text(10,96,get(t,"print54")==1?"5.08   系统补印":"东   排班待查",WHITE);
+      text(10,114,get(t,"case54")==2?"铜门已开，取回原件。":"N 查看馆内平面图",SEA);
+      row(5,"叫车去档案馆",800);row(6,"返回安全点",2);break;
+     }
+     row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",-1);if(fin==1)row(6,"已解锁结局",601);}
     case 6->{text(10,45,"关闭终端后拍摄当前画面",WHITE);text(10,61,"保存到 screenshots",GRAY);row(2,"拍照并尝试地标打卡",-103);row(3,"取景册 "+get(t,"album")+" / 5",741);}
     case 7->{
      int current=get(t,"cue");

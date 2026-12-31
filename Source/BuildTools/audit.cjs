@@ -38,6 +38,16 @@ module.exports=(get,F,ok)=>{
  }
  trace([1,11],inShop,stops)
  ok('夜班收银台、电池、三个供电点、卷闸门和三个保温柜的落脚点及正面视线检查通过。')
+ for(let y=65;y<=67;y++)assert.equal(get(103,y,0),'air','rota obstructed above lectern')
+ const archivePath=(x,z)=>x>=95&&x<=104&&z>=-9&&z<=22&&get(x,63,z)!=='air'&&[64,65].every(y=>/^(air|.*sign)/.test(get(x,y,z)))&&![[96,5],[103,0],[100,14],[100,-8]].some(([a,b])=>x===a&&z===b)
+ for(const [x,z,a,b] of [[98,5,96,5],[101,0,103,0],[100,16,100,14],[100,-6,100,-8]]){
+  assert(archivePath(x,z)&&archivePath((x+a)/2,(z+b)/2),'archive sight line '+x+','+z)
+  assert(F.props.some(c=>c.startsWith('summon interaction '+(a+.5)+' 64 '+(b+.5)+' ')),'missing archive interaction')
+ }
+ trace([100,21],archivePath,[[98,5],[101,0],[100,16]])
+ const openGate=(x,z)=>z===-5&&(x===99||x===100)||archivePath(x,z)
+ trace([100,16],openGate,[[100,-6]])
+ ok('档案馆两侧证据与借阅机可达。铜门开启后，复写件前可站立并有正面视线。')
  const choices=new Set()
  for(const c of F.pick){
    const m=c.match(/@s af_pick matches (\d+) /)

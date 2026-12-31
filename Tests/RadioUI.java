@@ -109,6 +109,38 @@ public class RadioUI {
             checkBounds(market.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
             check(market.buttons.stream().noneMatch(b->b.action()==7||b.action()==8),"taxi shown underground");
         }
+        CompoundTag.night=0; CompoundTag.cleared=0;
+        market.m_88315_(g,-1,-1,0);
+        checkBounds(market.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        check(market.buttons.stream().anyMatch(b->b.action()==712),"reenter market");
+        CompoundTag.cleared=1; CompoundTag.sub=6;
+        var stacks=new Pocket.Phone(5);
+        stacks.f_96543_=w; stacks.f_96544_=h;
+        var plan=new Pocket.BigMap(); plan.f_96543_=w; plan.f_96544_=h;
+        for(int[] a:new int[][]{{1,0,96,5},{1,1,103,0},{1,2,96,5},{1,3,100,14},{2,3,100,-8}}){
+            CompoundTag.file=a[0]; CompoundTag.seals=a[1];
+            stacks.m_88315_(g,-1,-1,0);
+            plan.m_88315_(g,-1,-1,0);
+            check(Pocket.inStacks(Pocket.state())&&Pocket.Guide.allowed(Pocket.state()),"archive map");
+            check(Arrays.equals(Pocket.target(Pocket.state()),new int[]{a[2],a[3]}),"wrong evidence target");
+            checkBounds(stacks.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        }
+        CompoundTag.file=3;
+        check(!Pocket.inStacks(Pocket.state())&&Pocket.target(Pocket.state())[0]==24,"back to Cao");
+        CompoundTag.file=CompoundTag.seals=0;
+        System.out.println("ARCHIVE UI PASS "+w+"x"+h);
+        var notes=List.of(new Stage.Option(41,"蓝"),new Stage.Option(42,"红"),new Stage.Option(43,"金"));
+        for(int verse=0;verse<4;verse++){
+            CompoundTag.verse=verse;
+            CompoundTag.hits=verse+1;
+            var play=open(new Stage.Card(60,17,0,"阿桑","照亮灯顺序接拍",notes,false),w,h);
+            check(GuiGraphics.lastBeat.equals((verse+1)+" / 4     "+(verse+1)+" 拍已接"),"lamp progress");
+            check(play.hit.size()==6,"lamp controls");
+            checkBounds(play.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+        }
+        CompoundTag.verse=CompoundTag.hits=0;
+        Stage.choices.clear();
+        System.out.println("JAM UI PASS "+w+"x"+h);
         CompoundTag.night=0; CompoundTag.exam=101;
         for(int step:new int[]{3,4}){
             CompoundTag.sub=step;

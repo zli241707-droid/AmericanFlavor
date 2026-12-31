@@ -103,12 +103,15 @@ when(16,65,title('AMERICAN FLAVOR','爱只在 300ms 后作数'),'kill @e[tag=af_
 use(16,say('阿桑  /  我练七年爵士就为泡妞。她去年结婚，我吹的进行曲。\n她问我以后还吹吗？我想了半天，说周四还得排练。\n你朋友也有个周四。来，替他接下半句。'),go(17),cmd('play'))
 use(17,cmd('play'))
 fn('play',set('#t',0),set('#code',0),say('看舞台上方的灯。等提示后按顺序踩三块彩砖，也可以按 T 选择。'))
-let jam=menu('夜班三重奏  /  按 T 接拍',[['蓝',41],['红',42],['金',43]])
+let jam=menu('照亮灯顺序接拍 · 右键阿桑重看',[['蓝',41],['红',42],['金',43]])
 ;[2,1,3].forEach((n,i)=>{
 when(17,10+i*24,title(['','蓝','红','金'][n],['','低灯','侧灯','顶灯'][n]),'setblock '+[0,39,42,45][n]+' 68 9 '+['','blue','red','yellow'][n]+'_stained_glass',sound('block.note_block.hat',1))
-choice(17,40+n,'scoreboard players operation #prev af = #code af','execute unless score #prev af matches '+i+' run function af:play',iff('#prev',i,iff('#t','80..',cmd('beat/'+i))))
+choice(17,40+n,'scoreboard players operation #prev af = #code af',
+ 'execute if score #t af matches 80.. unless score #prev af matches '+i+' run function af:jam/missed',
+ iff('#prev',i,iff('#t','80..',cmd('beat/'+i))))
 fn('beat/'+i,'scoreboard players add @s af_help 1',inc('#code'),sound('block.note_block.snare'),i==2?[say('阿桑  /  那年他天天在这儿等跨洋电话。拿我的夜班工牌去对街，记得说「冷链不解冻」。'),go(18)]:jam)
 })
+fn('jam/missed',sound('block.note_block.bass'),menu('错了一拍 · 前面算数，接着来',[['蓝',41],['红',42],['金',43]],'@a'))
 when(17,80,[39,42,45].map(x=>'setblock '+x+' 68 9 shroomlight'),jam.replace('@s','@a'))
 use(18,menu('夏  /  美国风味人研究所。深夜送货？口令。',[['趁热吃',45],['冷链不解冻',46],['我有学生证',47]]))
 for(let n of [45,47])choice(18,n,say('夏  /  你工牌拿反了。读读背面。','@s'))

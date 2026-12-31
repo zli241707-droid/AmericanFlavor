@@ -84,7 +84,7 @@ module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,di
  // Only our own map stack carries the GUI payload. It is not a command channel.
  write(data+'af/item_modifiers/pocket.json',{function:'minecraft:copy_nbt',source:{type:'minecraft:storage',source:'af:feed'},ops:[{source:'ui',target:'AF55',op:'replace'}]})
  const pack=(k,target,objective)=>'execute store result storage af:feed ui.'+k+' int 1 run scoreboard players get '+target+' '+objective
- const common='q sub night exam race phase finished ready radio54 clock slot trust patience case54 seal54 print54 quay54 fare54 walk album speech frame cinema flat54 act12 cleared12 codeA codeB codeC receipt60'.split(' ')
+ const common='q sub night exam race phase finished ready radio54 clock slot trust patience case54 seal54 print54 quay54 fare54 walk album speech frame cinema flat54 act12 cleared12 codeA codeB codeC receipt60 verse60 note60 code oven'.split(' ')
  const local='cue left length cash debt paid credit loan inflation delay fish earn spent last older oldest'.split(' ')
  fn('pocket/private','data modify storage af:feed ui.quiet set value 0','execute if entity @s[tag=af_quiet] run data modify storage af:feed ui.quiet set value 1','data modify storage af:feed ui.free set value 0','execute if entity @s[tag=af_freecam] run data modify storage af:feed ui.free set value 1',local.map(k=>pack(k,'@s','af_'+k)),
   'execute if data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.8 af:pocket','execute if data entity @s Inventory[{Slot:0b,id:"minecraft:carrot_on_a_stick",tag:{CustomModelData:327}}] unless data entity @s Inventory[{Slot:8b,id:"minecraft:filled_map",tag:{map:327}}] run item modify entity @s hotbar.0 af:pocket')

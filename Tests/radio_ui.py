@@ -17,8 +17,9 @@ STUBS = {
         public void m_7379_(){}
     }''',
     'client.gui.GuiGraphics': '''class GuiGraphics {
+        public static String lastBeat="";
         public void m_280509_(int x,int y,int r,int b,int color){}
-        public int m_280056_(Font font,String text,int x,int y,int color,boolean shadow){return 0;}
+        public int m_280056_(Font font,String text,int x,int y,int color,boolean shadow){if(text.endsWith("拍已接"))lastBeat=text;return 0;}
     }''',
     'client.gui.Font': '''class Font {
         public String m_92834_(String s,int w){return s;}
@@ -35,16 +36,16 @@ STUBS = {
         public static java.util.List<String> sent=new java.util.ArrayList<>();
         public void m_246623_(String s){sent.add(s);}
     }''',
-    'client.player.LocalPlayer': 'class LocalPlayer {public double m_20185_(){return 1.5;} public double m_20189_(){return 11.5;} public Inventory m_150109_(){return new Inventory();}}',
+    'client.player.LocalPlayer': 'class LocalPlayer {public double m_20185_(){return CompoundTag.file>0?100.5:1.5;} public double m_20189_(){return 11.5;} public Inventory m_150109_(){return new Inventory();}}',
     'world.entity.player.Inventory': 'class Inventory {public ItemStack m_8020_(int i){return new ItemStack();}}',
     'world.level.BlockGetter': 'interface BlockGetter {}',
     'client.multiplayer.ClientLevel': 'class ClientLevel implements BlockGetter {}',
     'world.item.ItemStack': 'class ItemStack {public CompoundTag m_41783_(){return new CompoundTag();}}',
     'nbt.CompoundTag': '''class CompoundTag {
-        public static int night,q,finished,act,bits,sub,exam;
+        public static int night,q,finished,act,bits,sub,exam,file,seals,verse,hits,cleared=1;
         public boolean m_128441_(String k){return true;}
         public CompoundTag m_128469_(String k){return this;}
-        public int m_128451_(String k){if(k.equals("sub"))return sub;if(k.equals("exam"))return exam;if(k.equals("cleared12"))return 1;if(k.equals("act12"))return act;if(k.matches("code[ABC]"))return (bits>>(k.charAt(4)-65))&1;return k.equals("night")?night:k.equals("q")?q:k.equals("finished")?finished:0;}
+        public int m_128451_(String k){if(k.equals("verse60"))return verse;if(k.equals("code")||k.equals("note60"))return hits;if(k.equals("sub"))return sub;if(k.equals("exam"))return exam;if(k.equals("cleared12"))return cleared;if(k.equals("case54"))return file;if(k.equals("seal54"))return seals&1;if(k.equals("print54"))return seals>>1;if(k.equals("act12"))return act;if(k.matches("code[ABC]"))return (bits>>(k.charAt(4)-65))&1;return k.equals("night")?night:k.equals("q")?q:k.equals("finished")?finished:0;}
     }''',
 }
 IMPORTS = ''.join('import net.minecraft.'+name+';\n' for name in STUBS)

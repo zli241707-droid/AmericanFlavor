@@ -295,12 +295,20 @@ public final class Stage {
    if(c==null){middle(g,"尚无记录 · Esc 返回",f_96543_/2,h/2,WHITE);return;}
    var lines=wrap(c.text,w-55);
    int head=28+Math.min(5,Math.max(2,lines.size()))*10,limit=Math.min(7,Math.max(2,(h-head-46)/19)),rows=history?0:Math.min(limit,c.actions.size());
+   boolean lamp=!history&&c.q==17&&c.room==0&&c.actions.size()==3&&c.actions.get(0).id==41;
+   if(lamp)head+=13;
    boolean grid=radio(c)&&w>=270&&h>=head+6*19+35;
    if(grid){rows=6;limit=12;}
    int y=h-head-rows*19-35;
    rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
    label(g,history?"回看   /   "+c.who:c.who,x+44,y+8,tint(c));
-   if(!history&&get(state(),"q")==16&&get(state(),"exam")>0)
+   if(lamp){
+    int verse=Math.max(0,Math.min(3,get(state(),"verse60")));
+    int count=new int[]{3,4,4,5}[verse],done=Math.min(count,get(state(),verse==0?"code":"note60"));
+    int span=(w-56)/count;
+    for(int i=0;i<count;i++)rect(g,x+44+i*span,y+head-12,span-3,4,i<done?SEA:i==done?GOLD:0xff34485a);
+    label(g,(verse+1)+" / 4     "+done+" 拍已接",x+w-107,y+8,GOLD);
+   }else if(!history&&get(state(),"q")==16&&get(state(),"exam")>0)
     label(g,timeLeft(state()),x+w-50,y+8,get(state(),"exam")<=100?PINK:GOLD);
    else label(g,""+(list().size()-index)+" / "+list().size(),x+w-50,y+8,GRAY);
    for(int i=0;i<Math.min(5,lines.size());i++)label(g,lines.get(i),x+44,y+20+i*10,WHITE);

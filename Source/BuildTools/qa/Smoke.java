@@ -208,15 +208,27 @@ public class Smoke extends Parse {
   if(score("#case54")!=1)throw new AssertionError("archive entry");
   click(a,"e54sort");pick(a,811);
   if(score("#case54")!=1)throw new AssertionError("archive skip");
-  click(a,"e54pen");click(b,"e54rota");click(a,"e54sort");pick(a,811);
+  click(a,"e54pen");click(a,"e54sort");pick(a,811);
+  if(score("#case54")!=1)throw new AssertionError("single evidence opened gate");
+  click(b,"e54rota");click(a,"e54sort");pick(a,810);
+  if(score("#case54")!=1)throw new AssertionError("wrong document");
+  click(a,"e54sort");pick(a,811);
   click(a,"e54copy");pick(a,solo?812:813);
-  if(score("#case54")!=3)throw new AssertionError("archive");
+  if(score("#case54")!=3||score("#forgery54")!=(solo?812:813))throw new AssertionError("archive");
+  int archived=score("#history");pick(a,solo?813:812);
+  if(score("#history")!=archived||score("#forgery54")!=(solo?812:813))throw new AssertionError("archive changed twice");
+  System.out.println("Archive evidence and sealed choice PASS");
   int beforeShift=personal("PlayerA","cash");
   click(a,"cook");pick(a,140);pick(a,143);tick(55);click(a,"cook");click(a,"table");if(personal("PlayerA","cash")!=beforeShift+100)throw new AssertionError("shift "+score("#sub"));
   if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
   if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
   click(a,"club");tick(140);
-  if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{pick(a,42);pick(a,41);pick(a,43);}
+  if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{
+   pick(a,42);pick(a,43);
+   if(score("#code")!=1||score("#t")<80)throw new AssertionError("jam lost correct beat");
+   move(b,42.5,13.5);tick(2);pick(b,41);pick(a,43);
+   System.out.println("Jam recovery without replay PASS");
+  }
   for(int[] response:new int[][]{{3,2,1,3},{2,1,3,2},{3,2,1,2,3}}){
    tick(220);check(17);
    for(int note:response)pick(a,40+note);

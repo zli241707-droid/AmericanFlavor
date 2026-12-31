@@ -43,7 +43,7 @@ module.exports=({F,fn,cmd,live,at,iff,set,inc,menu,sound,title,J,txt})=>{
    F['option/'+(40+k)].push(iff('#verseOld60',v,iff('#t',open+'..',cmd(id))))
    fn(id,'scoreboard players operation #before60 af = #note60 af',answer.map((wanted,j)=>{
     const next=wanted!==k?[sound('block.note_block.bass'),panel('这一拍该踩'+colors[wanted]+' · 前面算数，接着来')]:
-      [sound('block.note_block.pling'),inc('#note60'),j+1===answer.length?cmd(v===3?'jam/finish':'jam/start'+(v+1)):panel(label+'   '+(j+1)+' / '+answer.length)]
+      [sound('block.note_block.pling'),inc('#note60'),j+1===answer.length?cmd(v===3?'jam/finish':'jam/start'+(v+1)):panel(label)]
     return next.map(x=>iff('#before60',j,x))
    }))
   }

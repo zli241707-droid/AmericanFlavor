@@ -51,7 +51,7 @@ module.exports=({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,t
  action(209,'',say('最早一笔   陈嘉乐转入 300   备注「先把房租交了」','@s'),...[2,1,0].map(i=>'execute if data storage af:phone bills['+i+'] run tellraw @s '+J(['',txt('→ 陈嘉乐   '),{storage:'af:phone',nbt:'bills['+i+']',color:'green'}])))
  F.init.push(set('#oven',0),set('#mistakes',0))
  fn('tap/143',set('#sub',11),set('#oven',240),'setblock 28 64 40 smoker[facing=west,lit=true]',sound('block.furnace.fire_crackle'),line('曹子','冒白烟就出炉。别等它发黑。'))
- F['nav/16'].push(iff('#sub',11,hud('看烤炉 · 冒烟后右键曹子出炉')))
+ // The oven gauge replaces this actionbar so the player can face the counter.
  F.counter.push(iff('#sub',11,cmd('lift')))
  fn('lift',iff('#oven','191..',say('还没熟。等白烟。','@s')),iff('#oven','1..190',cmd('plate')))
  fn('plate',set('#oven',0),set('#sub',9),'setblock 28 64 40 smoker[facing=west]',line('曹子','端到六号桌。别偷吃。'))

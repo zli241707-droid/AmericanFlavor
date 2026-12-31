@@ -23,7 +23,7 @@ exports.build=(s,f,sign)=>{
   if(h>=4)pave(x,-8,x,16,'ochre_froglight',71)
  }
  for(const z of [-6,0,6,12]){for(const x of [94,105])f(x,65,z,x,69,z+2,'orange_stained_glass')
-  for(const x of [96,103]){post(x,z,69,'stripped_spruce_log');s(x,70,z,'sea_lantern')}
+  for(const x of [96,103]){post(x,z,69,'stripped_spruce_log',x===103&&z===0?68:64);s(x,70,z,'sea_lantern')}
  }
  for(const z of [-3,3,9])for(const x of [95,101])f(x,64,z,x+3,67,z,'bookshelf')
  f(98,64,18,101,68,18,'air');f(97,69,18,102,69,18,'ochre_froglight')
@@ -111,19 +111,30 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  const unlock='fill 99 64 -5 100 66 -5 air'
  F.init.push('fill 99 64 -5 100 66 -5 waxed_copper_block')
  for(const n of [132,133,134])F['tap/'+n].push(set('#case54',1),iff('#clock','1..',inc('#clock',1800)),say('万学斌  等等。我的卷子也是你签的。去东岸档案馆查查。'))
- fn('east/casehint',file(1,bar('手机 → 档案馆 · 查两侧的笔迹和排班，再核对借阅机')),file(2,bar('档案馆深处 · 进入铜门取复写件')))
+ // No restaurant marker while the archive is still unresolved. The client tracks each room.
+ F['nav/16']=F['nav/16'].map(c=>/#sub af matches 6(\.\.8)? /.test(c)?file(3,c):c)
+ const glow=(x,z)=>'execute positioned '+(x+.5)+' 65.55 '+(z+.5)+' run particle minecraft:end_rod ~ ~ ~ 0.06 0.05 0.06 0 1 force @a[distance=4..48]'
+ // Restore visibility in already-generated 6.0 test worlds as well.
+ F.load.push('execute if block 103 64 0 lectern run fill 103 65 0 103 67 0 air replace stripped_spruce_log')
+ fn('east/casehint',file(1,iff('#seal54',0,glow(96,5))),
+  file(1,iff('#seal54',1,iff('#print54',0,glow(103,0)))),
+  file(1,iff('#seal54',1,iff('#print54',1,glow(100,14)))),file(2,glow(100,-8)))
+ const archiveLight=(x,z,block)=>'setblock '+x+' 63 '+z+' '+block
+ F.init.push(archiveLight(97,5,'birch_planks'),archiveLight(102,0,'birch_planks'),archiveLight(99,-5,'red_wool'),archiveLight(100,-5,'red_wool'))
  F['nav/16'].push(sub(6,cmd('east/casehint')))
  F.current.push(sub(6,cmd('east/casehint')))
  F.shift=F.shift.map(c=>file(3,c))
  F.shift.unshift(file('1..2',note('曹子  先把试卷的事弄清楚。你的班我给你留着。')))
- node('pen',96,5,'试卷 · 看透光处','cartography_table',file(0,note('本学期卷宗尚未入库。')),file('1..',call('penread',set('#seal54',1),note('原卷下的压痕只有四个字。五月七日。签到表却印着五月八日。'))))
- node('rota',103,0,'值班表 · 翻页','lectern',file('1..',call('rotaread',set('#print54',1),note('七号晚陈嘉乐归还复写纸。八号早系统批量打印昨天的名字。'))),file(0,note('只对参加过课堂答辩的同学开放。')))
+ node('pen',96,5,'试卷 · 看透光处','cartography_table',file(0,note('本学期卷宗尚未入库。')),file('1..',call('penread',set('#seal54',1),archiveLight(97,5,'ochre_froglight'),sound('item.book.page_turn'),note('原卷下的压痕只有四个字。五月七日。签到表却印着五月八日。'))))
+ node('rota',103,0,'值班表 · 翻页','lectern',file('1..',call('rotaread',set('#print54',1),archiveLight(102,0,'ochre_froglight'),sound('item.book.page_turn'),note('七号晚陈嘉乐归还复写纸。八号早系统批量打印昨天的名字。'))),file(0,note('只对参加过课堂答辩的同学开放。')))
  const evidence=test('case54',1)+' '+test('seal54',1)+' '+test('print54',1)
- node('sort',100,14,'借阅机 · 哪份是假件','lodestone',file(0,note('先去钟楼上历史课。')),file(1,iff('#seal54',0,note('左边书架后查试卷。'))),file(1,iff('#print54',0,note('右侧最里面查值班表。'))),check(evidence,menu('哪份证据是机器补的？',[['七号原卷',810],['八号签到表',811]])),file(2,note('铜门开了。沿红毯进去。')),file(3,note('借阅人签名栏里，你和万学斌一人写了一半。')))
- move(810,evidence+' '+close(100,14),sound('block.note_block.bass'),note('压痕不能批量打印。'))
- move(811,evidence+' '+close(100,14),set('#case54',2),unlock,sound('block.piston.extend'),say('铜门打开了。那人连复写纸都还了，唯独没还学生证。'))
+ node('sort',100,14,'借阅机 · 哪份是假件','lodestone',file(0,note('先去钟楼上历史课。')),file(1,iff('#seal54',0,note('左边书架后查试卷。'))),file(1,iff('#seal54',1,iff('#print54',0,note('右侧最里面查值班表。')))),check(evidence,menu('5 月 7 日还纸，次日补印。哪份是机器补的？',[['七号原卷',810],['八号签到表',811]])),file(2,note('铜门开了。沿红毯进去。')),file(3,note('借阅人签名栏里，你和万学斌一人写了一半。')))
+ move(810,evidence+' '+close(100,14),sound('block.note_block.bass'),note('压痕不能批量打印。再查一次借阅机。'))
+ move(811,evidence+' '+close(100,14),set('#case54',2),unlock,archiveLight(99,-5,'sea_lantern'),archiveLight(100,-5,'sea_lantern'),sound('block.piston.extend'),say('铜门打开了。那人连复写纸都还了，唯独没还学生证。'))
  node('copy',100,-8,'原始签名 · 存档','bookshelf',file(2,menu('万学斌  我笑你的那五秒，广播也录了。',[['留原件，一起作证',812],['剪掉笑声，给他留面子',813]])),file(3,note('归档完成。')))
- for(const id of [812,813])move(id,test('case54',2)+' '+close(100,-8),set('#case54',3),set('#forgery54',id),id===812?set('#wan',1):inc('#trust'),inc('#history'),say(id===812?'万学斌  下次我先举手。答错了你也笑我一次。':'万学斌  你倒挺会给人留面子。给自己也留点。'),say('下一站 · 机场站对面的曹记。'))
+ for(const id of [812,813])move(id,test('case54',2)+' '+close(100,-8),set('#case54',3),set('#forgery54',id),
+  'data modify storage af:phone history prepend value '+J(id===812?'万学斌  我留了那段笑声。毕业那天咱俩一起听。':'万学斌  那五秒你剪了。下次你答不上来，换我举手。'),
+  'data remove storage af:phone history[24]',id===812?set('#wan',1):inc('#trust'),inc('#history'),say(id===812?'万学斌  下次我先举手。答错了你也笑我一次。':'万学斌  你倒挺会给人留面子。给自己也留点。'),say('下一站 · 机场站对面的曹记。'))
  // Collect the missing order by steering a freight trolley above physical containers.
  const dock=(v,c)=>iff('#quay54',v,c)
  
