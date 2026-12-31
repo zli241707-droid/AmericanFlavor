@@ -1,5 +1,6 @@
 // Compile story output into individual UI packets. Only numeric af_pick actions can be emitted.
-module.exports=({F,fn,cmd,iff,set,inc,J})=>{
+const annotate=require("./speakers.cjs")
+module.exports=({F,dialogue,fn,cmd,iff,set,inc,J})=>{
  const storage='storage af:feed '
  const slots=Array.from({length:8},(_,i)=>i+1)
  const own=(i,c)=>'execute if score @s af_box matches '+i+' run '+c
@@ -18,7 +19,7 @@ module.exports=({F,fn,cmd,iff,set,inc,J})=>{
   slots.flatMap(i=>[own(i,'data modify '+storage+'box'+i+' prepend from '+storage+'packet'),own(i,'data remove '+storage+'box'+i+'[24]')]),set('#sync55',5))
  let serial=0
  const cache=new Map()
- function emit(who,json,voice=false){
+ function emit(who,json,voice=""){
   const key=J([json,voice])
   if(!cache.has(key)){
    const steps=[],packet={body:'',buttons:[],voice:voice?1:0}
@@ -43,6 +44,7 @@ module.exports=({F,fn,cmd,iff,set,inc,J})=>{
    add(json)
    packet.body=packet.body.replace(/\r?\n/g,'↵').trim().replaceAll('按 T 点击','点击').replaceAll('按 T 选择','选择').replaceAll('按 T','在对话面板').replaceAll('聊天按钮','界面按钮').replaceAll('聊天框','对话面板')
    if(!packet.body&&!packet.buttons.length)return 'scoreboard players add #serial56 af 0'
+   annotate(packet,voice)
    const n='panel/item'+(++serial)
    fn(n,write('packet',packet),steps,cmd('panel/push'))
    cache.set(key,n)
@@ -57,8 +59,8 @@ module.exports=({F,fn,cmd,iff,set,inc,J})=>{
    return m[1]+emit(m[2],JSON.parse(m[3]))
   })
   if(key.startsWith('talk/')){
-   const source=F[key].find(c=>c.startsWith('data modify storage af:phone history prepend value '))
-   if(source)F[key].push(emit('@a',JSON.parse(source.split(' prepend value ')[1]),true))
+   const source=dialogue.get(key)
+   if(source)F[key].push(emit('@a',source.body,source.who))
   }
  }
  // A scene change is also an invalidation boundary for old buttons.

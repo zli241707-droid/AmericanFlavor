@@ -33,6 +33,66 @@ public class RadioUI {
         dialog.m_88315_(g,-1,-1,0);
         return dialog;
     }
+    static void headings(int w,int h) {
+        // Missing speaker and label simulate an old world sending an unclassified packet.
+        String[][] cases={
+            {"陈晓生","","","看最后一盏灯。","陈晓生"},
+            {"刘长根","","","拿通知书来。","刘长根"},
+            {"陈嘉乐","","七年前","没事，我等你。","陈嘉乐 · 七年前"},
+            {"","旁白","","刘长根在门口等你。","旁白"},
+            {"","","","门外没有人。","旁白"},
+            {"","配电箱","","先开哪一路？","配电箱"},
+            {"","","","先去哪？","选择"}
+        };
+        var canvas=new GuiGraphics();
+        canvas.drawn=new ArrayList<>();
+        for(String[] row:cases){
+            Stage.reset();
+            Stage.boundary(17,0);
+            var packet=new CompoundTag();
+            packet.numbers.put("scene",17);
+            packet.numbers.put("id",2);
+            if(!row[0].isEmpty()){
+                packet.strings.put("speaker",row[0]);
+                packet.numbers.put("voice",1);
+            }
+            if(!row[1].isEmpty())packet.strings.put("label",row[1]);
+            if(!row[2].isEmpty())packet.strings.put("context",row[2]);
+            packet.strings.put("body",row[3]);
+            boolean menu=row[3].endsWith("？");
+            if(menu){
+                var choice=new CompoundTag();
+                choice.numbers.put("id",30);
+                choice.strings.put("name","厨房");
+                packet.buttons.add(choice);
+                Stage.receive(new Stage.Card(1,17,0,"曹子","明天来不来？",List.of(),true));
+                Stage.playNext();
+            }
+            Stage.receive(Stage.decode(packet));
+            canvas.drawn.clear();
+            if(menu){
+                var dialog=new Stage.Dialog(false);
+                dialog.f_96543_=w;dialog.f_96544_=h;
+                dialog.m_88315_(canvas,-1,-1,0);
+                check(dialog.hit.stream().anyMatch(b->b.id()==30),"lost choice");
+                check(!canvas.drawn.contains("明天来不来？"),"preceding question leaked into menu");
+            }else{
+                Stage.playNext();
+                Stage.finish=true;
+                Stage.caption(canvas,w,h);
+            }
+            check(Collections.frequency(canvas.drawn,row[4])==1 && Collections.frequency(canvas.drawn,row[3])==1,
+                  "wrong heading or body "+row[4]+" "+canvas.drawn);
+            canvas.drawn.clear();
+            var history=new Stage.Dialog(true);
+            history.f_96543_=w;history.f_96544_=h;
+            history.m_88315_(canvas,-1,-1,0);
+            check(canvas.drawn.stream().anyMatch(s->s.startsWith("回看")&&s.endsWith(row[4])) && canvas.drawn.contains(row[3]),
+                  "wrong history "+canvas.drawn);
+        }
+        Stage.reset();
+        System.out.println("DIALOG HEADINGS PASS "+w+"x"+h);
+    }
     static void run(Stage.Card card, int w, int h) {
         Pocket.Phone phone = new Pocket.Phone(0);
         phone.f_96543_=w;
@@ -133,7 +193,7 @@ public class RadioUI {
         for(int verse=0;verse<4;verse++){
             CompoundTag.verse=verse;
             CompoundTag.hits=verse+1;
-            var play=open(new Stage.Card(60,17,0,"阿桑","照亮灯顺序接拍",notes,false),w,h);
+            var play=open(new Stage.Card(60,17,0,"陈晓生","照亮灯顺序接拍",notes,false),w,h);
             check(GuiGraphics.lastBeat.equals((verse+1)+" / 4     "+(verse+1)+" 拍已接"),"lamp progress");
             check(play.hit.size()==6,"lamp controls");
             checkBounds(play.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
@@ -191,9 +251,10 @@ public class RadioUI {
             if(i<10) check(title.startsWith(Pocket.Phone.tracks[i+1]+"  "),"title "+title);
             options.add(new Stage.Option(id,title));
         }
-        var card=new Stage.Card(1,Stage.scene,Stage.room,"潮汐港",args[0],options,false);
-        run(card,320,240);
-        run(card,427,240);
-        run(card,640,360);
+        var card=new Stage.Card(1,Stage.scene,Stage.room,"潮汐电台",args[0],options,false);
+        for(int[] size:new int[][]{{320,240},{427,240},{640,360}}){
+            headings(size[0],size[1]);
+            run(card,size[0],size[1]);
+        }
     }
 }

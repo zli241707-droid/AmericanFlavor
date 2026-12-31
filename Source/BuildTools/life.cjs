@@ -17,7 +17,7 @@ module.exports=({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,t
  F.shift=[iff('#slot',1,iff('#clock','1..',cmd('ontime'))),iff('#slot',1,set('#clock',0)),iff('#slot',1,set('#slot',0)),...F.shift.slice(2)]
  F['click/club']=F['click/club']||[]
  F.miss.push(inc('#broken'),set('#slot',0))
- const contacts=['曹子','阿桑','小周','万学斌']
+ const contacts=['曹子','陈晓生','小周','万学斌']
  for(let n=110;n<=115;n++){
   const replies=n>=114?['谢谢你提前说。我把你那份退了。','那我把排练室让给下一组。','收到。我找人来换班。','行，笔记我放在前台。']:['行。信你这一次。','我去把谱架搬出来。','行，冰给你留着。','那我先不锁门。']
   F['tap/'+n]=[...contacts.map((c,i)=>iff('#slot',i+1,line(c,replies[i]))),...(n>=114?[set('#clock',0),set('#cancel',1)]:[set('#promise',n)])]
@@ -39,7 +39,7 @@ module.exports=({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,t
  F['option/52'].push(cmd('book/3'))
  fn('tap/102',iff('#slot',0,say('没有待办预约。','@s')),...appointments.map(([s],i)=>iff('#slot',i+1,'tellraw @s '+J(['',txt(s+'  ·  剩余 '),score('seconds'),txt(' 秒')]))),iff('#clock','1..',menu('回复邀请',[['马上到',110],['在路上了',111],['刚出门',112],['快了',113],['今天有事',114],['下次一定',115]])),'tellraw @s '+J(['',txt('准点 '),score('met'),txt('   失约 '),score('broken'),txt('   历史 '),score('history'),txt('   面子 '),score('ego')]))
  F.ontime.push(inc('#met'))
- fn('miss',inc('#late'),inc('#broken'),'scoreboard players remove #credit af 2',iff('#slot',1,cmd('cold')),iff('#slot',2,line('阿桑','鼓手已经走了。你自己打拍。')),iff('#slot',3,line('小周','我替你垫了冰钱。')),iff('#slot',4,line('万学斌','你又没来。这回我没替你签到。')),iff('#slot',4,set('#wan',-1)),iff('#promise','110..113','scoreboard players remove #trust af 1'),set('#slot',0))
+ fn('miss',inc('#late'),inc('#broken'),'scoreboard players remove #credit af 2',iff('#slot',1,cmd('cold')),iff('#slot',2,line('陈晓生','鼓手已经走了。你自己打拍。')),iff('#slot',3,line('小周','我替你垫了冰钱。')),iff('#slot',4,line('万学斌','你又没来。这回我没替你签到。')),iff('#slot',4,set('#wan',-1)),iff('#promise','110..113','scoreboard players remove #trust af 1'),set('#slot',0))
  fn('cold',line('曹子','生蚝凉了。五副碗筷就够了。'),unlock('five','五副碗筷'),'kill @e[tag=dish4]')
  F.hud.push(iff('#clock','1..200','execute if score #speech af matches 0 run title @a actionbar '+J(['',txt('赴约倒计时  ','red'),score('seconds'),txt(' s   ·   手机可取消')])))
  // Service requires finishing a dish in the oven. Wait for steam, deliver before it goes cold.
@@ -59,7 +59,7 @@ module.exports=({F,live,fn,action,cmd,set,inc,iff,at,line,menu,say,hud,score,J,t
  live.push(iff('#oven','1..','scoreboard players remove #oven af 1'),iff('#oven','1..190','particle minecraft:cloud 27.7 65.2 40.5 0.12 0.15 0.12 0.01 3 force'),iff('#oven',190,sound('block.note_block.bell')),iff('#oven',1,cmd('burn')))
  F.hint=F.hint.filter(l=>!l.includes('matches 16 '))
  F.hint.push(at(16,cmd('current')))
- fn('current',iff('#sub','0..5',say('钟楼内右键万学斌。地砖在教室后排。','@s')),iff('#sub','6..9',say('曹记在机场站南面，找曹子接单。','@s')),iff('#sub',11,say('等烤炉冒白烟，及时右键曹子。','@s')),iff('#sub',10,say('可以继续接单，也可以找阿桑。','@s')))
+ fn('current',iff('#sub','0..5',say('钟楼内右键万学斌。地砖在教室后排。','@s')),iff('#sub','6..9',say('曹记在机场站南面，找曹子接单。','@s')),iff('#sub',11,say('等烤炉冒白烟，及时右键曹子。','@s')),iff('#sub',10,say('可以继续接单，也可以找陈晓生。','@s')))
  F['step/1'].push('summon text_display 21.5 66.1 39.5 {Tags:["af_table_label"],billboard:"center",alignment:"center",text:\'{"text":"◇ 六号桌","color":"yellow"}\'}')
  F.return.push('kill @e[tag=af_table_label]')
  F['step/27'].push('time set 12000')

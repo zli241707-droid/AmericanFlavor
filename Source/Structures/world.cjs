@@ -130,7 +130,7 @@ module.exports=(set,fill,sign)=>{
  for(let z of [9,14])for(let x of [59,73])fill(x,y+1,z,x,y+3,z+1,F)
  }
  fill(66,64,18,66,65,18,A);set(66,66,18,'chiseled_stone_bricks');strip(65,19,67,19,'brick_slab',67)
- note(67,19,'潮汐街 • 327|合租公寓|门禁故障|请使用钥匙')
+ note(67,19,'潮汐街 • 325|合租公寓|门禁故障|请使用钥匙')
  for(let x of [60,69])for(let z of [9,14]){strip(x,z,x+2,z+2,'red_carpet',69);set(x,73,z,L);set(x+2,69,z,'bookshelf')}
  // Noodles, fridge, kettle, desk, jazz scores, bed, suitcase, photo
  strip(60,8,62,10,'polished_diorite');strip(60,8,62,8,'quartz_pillar',64)

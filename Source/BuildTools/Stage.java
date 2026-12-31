@@ -17,7 +17,13 @@ import net.minecraftforge.api.distmarker.Dist;
 @Mod.EventBusSubscriber(modid="afpocket",value=Dist.CLIENT)
 public final class Stage {
  record Option(int id,String label){}
- record Card(int id,int q,int room,String who,String text,List<Option> actions,boolean voice){}
+ record Card(int id,int q,int room,String who,String text,List<Option> actions,boolean voice,String context,boolean actor){
+  Card(int id,int q,int room,String who,String text,List<Option> actions,boolean voice){
+   this(id,q,room,who,text,actions,voice,"",voice);
+  }
+  String heading(){return context.isEmpty()?who:who+" · "+context;}
+  String readKey(){return heading()+"\n"+text;}
+ }
  record Hit(int x,int y,int w,int h,int id){}
  static final ArrayList<Card> log=new ArrayList<>(), choices=new ArrayList<>();
  static final Deque<Card> queue=new ArrayDeque<>();
@@ -49,7 +55,6 @@ public final class Stage {
  static String toast="";
  static boolean pending,auto=true,finish,wasOpen;
  static final int BG=0xf2111c29,PANEL=0xf5203446;
- static final String[] roles={"陈嘉乐","风味人","美国风味人","万学斌","曹子","唐叔","教授","审核官","小瑶绪","梅","机长","乘务员","小周","阿桑","老马","夏","司机","档案员","七年前","录音","CZW","快递员","门外的人"};
  static Card decode(CompoundTag tag){
   String s=tag.m_128461_("body").replace('↵','\n');
   for(int i=0;i<24;i++){
@@ -59,14 +64,14 @@ public final class Stage {
    if(value.isEmpty())value=""+get(tag,k);
    s=s.replace("{"+k+"}",value);
   }
-  String name="潮汐港";
-  for(String who:roles)if(s.startsWith(who)&&s.length()>who.length()&&" ：:　/".indexOf(s.charAt(who.length()))>=0){
-   name=who;s=s.substring(who.length()).replaceFirst("^[ ：:　/]+","");break;
-  }
+  String speaker=tag.m_128461_("speaker").strip();
+  String name=speaker.isEmpty()?tag.m_128461_("label").strip():speaker;
   var a=tag.m_128437_("buttons",10);
   List<Option> opts=new ArrayList<>();
   for(int i=0;i<a.size();i++){var o=a.m_128728_(i);int id=get(o,"id");if(id>0&&id<10000)opts.add(new Option(id,o.m_128461_("name")));}
-  return new Card(get(tag,"id"),get(tag,"scene"),get(tag,"room"),name,s,opts,get(tag,"voice")==1||!name.equals("潮汐港"));
+  if(name.isEmpty())name=opts.isEmpty()?"旁白":"选择";
+  return new Card(get(tag,"id"),get(tag,"scene"),get(tag,"room"),name,s,opts,
+   get(tag,"voice")==1||!speaker.isEmpty(),tag.m_128461_("context"),!speaker.isEmpty());
  }
  static List<String> wrap(String s,int w){
   List<String> result=new ArrayList<>();
@@ -79,7 +84,7 @@ public final class Stage {
   }
   return result;
  }
- static int tint(Card c){return switch(c.who){case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
+ static int tint(Card c){return switch(c.who){case "陈晓生"->0xffcbb1ff;case "刘长根"->0xffa3dda4;case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
  static void reset(){
   creditsAt=previousFinish=-1;serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
  }
@@ -90,7 +95,7 @@ public final class Stage {
   scene=q;room=n;lastArrival=-100;lastChoice=-100;
  }
  static boolean same(Card a,Card b){
-  return a!=null&&a.q==b.q&&a.room==b.room&&a.who.equals(b.who)&&a.text.equals(b.text);
+  return a!=null&&a.q==b.q&&a.room==b.room&&a.heading().equals(b.heading())&&a.text.equals(b.text);
  }
  static int visible(){
   if(active==null)return 0;
@@ -98,7 +103,7 @@ public final class Stage {
  }
  static void playNext(){
   if(active!=null&&auto&&clock-start>=Math.max(32,Math.min(100,20+active.text.length()))){
-   seen.add(active.text);active=null;
+   seen.add(active.readKey());active=null;
   }
   if(active==null&&!queue.isEmpty()){active=queue.removeFirst();start=clock;finish=false;}
  }
@@ -115,12 +120,7 @@ public final class Stage {
   log.add(c);if(log.size()>150)log.remove(0);
   if(!current)return;
   if(!c.actions.isEmpty()){
-   // Carry the immediately preceding spoken question into the choice panel.
-   Card prompt=queue.peekLast()!=null?queue.peekLast():active;
-   if(prompt!=null&&prompt.voice&&!c.voice&&c.text.length()<30&&!c.text.contains(prompt.text)
-       &&(prompt!=active||clock-start<12)&&priority(c)>=2){
-    c=new Card(c.id,c.q,c.room,prompt.who,prompt.text+"\n"+c.text,c.actions,true);
-   }
+   // A device or choice must not inherit an unrelated actor's name or line.
    active=null;queue.clear();
    if(clock-lastChoice>3&&!(mc().f_91080_ instanceof Dialog))choices.clear();
    var buttons=c.actions;choices.removeIf(p->p.actions.equals(buttons));
@@ -149,13 +149,13 @@ public final class Stage {
    case 76 -> open(true);
    case 74 -> {auto=!auto;notice(auto?"自动播放":"手动 · 按 Enter 继续");}
    case 257,335 -> advance();
-   case 75 -> {if(active!=null&&seen.contains(active.text))active=null;}
+   case 75 -> {if(active!=null&&seen.contains(active.readKey()))active=null;}
   }
  }
  static void advance(){
   if(active==null)return;
   if(visible()<active.text.length()){finish=true;return;}
-  seen.add(active.text);active=null;
+  seen.add(active.readKey());active=null;
  }
  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
   if(e.phase!=TickEvent.Phase.END)return;
@@ -186,13 +186,27 @@ public final class Stage {
  }
  static void portrait(GuiGraphics g,int x,int y,Card c){
   int tone=tint(c),hair=c.who.equals("曹子")?0xff713c32:0xff16233b;
-  rect(g,x,y,29,29,0xff315064);rect(g,x+3,y+21,23,8,tone);
+  rect(g,x,y,29,29,0xff315064);
+  if(!c.actor){
+   rect(g,x+6,y+6,17,16,tone);rect(g,x+8,y+8,13,12,BG);
+   for(int i=0;i<3;i++)rect(g,x+10,y+10+i*3,i==2?5:9,1,tone);
+   return;
+  }
+  rect(g,x+3,y+21,23,8,tone);
   rect(g,x+7,y+5,15,16,0xffffc49f);rect(g,x+5,y+3,19,6,hair);rect(g,x+5,y+6,3,9,hair);
   rect(g,x+20,y+5,4,7,hair);rect(g,x+14,y+8,5,2,hair);
   int lid=clock%73<3?1:3;
   rect(g,x+10,y+12,2,lid,INK);rect(g,x+17,y+12,2,lid,INK);
   if(c.who.equals("万学斌"))rect(g,x+7,y+11,15,1,INK);
   if(c.who.equals("曹子"))rect(g,x+5,y+2,19,4,WHITE);
+  if(c.who.equals("陈晓生")){
+   rect(g,x+6,y+2,17,2,tone);
+   for(int dx:new int[]{4,21})rect(g,x+dx,y+10,4,7,tone);
+  }
+  if(c.who.equals("刘长根")){
+   rect(g,x+5,y+3,19,5,0xff506776);rect(g,x+3,y+7,21,2,INK);
+   rect(g,x+13,y+4,3,2,GOLD);rect(g,x+18,y+23,5,3,WHITE);
+  }
   rect(g,x+13,y+17,4,active==c&&visible()<c.text.length()&&clock%6<3?2:1,0xff904334);
  }
  static void caption(GuiGraphics g,int width,int bottom){
@@ -203,7 +217,7 @@ public final class Stage {
   var lines=wrap(s,w-54);
   int y=bottom-49;
   rect(g,x,y,w,48,0xe7101927);rect(g,x,y,2,48,tint(active));portrait(g,x+7,y+9,active);
-  label(g,active.who,x+43,y+5,tint(active));label(g,auto?"J  手动":"Enter  继续",x+w-66,y+5,GRAY);
+  label(g,active.heading(),x+43,y+5,tint(active));label(g,auto?"J  手动":"Enter  继续",x+w-66,y+5,GRAY);
   int first=Math.max(0,lines.size()-2);
   for(int i=first;i<lines.size();i++)label(g,lines.get(i),x+43,y+19+(i-first)*12,WHITE);
  }
@@ -301,7 +315,7 @@ public final class Stage {
    if(grid){rows=6;limit=12;}
    int y=h-head-rows*19-35;
    rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
-   label(g,history?"回看   /   "+c.who:c.who,x+44,y+8,tint(c));
+   label(g,history?"回看   /   "+c.heading():c.heading(),x+44,y+8,tint(c));
    if(lamp){
     int verse=Math.max(0,Math.min(3,get(state(),"verse60")));
     int count=new int[]{3,4,4,5}[verse],done=Math.min(count,get(state(),verse==0?"code":"note60"));

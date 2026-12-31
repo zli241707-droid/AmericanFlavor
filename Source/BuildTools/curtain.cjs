@@ -91,7 +91,7 @@ module.exports=({F,fn,cmd,set,inc,iff,at,say,sound,J,txt,menu,pick,title,live})=
  touch('lastrain',21.5,32.5,test('rejoin60',1),set('#rejoin60',2),'kill @e[tag=lastrain]',
   sound('block.wooden_door.open'),object('lastRainProp','blue_banner',22.35,65.25,31.85,1.15),
   path(0,person('送信的小周','fisherman','snow')),path(0,say('小周  这封信你写了七年。自己签收吧。')),
-  path(1,person('阿桑','cartographer','jungle')),path(1,say('阿桑  他让我带了两副耳机。你俩说好别挂。')),
+  path(1,person('陈晓生','cartographer','jungle')),path(1,say('陈晓生  他让我带了两副耳机。你俩说好别挂。')),
   path(2,person('万学斌','librarian','taiga')),path(2,say('万学斌  有道历史题。哪年开始，你也会等人了？')),
   path(3,person('唐叔','toolsmith','savanna')),path(3,say('唐叔  他坐末班车走的。这是他给你留的车票。')),
   path(4,person('陈嘉乐','cleric','snow')),path(4,say('陈嘉乐  你看，俩人打一把伞，还是会湿一边。')),

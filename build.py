@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-internal.7'
+VERSION = '6.0.0-internal.8'
 SAVE = 'Reel60-Definitive'
 NAME = '美国风味 · 爱只在300ms后作数 ' + VERSION
 

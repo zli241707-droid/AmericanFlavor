@@ -9,7 +9,7 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-internal.7",
+    "version": "6.0.0-internal.8",
     "save": "Reel60-Definitive",
     "compiled": [
       "Pocket",
@@ -24,16 +24,16 @@
     "embeddedDuo": true,
     "coldstoreSolo": true,
     "coldstoreDuo": true,
-    "pclSHA256": "180f7cdbb618ddd26045ce6f093ab18bee902be1e4580df602dfafed121a0e1f",
+    "pclSHA256": "bf1efd266ef80b76dced6a116223ae14606496285a43a8174297c4fbcb753d1d",
     "clientImported": false,
     "manualClear": false,
     "released": false,
-    "walkthrough": "New QA profile, then save copies across builds. Reached the studio and used the original tape. Latest segment from archive entrance via taxi, cooking and all four lamp rounds.",
+    "walkthrough": "Fresh isolated Forge session from PCL archive to customs. No launcher import or manual clear.",
     "parseErrors": 0,
     "verifiedTracks": 10,
-    "functions": 2357,
-    "commands": 13066,
-    "worldFilesPerPackage": 2370
+    "functions": 2358,
+    "commands": 13075,
+    "worldFilesPerPackage": 2371
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",

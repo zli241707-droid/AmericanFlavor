@@ -26,7 +26,7 @@ module.exports=({F,fn,live,pick,cmd,iff,at,set,inc,title,sound,say,menu,J})=>{
  scene('land','潮汐港  /  327 ms',flight,'t',129,169,[.5,64,-4.5,4,3],[.5,64,.33,0,1])
  const bus=q(5)
  live.splice(0,live.length,...live.filter(c=>!(typeof c==='string'&&c.includes('~0.125 64 26.5'))))
- for(const [i,a,b,ya,yb,label] of [[0,1,65,148,192,'07 环港线'],[1,66,145,192,180,'爵士学院'],[2,146,221,180,142,'夜班招生'],[3,222,302,142,204,'公寓街'],[4,303,362,204,180,'下一站  /  327 室']]){
+ for(const [i,a,b,ya,yb,label] of [[0,1,65,148,192,'07 环港线'],[1,66,145,192,180,'爵士学院'],[2,146,221,180,142,'夜班招生'],[3,222,302,142,204,'公寓街'],[4,303,362,204,180,'下一站  /  325 室']]){
   const start=20.5+(a-1)/8,end=20.5+b/8
   scene('bus'+i,label,bus,'t',a,b,[start,64,26.5,ya,-6],[end,64,26.5,yb,-4])
  }

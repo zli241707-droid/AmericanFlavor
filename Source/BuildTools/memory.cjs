@@ -23,7 +23,7 @@ exports.build=(s,f,sign)=>{
   s(x,-5,12,'spruce_stairs[facing=south]')
   s(x,0,18,'sea_lantern')
   s(x,0,22,'sea_lantern')
-  sign(x-2,-5,20,0,[x===23?'周四 · 原件':'周四 · 副本',x===23?'19:26':'19:27','327 室',''])
+  sign(x-2,-5,20,0,[x===23?'周四 · 原件':'周四 · 副本',x===23?'19:26':'19:27','325 室',''])
  }
  f(29,-5,22,31,-5,22,'yellow_carpet')
  s(30,-5,20,'jukebox')

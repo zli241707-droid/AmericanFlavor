@@ -75,7 +75,7 @@ module.exports=(s,f,sign)=>{
   post(x,21,64,65,'polished_blackstone_bricks')
   s(x,66,21,gold)
  }
- note(38,67,21,0,'美国风味 Jazz|舞台入口 →|红毯尽头找阿桑|先看灯再踩砖')
+ note(38,67,21,0,'美国风味 Jazz|舞台入口 →|红毯找陈晓生|先看灯再踩砖')
  note(80,67,21,0,'天津大学 →|历史公开课|欢迎旁听|不欢迎旁白')
  // Blue Seven. Lightbox stave on the back wall, projected note on the marquee.
  for(const x of [35,49])for(const z of [7,11,15]){
@@ -127,7 +127,7 @@ module.exports=(s,f,sign)=>{
  s(56,65,15,'pumpkin')
  floor(53,16,55,16,64,'orange_carpet')
 
- // Dorm 327. A wool cot does not alter the party's respawn point or advance global time.
+ // Dorm 325. A wool cot does not alter the party's respawn point or advance global time.
  floor(62,11,63,11,64,'smooth_quartz_slab[type=top]')
  s(62,65,11,'white_carpet')
  s(63,65,11,'cyan_carpet')

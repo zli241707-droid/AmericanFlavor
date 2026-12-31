@@ -221,10 +221,10 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  F.ending.unshift(iff('#post54',825,inc('#trust')))
  // Apartment lease, furnishings and a spare key. All purchases use the shared wallet.
  const flat=close(69,16,4)
- node('tenant',70,16,'327 · 床头柜','barrel',iff('#q','..15',note('入住手续需要先恢复供电。')),iff('#q','16..',menu('家 · 更换家具不重复收费',[['睡到早晨',830],['买下公寓 240',831],['暖木地板',832],['海蓝地毯',833],['留一把钥匙',834]])))
+ node('tenant',70,16,'325 · 床头柜','barrel',iff('#q','..15',note('入住手续需要先恢复供电。')),iff('#q','16..',menu('家 · 更换家具不重复收费',[['睡到早晨',830],['买下公寓 240',831],['暖木地板',832],['海蓝地毯',833],['留一把钥匙',834]])))
  const resident=flat+' if score #q af matches 16..'
  move(830,resident,check('if score #clock af matches 1..',note('今晚有约。先赴约或在手机上取消。')),check('unless score #clock af matches 1..',call('sleep','time set 1000','weather clear','effect give @s blindness 2 0 true',inc('#bed54'),say('早安。门外的牛奶今天没被人拿走。'))))
- move(831,resident+' '+test('flat54',0),iff('#cash','..239',note('余额不足。合奏厅、夜市和曹记都能挣钱。')),iff('#cash','240..',call('buy',dec('cash',240),set('#flat54',1),say('327 室归你了。钥匙一共两把。'))))
+ move(831,resident+' '+test('flat54',0),iff('#cash','..239',note('余额不足。合奏厅、夜市和曹记都能挣钱。')),iff('#cash','240..',call('buy',dec('cash',240),set('#flat54',1),say('325 室归你了。钥匙一共两把。'))))
  for(let id of [832,833])move(id,resident,iff('#flat54',0,note('房东  你先把房买下来。')),iff('#flat54',1,'fill 64 64 13 68 64 16 '+(id===832?'air':'cyan_carpet')),iff('#flat54',1,'fill 64 63 13 68 63 16 '+(id===832?'spruce_planks':'polished_andesite')))
  move(834,resident+' '+test('ring54',0),iff('#flat54',0,note('买下公寓才能留钥匙。')),iff('#flat54',1,call('spare',set('#ring54',1),inc('#trust'),say('陈嘉乐  备用钥匙？那我下次就不在楼道里等了。'))))
  F['last/396'].push(iff('#ring54',1,say('门外传来钥匙碰撞的声音。')))
@@ -234,7 +234,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  for(const k of ['radio54','tune54','red54','blue54','gold54','letter54','cafe54','drum54','rice54','present54','bday54','store54','cashbox54','stock54','dish54','cook54','night54','served54','stall54'])F.init.push(set('#'+k,0))
  F.init.push('setblock 63 65 17 air','kill @e[tag=af_hire54]','tag @a remove owner54')
  const home=town+' if entity '+dist('pc',5)
- const dockMenu=menu('macOS · 327 室',[['邮件',840],['备忘录',841],['广播浏览器',842],['相册',843],['付款记录',844],['航班与签证',845]])
+ const dockMenu=menu('macOS · 325 室',[['邮件',840],['备忘录',841],['广播浏览器',842],['相册',843],['付款记录',844],['航班与签证',845]])
  F['click/pc'].push(iff('#night',0,at('8..23',dockMenu)),iff('#finished',1,dockMenu))
  opt(840,home,iff('#radio54',0,note('未读 · 东岸合奏厅外墙有一条通往屋顶的楼梯。那里还在接收旧电台。')),iff('#radio54',1,menu('退回邮件 · 嘉乐生日当天的双人存档',[['下载未寄出的邀请',846]])),iff('#radio54',2,note('嘉乐  再打一局？开局以后别替我操作。')))
  opt(841,home,note('接收机故障。三根天线从左到右，旋钮数字要和各自灯柱的亮灯数一致。'))
@@ -282,7 +282,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  const roof='if score #finished af matches 1 if score #night af matches 0 '+close(113,6,5,73)
  F['east/radio'].push(check(roof+' '+test('bday54',2)+' '+test('store54','2..')+' '+test('present54',0),menu('三个人在等你。今晚还要替他们决定吗？',[['把麦克风递出去',870],['自己先认错',871]])))
  for(let id of [870,871])opt(id,roof+' '+test('bday54',2)+' '+test('store54','2..')+' '+test('present54',0),set('#present54',id),set('#letter54',1),'weather clear','time set 12500',title('周四不营业','东岸 · 七年零一天'),say(id===870?'万学斌  那份试卷是我帮他复印的。他怕你缺考。':'风味人  那天我没迟到。我压根没出门。'))
- live.push(iff('#letter54','1..179',inc('#letter54')),iff('#letter54',60,say('曹子  你看。说实话都没凉一盘菜。')),iff('#letter54',118,say('陈嘉乐  以后别发马上到。发个门牌号。')),iff('#letter54',180,call('airend',set('#letter54',0),title('327 室','这一次，换我们来。'),sound('block.wooden_door.open'),'setblock 63 65 17 flower_pot')))
+ live.push(iff('#letter54','1..179',inc('#letter54')),iff('#letter54',60,say('曹子  你看。说实话都没凉一盘菜。')),iff('#letter54',118,say('陈嘉乐  以后别发马上到。发个门牌号。')),iff('#letter54',180,call('airend',set('#letter54',0),title('325 室','这一次，换我们来。'),sound('block.wooden_door.open'),'setblock 63 65 17 flower_pot')))
 
 
 }

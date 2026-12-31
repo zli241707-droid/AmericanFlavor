@@ -4,7 +4,7 @@ module.exports=({F,fn,cmd,iff,set,inc,sound,J,live,at})=>{
  ['use/1','入境目的',[0,65,14],[1,66,14],'block.wooden_button.click_on'],
  ['step/3','一个箱子，两份家乡',[8,64,18],[16,65,18],'item.bundle.insert'],
  ['step/4','单程票',[16,65,18],[20,65,26],'block.bell.use'],
- ['step/6','潮汐街 327',[66,68,18],[66,64,18],'entity.minecart.riding'],
+ ['step/6','潮汐街 325',[66,68,18],[66,64,18],'entity.minecart.riding'],
  ['step/7','七年租约',[66,65,10],[61,65,16],'block.wooden_door.open'],
  ['step/9','跨洋握手',[66,65,9],[66,65,10],'block.note_block.bit'],
  ['step/10','晚了不到一秒',[66,65,9],[71,65,12],'block.note_block.bass'],

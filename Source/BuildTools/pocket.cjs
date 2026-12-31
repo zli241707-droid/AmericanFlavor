@@ -78,9 +78,9 @@ module.exports=({F,fn,cmd,live,pick,at,iff,inc,set,title,say,menu,sound,txt,J,di
  tap(900,'',iff('#night','1..',menu('队伍场景',[['回入口',410],['回城',411]])),iff('#night',0,cmd('phone')))
  tap(901,social,menu('曹子 · 今晚来不来？',[['东岸分店',802],['机场站',7],['日程',102]]))
  tap(902,roaming,menu('万学斌 · 先看卷子再讨论。',[['档案馆',800],['历史博物馆',402]]))
- tap(903,social,menu('阿桑 · 双人厅还剩两个空位。',[['东岸合奏厅',801],['爵士吧',9]]))
- tap(910,social,iff('#flat54',0,say('买房需 240。回公寓右键床头柜。','@s')),iff('#flat54',1,say('327 已购入。右键床头柜改装修、交备用钥匙。','@s')))
- tap(911,social,'execute unless entity '+dist('pc',5)+' run '+say('请先走到 327 室的电脑前。','@s'),'execute if entity '+dist('pc',5)+' run function af:click/pc')
+ tap(903,social,menu('陈晓生 · 双人厅还剩两个空位。',[['东岸合奏厅',801],['爵士吧',9]]))
+ tap(910,social,iff('#flat54',0,say('买房需 240。回公寓右键床头柜。','@s')),iff('#flat54',1,say('325 已购入。右键床头柜改装修、交备用钥匙。','@s')))
+ tap(911,social,'execute unless entity '+dist('pc',5)+' run '+say('请先走到 325 室的电脑前。','@s'),'execute if entity '+dist('pc',5)+' run function af:click/pc')
  // Only our own map stack carries the GUI payload. It is not a command channel.
  write(data+'af/item_modifiers/pocket.json',{function:'minecraft:copy_nbt',source:{type:'minecraft:storage',source:'af:feed'},ops:[{source:'ui',target:'AF55',op:'replace'}]})
  const pack=(k,target,objective)=>'execute store result storage af:feed ui.'+k+' int 1 run scoreboard players get '+target+' '+objective

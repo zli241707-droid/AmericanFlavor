@@ -136,7 +136,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  F['tap/411']=F['tap/411'].map(c=>'execute unless score #night af matches 12..17 run '+c)
  for(let i=12;i<=17;i++)F['tap/411'].push(active(i,cmd('leave/'+i)))
  F['use/21']=F['use/21'].filter(x=>x!==cmd('use/22'))
- F['finish/14'].push(say('档案员在门口等你。带着原始记录去答辩。'))
+ F['finish/14'].push(say('刘长根在门口等你。带着原始记录去答辩。'))
  F['finish/12'].push(say('接下来去钟楼上历史课。可从手机地图打车，或逛夜市。'))
  F['finish/13'].push(say('去南边研究所找夏。还记得冷链的口令吗？'))
  F['finish/15'].push(say('坐回电脑前。最后一句话，大家一起决定。'))
@@ -163,7 +163,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  // Studio: remove an audience track and reveal the unedited call.
  {
   const {node,state,step,run,route,choice,ticks,block}=stages[13]
-  node('tape53',0,8,'第七年 · 原带','jukebox',run(0,'reel',step(1,say('阿桑  你练了七年就为了约她。台下有个人听了七年，你一次没问过他。'),say('录音室的留言埋在掌声下面。拿掉掌声，保留人声和电话。'))))
+  node('tape53',0,8,'第七年 · 原带','jukebox',run(0,'reel',step(1,say('陈晓生  你练了七年就为了约她。台下有个人听了七年，你一次没问过他。'),say('录音室的留言埋在掌声下面。拿掉掌声，保留人声和电话。'))))
   for(let [i,x,label] of [[0,-8,'掌声'],[1,0,'人声'],[2,8,'电话']]){
    const k=['#reel','#splice','#snare'][i]
    node('stem'+i,x,-4,label,'note_block',run(1,'switchstem'+i,'scoreboard players operation #mix af = '+k+' af',iff('#mix',0,set(k,1)),iff('#mix',1,set(k,0)),iff(k,1,block(x,-4,'ochre_froglight',1)),iff(k,0,block(x,-4,'air',1)),sound(['entity.villager.celebrate','block.note_block.flute','block.note_block.bit'][i])))
@@ -287,7 +287,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  ['曹子  冷藏车坏了。你兜里还有冰钱吗？','垫付 20','联系夜班超市',[dec('cash',20),inc('#credit',2),say('曹子  我记你账上了。这次是我欠你。')],[inc('#trust'),say('夜班同事把六份餐挪进了你救下的冷柜。')]],
  ['万学斌  校报要登你破防那天的照片。','把原图给他','换成合照',[inc('#cash',45),say('稿费 45。标题：《课堂上的浪漫主义运动》。')],[inc('#trust'),say('万学斌  行。反正我也没答出来。')]],
  ['唐叔  327 路有个多出来的站。','坐到终点','把车票留给嘉乐',['tp @a 20.5 64 28.5 180 3','weather rain 60',say('你在机场站下车。司机年轻了七岁，还没认识你。')],[inc('#trust'),say('票背面的乘车日期是明天。')]],
- ['阿桑  路演缺一个人。','借出原带','当街即兴',[inc('#cash',35),say('伴奏里有人喊安可。琴盒里多了 35。')],[sound('block.note_block.didgeridoo'),inc('#credit'),say('阿桑  你终于敢不看她脸色收尾了。')]]
+ ['陈晓生  路演缺一个人。','借出原带','当街即兴',[inc('#cash',35),say('伴奏里有人喊安可。琴盒里多了 35。')],[sound('block.note_block.didgeridoo'),inc('#credit'),say('陈晓生  你终于敢不看她脸色收尾了。')]]
  ]
  const roam=street+' if score #cleared12 af matches 1 unless score #q af matches 19..26 unless score #finish af matches 1 unless score #oven af matches 1..'
  const roll=['execute store result score #wind af run time query gametime',set('#day53',4),'scoreboard players operation #wind af %= #day53 af',set('#cool53',650)]

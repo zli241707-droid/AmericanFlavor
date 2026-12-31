@@ -1,8 +1,9 @@
-module.exports=({F,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})=>{
+module.exports=({F,dialogue,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})=>{
 // Keep server timing for navigation, but only panel packets carry speech.
 let serial=0
 const line=(a,b)=>{
  const id=++serial
+ dialogue.set('talk/'+id,{who:a,body:b})
  fn('talk/'+id,'data modify storage af:phone history prepend value '+J(a+'  '+b),'data remove storage af:phone history[24]',set('#speech',id),set('#frame',0))
  F.messages.push(iff('#speech',id,say(a+'  '+b,'@s')))
  return cmd('talk/'+id)
@@ -105,11 +106,11 @@ F['click/wan'].push(at(16,cmd('lecture')))
 fn('lecture',sub(0,cmd('class')),sub(1,iff('#silence',0,cmd('argue'))),sub(2,cmd('quiz')),sub(5,cmd('resolve')),sub('6..',say('曹记在机场站对面。','@s')))
 fn('shift',iff('#clock','1..',cmd('ontime')),set('#clock',0),set('#sub',7),line('曹子','你那帮狐朋狗友，吃光了两箱。'),cmd('stock'))
 fn('ontime',inc('#trust'),inc('#credit'),unlock('ontime','奇迹发生了'))
-fn('stock',menu('曹记   今晚的货怎么拿？',[['现剥',140],['赊一箱',141]]))
+fn('stock',menu('曹子   今晚的货怎么拿？',[['现剥',140],['赊一箱',141]]))
 subpick(140,7,'cook',set('#batch',100),set('#sub',8),cmd('fire'))
 subpick(141,7,'cook',iff('#credit','..-1',say('曹子   上周的鸽子还挂账呢。请选现剥。','@s')),iff('#credit','0..',cmd('credit')))
 fn('credit',set('#batch',150),set('#sub',8),cmd('fire'))
-fn('fire',menu('客人要蒜蓉烤蚝，不要辣。',[['添辣',142],['蒜蓉入炉',143]]))
+fn('fire',menu('曹子   客人要蒜蓉烤蚝，不要辣。',[['添辣',142],['蒜蓉入炉',143]]))
 subpick(142,8,'cook',sound('block.fire.extinguish'),line('曹子','你在江西吃惯了，客人没有。'),cmd('fire'))
 subpick(143,8,'cook',set('#sub',9),sound('block.furnace.fire_crackle'),line('曹子','趁热送六号桌。'))
 F['click/cook'].push(at(16,cmd('counter')))
@@ -118,11 +119,11 @@ F['click/table'].push(at(16,sub(9,cmd('serve'))),at(27,iff('#finish',0,cmd('retu
 fn('serve','scoreboard players operation #cash af += #batch af',inc('#order'),set('#sub',10),sound('entity.player.burp'),unlock('oyster','曹子的生蚝'),line('曹子','他们要的不是蚝。是壳里那段录音。'),say('夜班结账。手机可转账。可继续接单或去爵士学院。','@s'))
 F['use/16']=[sub(10,cmd('audition')),sub('..9',say('先处理历史课和曹记的订单。','@s'))]
 fn('audition',line('风味人','我练了七年爵士，就为了追姑娘。'),go(17),cmd('play'))
-F['beat/2'].push(inc('#cash',200),unlock('jazz','七年青春'),say('阿桑   伴奏费 200。失踪的萨克斯手把工牌留给你了。'))
+F['beat/2'].push(inc('#cash',200),unlock('jazz','七年青春'),say('陈晓生   伴奏费 200。失踪的萨克斯手把工牌留给你了。'))
 fn('use/19',line('小周','曹记的冷链，运的是没发出去的消息。'),go(20),cmd('use/20'),menu('水下有张旧会员卡。',[['潜水',71]]))
 fn('option/52',sound('block.conduit.activate'),line('录音','他说明天还。我只怕他又不来了。'),go(21))
-fn('use/21',line('档案员','天津大学的实验，把承诺缓存了七年。'),go(22),cmd('use/22'))
-fn('use/22',iff('#wan',1,say('万学斌   签到表上，替你按下重连的也是他。','@s')),menu('档案室   谁在等你重连？',[['曹子',55],['陈嘉乐',56],['招生办',57]]))
+fn('use/21',line('刘长根','天津大学的实验，把承诺缓存了七年。'),go(22),cmd('use/22'))
+fn('use/22',iff('#wan',1,say('万学斌   签到表上，替你按下重连的也是他。','@s')),menu('刘长根   谁在等你重连？',[['曹子',55],['陈嘉乐',56],['招生办',57]]))
 fn('win',F.win[0],go(25),title('鸽子的迁徙','回公寓，翻过那张合影。'),iff('#late',1,line('曹子','那桌菜，我热了三回。')),F.win.filter(l=>l.includes('bossbar')||l.includes('kill ')||l.includes('stopsound')||l.includes('remove af_')||l.endsWith('run function af:music/clear')||l==='tag @a remove af_battle_audio'))
 fn('use/25',menu('爱只在痛苦后作数   那晚他替你做了什么？',[['替我打完比赛',61],['给我留饭',62]]))
 fn('use/26',set('#voting',1),menu('陈嘉乐    周四，一起吃个饭？',[['马上到',63],['我提前去',64]],'@a'))
@@ -139,7 +140,7 @@ live.push(at(27,iff('#finish',1,iff('#t',310,cmd('time/27_75')))))
 const hud=(text)=>iff('#speech',0,'title @a actionbar '+J(txt(text,'gold')))
 fn('nav/0',iff('#ready',1,hud('回复「马上到」 · R 重开选项')))
 F['nav/1']=F['nav/1'].map(l=>iff('#flight',0,l))
-fn('nav/16',...['机场站南侧 · 曹记找曹子','右键曹子 · 采购','右键曹子 · 烹饪','右键六号桌 · 上菜','前往爵士吧 · 右键阿桑'].map((s,i)=>sub(i+6,hud(s))),
+fn('nav/16',...['机场站南侧 · 曹记找曹子','右键曹子 · 采购','右键曹子 · 烹饪','右键六号桌 · 上菜','前往爵士吧 · 右键陈晓生'].map((s,i)=>sub(i+6,hud(s))),
  ...['0..5','6..8','9','10'].map((n,i)=>sub(n,'particle minecraft:end_rod '+['83.5 66.7 12.5','24.5 66.7 41.5','21.5 66.7 39.5','42.5 66.7 12.5'][i]+' 0.08 0.08 0.08 0 1 force @a')))
 fn('nav/27',iff('#finish',0,hud('这次我到了 · 机场站南侧曹记六号桌')))
 F.init.push(set('#walk',0))

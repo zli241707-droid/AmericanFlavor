@@ -113,7 +113,7 @@ opt(601,post,'tellraw @s '+J(['',txt('已完成的周四   '),count('cycle'),txt
 F['last/396'].push(inc('#cycle'))
 opt(602,post,menu('还有未完的事吗？',[['曹记夜班',606],['爵士返场',607],['翻看留言',3]]))
 opt(606,post,'tp @s 23.5 64 38.5 0 0',say('右键曹子。晚班可以赚回还款的钱。','@s'))
-opt(607,post,'tp @s 42.5 64 17.5 180 0',say('找阿桑演出，灯灭后按顺序踩地砖。','@s'))
+opt(607,post,'tp @s 42.5 64 17.5 180 0',say('找陈晓生演出，灯灭后按顺序踩地砖。','@s'))
 const postAt=(k)=>post+' if entity '+dist(k,6)
 F['click/cook'].push(party(menu('末班订单 · 先烤后送，按响铃出炉',[['接单',608],['出炉',609]])))
 opt(608,postAt('cook'),iff('#work',0,cmd('overtime')))
@@ -125,15 +125,15 @@ fn('overtimepay',set('#work',0),inc('#cash',120),sound('entity.experience_orb.pi
 fn('kitchen',dec('timer'),iff('#timer',250,sound('block.note_block.bell')),iff('#timer',200,sound('block.note_block.bell',1.4)),iff('#timer','1..200',bar('第二声铃 · 右键曹子，出炉')),iff('#timer',0,cmd('burnt')))
 fn('burnt',set('#work',0),'setblock 28 64 40 smoker[facing=west]',say('焦过头了。找曹子重接。'))
 live.push(party(iff('#work',1,cmd('kitchen'))),party(iff('#work',2,bar('右键六号桌 · 送餐'))))
-F['click/club'].push(party(menu('阿桑   返场要不要来一首？',[['开始',610],['放下琴',611]])))
+F['click/club'].push(party(menu('陈晓生   返场要不要来一首？',[['开始',610],['放下琴',611]])))
 opt(610,postAt('club'),iff('#touring',0,cmd('encore')))
 opt(611,postAt('club'),cmd('endshow'))
 fn('encore',set('#touring',1),set('#songtick',0),set('#note',0),set('#level',0),'execute store result score #level af run time query daytime',set('#two',2),'scoreboard players operation #level af %= #two af',...['en0','en1','en2'].map(t=>'tag @a remove '+t),'execute as @a[tag=!af_quiet] at @s run function af:music/stage',title('返场 · 四拍','先听完，再踩彩砖。可以分工。'))
 const locs=[[40,14],[42,16],[44,14]]
 const lamps2=['blue','red','yellow'].map((color,i)=>'setblock '+(39+i*3)+' 68 9 '+color+'_stained_glass')
 fn('endshow',set('#touring',0),lamps2,'execute as @a[tag=af_stage_visit] run function af:music/exit')
-fn('wrongnote',cmd('endshow'),say('阿桑  倒是首新曲子。要不要重来？'))
-fn('paidshow',cmd('endshow'),inc('#cash',180),say('返场  +180   ·   阿桑给你留了下次的麦。'))
+fn('wrongnote',cmd('endshow'),say('陈晓生  倒是首新曲子。要不要重来？'))
+fn('paidshow',cmd('endshow'),inc('#cash',180),say('返场  +180   ·   陈晓生给你留了下次的麦。'))
 const sets=[[1,0,2,1],[2,1,2,0]]
 const play=[inc('#songtick')]
 for(const [id,tune] of sets.entries()){

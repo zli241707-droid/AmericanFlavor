@@ -1,9 +1,9 @@
-// 327: keep a walkable opening independent of door hinge or neighboring updates.
+// 325: keep a walkable opening independent of door hinge or neighboring updates.
 module.exports=({functions:F,pick,fn,cmd,menu,say})=>{
  const zone='x=66.5,y=64.5,z=18.5,distance=..4.5'
  const near='@s['+zone+']'
  const open='if block 66 64 18 air if block 66 65 18 air'
- const fallback=menu('门禁 327 · 按 T 点击',[['打开 327 室',327]])
+ const fallback=menu('325 室的锁亮了。',[['打开 325 室',327]])
  fn('entry/clear','fill 66 64 18 66 65 18 air replace iron_door')
  for(const q of [6,14]){
   const [, ...after]=F['use/'+q]
@@ -25,7 +25,7 @@ module.exports=({functions:F,pick,fn,cmd,menu,say})=>{
   F['step/'+q].push('tag @a remove af_at327')
   F.phone.push('execute if score #q af matches '+q+' if entity '+near+' run '+fallback)
  }
- pick.push('execute if score @s af_pick matches 327 unless entity '+near+' run '+say('请靠近 327 室门口再开门。','@s'),
+ pick.push('execute if score @s af_pick matches 327 unless entity '+near+' run '+say('请靠近 325 室门口再开门。','@s'),
  'execute if score @s af_pick matches 327 if entity '+near+' run function af:click/door')
  fn('click/door','scoreboard players operation #old af = #q af',
  'execute if score #old af matches ..5 run '+say('还没领钥匙。先完成入境，乘 07 路到潮汐街。','@s'),

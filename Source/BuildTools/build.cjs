@@ -69,7 +69,7 @@ fn('messages',iff('#q','1..',say('陈嘉乐  ▸ 到了没？上号，五缺一�
 fn('map',say('             北 ↑  潮汐港\n机场   ┃网吧   爵士吧    公寓    天津大学\n  ① ═══════ 07 路 ═══ ② ══\n海湾   ┃         研究所    蚝码头\n黄色菱形为交互点，绿色粒子指向目标。','@s'),iff('#q','6..',menu('已开通 · 环港快线',[['机场',7],['公寓站',8],['爵士吧',9]])))
 for(let [i,k] of ['bus','stop','club'].entries())pick.push('execute if score @s af_pick matches '+(7+i)+' if score #q af matches 6.. unless score #q af matches 24 run '+tele(k,'@s'))
 use(1,menu('梅  /  来美国干什么？',['留学','学爵士','买生蚝','打国服 LOL','成为东北人','我和陈嘉乐是好朋友'].map((s,i)=>[s,10+i])))
-;['学生签。请出示您打算熬的夜。','七年制？隔壁阿桑还没毕业。','一人限带两打。算上你自己。','建议原机返回。下一位。','铁岭转机口左拐，过白令海峡。','关系证明收好。以后很难补办。'].forEach((s,i)=>choice(1,10+i,say('梅  /  '+s),set('#visa',i),i==5?inc('#trust'):null,go(2)))
+;['学生签。请出示您打算熬的夜。','七年制？隔壁陈晓生还没毕业。','一人限带两打。算上你自己。','建议原机返回。下一位。','铁岭转机口左拐，过白令海峡。','关系证明收好。以后很难补办。'].forEach((s,i)=>choice(1,10+i,say('梅  /  '+s),set('#visa',i),i==5?inc('#trust'):null,go(2)))
 use(2,sound('block.chest.open'),say('箱子轻了三斤。妈把泡面拿出来，换了三斤辣椒。行李条上多了一枚写着「已抵达」的章。'),go(3))
 use(3,say('唐叔  /  票贴好了。钥匙你也拿着。上一个租客让你替他浇水。\n我  /  什么花？\n唐叔  /  路由器。'),go(4))
 use(4,go(5),['title @a times 4 24 8','title @a subtitle '+J(txt('下一站  /  潮汐街','white')),'title @a title '+J(txt('07   环港线','gold'))],sound('entity.minecart.riding'), 'tp @a 20.5 64 26.5 145 0')
@@ -100,16 +100,16 @@ use(14,door(true),sound('block.iron_door.open'),go(15),['nautilus_shell','name_t
 fn('letter',go(16),say('陈嘉乐  ▸ 你怎么还没来？\n陈嘉乐  ▸ 我已经等你七年了。'),'effect give @a blindness 4 0 true')
 when(16,65,title('AMERICAN FLAVOR','爱只在 300ms 后作数'),'kill @e[tag=af_mail]')
 
-use(16,say('阿桑  /  我练七年爵士就为泡妞。她去年结婚，我吹的进行曲。\n她问我以后还吹吗？我想了半天，说周四还得排练。\n你朋友也有个周四。来，替他接下半句。'),go(17),cmd('play'))
+use(16,say('陈晓生  /  我练七年爵士就为泡妞。她去年结婚，我吹的进行曲。\n她问我以后还吹吗？我想了半天，说周四还得排练。\n你朋友也有个周四。来，替他接下半句。'),go(17),cmd('play'))
 use(17,cmd('play'))
 fn('play',set('#t',0),set('#code',0),say('看舞台上方的灯。等提示后按顺序踩三块彩砖，也可以按 T 选择。'))
-let jam=menu('照亮灯顺序接拍 · 右键阿桑重看',[['蓝',41],['红',42],['金',43]])
+let jam=menu('照亮灯顺序接拍 · 右键陈晓生重看',[['蓝',41],['红',42],['金',43]])
 ;[2,1,3].forEach((n,i)=>{
 when(17,10+i*24,title(['','蓝','红','金'][n],['','低灯','侧灯','顶灯'][n]),'setblock '+[0,39,42,45][n]+' 68 9 '+['','blue','red','yellow'][n]+'_stained_glass',sound('block.note_block.hat',1))
 choice(17,40+n,'scoreboard players operation #prev af = #code af',
  'execute if score #t af matches 80.. unless score #prev af matches '+i+' run function af:jam/missed',
  iff('#prev',i,iff('#t','80..',cmd('beat/'+i))))
-fn('beat/'+i,'scoreboard players add @s af_help 1',inc('#code'),sound('block.note_block.snare'),i==2?[say('阿桑  /  那年他天天在这儿等跨洋电话。拿我的夜班工牌去对街，记得说「冷链不解冻」。'),go(18)]:jam)
+fn('beat/'+i,'scoreboard players add @s af_help 1',inc('#code'),sound('block.note_block.snare'),i==2?[say('陈晓生  /  那年他天天在这儿等跨洋电话。拿我的夜班工牌去对街，记得说「冷链不解冻」。'),go(18)]:jam)
 })
 fn('jam/missed',sound('block.note_block.bass'),menu('错了一拍 · 前面算数，接着来',[['蓝',41],['红',42],['金',43]],'@a'))
 when(17,80,[39,42,45].map(x=>'setblock '+x+' 68 9 shroomlight'),jam.replace('@s','@a'))
@@ -120,10 +120,10 @@ use(19,say('小周  /  你朋友最爱吃生蚝？他从没动过。每年续一
 use(20,menu('哪只是活的？只有活壳能把录音带进考场。',[['敲了没动静',51],['一碰就合拢',52],['已经裹了面包糠',53]]))
 for(let n of [51,53])choice(20,n,say('小周  /  这是午餐。午餐没法作证。','@s'))
 choice(20,52,sound('block.conduit.activate'),say('壳里传来键盘声。「我在天津办退学那天，没敢跟他们说。就说美国网不好。」'),go(21))
-use(21,say('值班员  /  你是第七个今天来报到的同一个人。\n七年前，实验允许一个人把一句话反复送到未来，直到有人回信。你拿的录取通知，是他的退学申请背面。'),go(22),cmd('use/22'))
+use(21,say('刘长根  /  你是第七个今天来报到的同一个人。\n七年前，实验允许一个人把一句话反复送到未来，直到有人回信。你拿的录取通知，是他的退学申请背面。'),go(22),cmd('use/22'))
 use(22,menu('最后一道题  /  谁申请了重连？',[['我',55],['陈嘉乐',56],['招生办',57]]))
-for(let n of [55,57])choice(22,n,say('值班员  /  收件人可以写错，扣款人不会。','@s'))
-choice(22,56,say('值班员  /  对。你今天点的三次重连，唤醒了七年的重试。去车站把回声带回来。'),go(23))
+for(let n of [55,57])choice(22,n,say('刘长根  /  收件人可以写错，扣款人不会。','@s'))
+choice(22,56,say('刘长根  /  对。你今天点的三次重连，唤醒了七年的重试。去车站把回声带回来。'),go(23))
 use(23,go(24),set('#life',3),set('#round',0),title('跨洋延迟','脚下红线会在倒数结束后放电，横移到另一侧'), 'tp @a 66.5 64 26.5 180 25',sound('block.beacon.activate'),'clone 60 63 24 72 63 29 60 40 24 replace')
 const resetRoad='clone 60 40 24 72 40 29 60 63 24 replace'
 fn('fail',resetRoad,go(23),title('连接中断','右键站牌再试，记忆已保留'))
@@ -214,7 +214,8 @@ live.push('execute as @e[type=interaction,tag=af_prop] if data entity @s interac
 require('./touch.cjs')({functions,live,fn,iff,at,cmd,set,say,J,txt})
 require('./music.cjs')({button,functions,live,pick,fn,cmd,menu,say,when})
 require('./entry.cjs')({functions,pick,fn,cmd,menu,say})
-require('./story4.cjs')({F:functions,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})
+const dialogue=new Map()
+require('./story4.cjs')({F:functions,dialogue,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,title,sound,dist,txt,J})
 require('./loop.cjs')({F:functions,live,pick,fn,cmd,menu,say,go,at,iff,set,inc,title,sound,dist,txt,J})
 require('./review55.cjs')({F:functions,fn,cmd,iff,set,inc,title,sound,say,txt,J})
 require('./cinema.cjs')({F:functions,fn,live,pick,cmd,iff,at,set,inc,title,sound,say,menu,J})
@@ -236,7 +237,15 @@ require('./continuity.cjs')({F:functions,fn:unique,set,inc,iff,cmd,menu,say,titl
 fn('live',live)
 require('./market.cjs')({F:functions,fn:unique,cmd,set,inc,iff,say,sound,J,txt,pick})
 fn('pick',pick)
-require('./panels.cjs')({F:functions,fn,cmd,iff,set,inc,J})
+// Refresh only the four scene labels and two signs owned by the story when a previous QA save joins.
+const nameplates=['door','club','school'].map(k=>[xyz(k).replace(' 64 ',' 66.15 '),'◇ '+P[k][2]])
+nameplates.push(['70.5 65.94 16.5','325 · 床头柜'])
+fn('labels/refresh',
+ nameplates.map(([pos,label])=>"execute positioned "+pos+" as @e[type=text_display,tag=af_prop,distance=..0.08,limit=1] run data modify entity @s text set value '"+J(txt(label,"yellow"))+"'"),
+ [['67 64 19',0,'潮汐街 • 325'],['38 67 21',2,'红毯找陈晓生']].flatMap(([pos,row,label])=>
+  ['front_text','back_text'].map(side=>"execute if block "+pos+" dark_oak_sign run data modify block "+pos+" "+side+".messages["+row+"] set value '"+J({text:label})+"'")))
+functions.join.push('schedule function af:labels/refresh 3s replace')
+require('./panels.cjs')({F:functions,dialogue,fn,cmd,iff,set,inc,J})
 // 1.20.1 logs a codec error when text_display has no explicit alignment.
 function normalizeDisplay(c) {
  if (!c.includes('summon text_display ') || c.includes('alignment:')) return c

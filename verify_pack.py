@@ -2,6 +2,7 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import re
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
@@ -45,6 +46,45 @@ def verify_radio(world, save, audio):
     print('RADIO MENU PASS',len(audio),'tracks')
 
 
+def verify_dialogue(world, save):
+    prefix = save+'/datapacks/af/data/af/functions/'
+    packets = []
+    props = world.read(prefix+'props.mcfunction').decode()
+    refresh = world.read(prefix+'labels/refresh.mcfunction').decode()
+    for title in ('陈晓生 · 爵士夜校', '刘长根 · 技校管理员', '325 室', '325 · 床头柜'):
+        require(title in props and title in refresh, 'nameplate '+title)
+    require('af:labels/refresh' in world.read(prefix+'join.mcfunction').decode(), 'refresh old labels')
+    stale = re.compile(r'阿桑|档案员|值班员|327\s*室|327 · 床头柜|325\s*ms')
+    for path in world.namelist():
+        if not path.startswith(prefix) or not path.endswith('.mcfunction'):
+            continue
+        source = world.read(path).decode()
+        require(not stale.search(source), 'stale name or number '+path)
+        if not path.startswith(prefix+'panel/item'):
+            continue
+        packet = json.loads(source.splitlines()[0].split(' set value ',1)[1])
+        actor, label = packet.get('speaker',''), packet.get('label','')
+        require(bool(actor.strip()) != bool(label.strip()), 'ambiguous heading '+path)
+        require('潮汐港' not in (actor,label) and packet['body'].strip(), 'empty card or city heading '+path)
+        if actor:
+            require(packet['voice']==1 and not re.match(re.escape(actor)+r'[\s：:/·]', packet['body']), 'speaker repeated '+path)
+        packets.append(packet)
+    for name in ('刘长根','陈晓生'):
+        cards = [p for p in packets if p.get('speaker')==name]
+        require(any(p['buttons'] for p in cards) and any(not p['buttons'] for p in cards),name+' story and choice')
+    require(any(p.get('speaker')=='陈嘉乐' and p.get('context')=='七年前' and '我等你' in p['body']
+                for p in packets), 'flashback speaker')
+    require(any(p.get('label')=='旁白' and '刘长根在门口' in p['body'] for p in packets), 'name in narration')
+    for trigger, label in [(22,'国服登录'),(30,'配电箱'),(41,'爵士夜校'),(327,'公寓门禁')]:
+        group = [p for p in packets if p['buttons'] and p['buttons'][0]['id']==trigger]
+        require(group and all(p.get('label')==label for p in group), label)
+        if trigger==327:
+            require('325 室' in group[0]['buttons'][0]['name'], 'room number vs action id')
+        if trigger==22:
+            require('327 ms' in group[0]['body'], 'network latency')
+    print('DIALOGUE PASS',len(packets),'panels,',sum('speaker' in p for p in packets),'attributed')
+
+
 def verify(root, save, version, audio):
     client = root/'Client'
     harbor = (client/'Harbor.zip').read_bytes()
@@ -72,6 +112,7 @@ def verify(root, save, version, audio):
     with ZipFile(root/'World/AmericanFlavor-World.zip') as world:
         safe(world)
         verify_radio(world, save, audio)
+        verify_dialogue(world, save)
         def fn(name):
             return world.read(save+"/datapacks/af/data/af/functions/"+name+".mcfunction").decode()
         # Compare the shipped commands, since later story modules rewrite scenes.

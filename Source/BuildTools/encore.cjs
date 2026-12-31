@@ -35,7 +35,7 @@ module.exports=({F,fn,cmd,live,at,iff,set,inc,menu,sound,title,J,txt})=>{
    fn('jam/light'+v+'_'+j,flash,sound('block.note_block.hat'),bar((j+1)+' / '+show.length+'   '+a.map(k=>colors[k]).join(' + ')+'    '+hint))
    beats.push(iff('#t',t,cmd('jam/light'+v+'_'+j)),...dim.map(x=>iff('#t',t+20,x)))
   })
-  beats.push(iff('#t',open,panel(label+' · 踩砖或选色，右键阿桑重听')))
+  beats.push(iff('#t',open,panel(label+' · 踩砖或选色，右键陈晓生重听')))
   fn('jam/tick'+v,beats)
   live.push(at(17,action(v,cmd('jam/tick'+v))))
   for(let k=1;k<=3;k++){

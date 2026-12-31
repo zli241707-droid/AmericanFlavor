@@ -146,6 +146,6 @@ exports.events=({F,live,fn,cmd,menu,say,iff,at,set,inc,sound,title,J,txt,dist,op
  fn('shell/surge',set('#wave',0),'execute unless entity @a[x=57.5,y=-29,z=22.5,distance=..2.7] run scoreboard players remove #shield af 1',checkpoint(57),sound('entity.generic.splash'),iff('#shield',0,cmd('shell/lose')))
  fn('shell/lose',set('#shield',3),set('#breach',0),set('#dive60',0),title('氧压归零','从蓝色重新开始，不重走货舱。'))
  fn('shell/win',set('#cargo',4),set('#night',0),set('#killshell',1),inc('#cash',150),inc('#trust'),cmd('cargo/clean'),'tp @a 64.5 64 42.5 180 0',title('曹子最后的菜单','打捞费 150 · 找回蜡烛盒'),say('七年前的收据背面是陈嘉乐的字。「就说是店里送的，别让他以为生日也要还钱。」'))
- F['use/22'].unshift(iff('#killshell',1,say('档案员   蜡烛盒上的水印跟签名一样。陈嘉乐。','@s')))
+ F['use/22'].unshift(iff('#killshell',1,say('刘长根   蜡烛盒上的水印跟签名一样。陈嘉乐。','@s')))
  F['last/155'].push(iff('#killshell',1,'particle flame 21.5 65.35 40.5 .2 0 .2 0 8 force'))
 }
