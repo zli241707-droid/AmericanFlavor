@@ -1,5 +1,17 @@
 # American Flavor · 美国风味：爱只在300ms后作数
 
+## 6.0.0-internal.9 · Okie，给谁留一份？
+
+[下载 Okie 开发版 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Okie/AmericanFlavor-6.0.0-internal.9-Okie-PCL.zip) · [安装与校验](Development/Okie/README.md)
+
+把下载的完整 ZIP 拖进 PCL，新建独立实例。根目录 Client 中保留的是 5.6 正式版。两版请分开安装，保留原来的存档。
+
+“Okie，到哪了？”嘉乐发消息的时候，你在去俄克拉荷马州上学的飞机上。
+
+万学斌、陈晓生、陈嘉乐和美国风味人用上了各自的游戏面孔。从第一人称按两次 F5 看主角，按 M → 联系人 → Okie · 我的学生证看四个人的同学录。坐机场巴士时留意便利亭的 66 号招牌。下车后可以用学生证前往红土小馆，替自己和一个朋友做洋葱堡。
+
+325 室断电后，右键冰箱照片，翻到背面找线索。手机的相机页可以重新查看。更多细节见[操作指南](Documentation/6.0/操作指南.md)。
+
 ## 6.0.0-internal.7 · 归途与短版配乐
 
 当前为开发分支。正式发布仍以现有正式标签为准。见[本次改动](Documentation/6.0/版本更新公告.md)与[验收记录](TEST_REPORT.md)。

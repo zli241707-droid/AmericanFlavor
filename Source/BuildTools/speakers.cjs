@@ -1,7 +1,7 @@
 // Keep authored speakers, device panels and narration separate on the wire.
 // Older say()/menu() calls encode the speaker as a delimited prefix. Normalize
 // those once at build time so the client never has to guess from displayed text.
-const actor=/^(美国风味人|风味人|CZW|陈嘉乐|嘉乐|陈晓生|刘长根|曹子|万学斌|小瑶绪|唐叔|教授|审核官|梅|机长|乘务员|小周|老马|夏|司机|快递员|门外的人|前台|店员|掌柜|房东)[\s：:/]+(.+)$/u
+const actor=/^(美国风味人|风味人|CZW|Okie|陈嘉乐|嘉乐|陈晓生|刘长根|曹子|万学斌|小瑶绪|唐叔|教授|审核官|梅|机长|乘务员|小周|老马|夏|司机|快递员|门外的人|前台|店员|掌柜|房东)[\s：:/]+(.+)$/u
 const device=new Map([
  [7,'环港快线'],[21,'macOS'],[22,'国服登录'],[23,'国服登录'],[30,'配电箱'],
  [41,'爵士夜校'],[51,'深海调查'],[61,'回忆'],[81,'潮汐电台'],[101,'手机'],
@@ -12,7 +12,7 @@ const device=new Map([
  [604,'二周目'],[608,'曹记夜班'],[716,'街区'],[740,'取景册'],[800,'东岸'],[822,'排练台'],
  [830,'325 室'],[840,'macOS'],[850,'沿港骑行'],[860,'曹记分店'],[908,'同行'],[915,'镜头'],
  [917,'回看'],[960,'放映室'],[961,'放映室'],[964,'放映室'],[1042,'留言簿'],[1046,'日程'],
- [1091,'零号冷库']
+ [1091,'零号冷库'],[1161,'学生证']
 ])
 module.exports=(packet,author='')=>{
  let body=packet.body.replace(/[\s↵]+$/u,''), label='', speaker=author
@@ -33,7 +33,7 @@ module.exports=(packet,author='')=>{
   else if(source){label=source[1];body=source[2]}
  }
  if(speaker){
-  packet.speaker=speaker==='嘉乐'?'陈嘉乐':speaker
+  packet.speaker=['美国风味人','风味人','CZW'].includes(speaker)?'Okie':speaker==='嘉乐'?'陈嘉乐':speaker
   packet.voice=1
  }else{
   packet.label=label||device.get(id)||(id?'选择':'旁白')

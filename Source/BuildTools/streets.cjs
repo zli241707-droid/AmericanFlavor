@@ -23,7 +23,7 @@ module.exports=(s,f,sign)=>{
   s(x,68,9,'sea_lantern')
  }
  for(const x of [-9,-7,-5])s(x,67,9,'cyan_concrete')
- note(-9,68,9,0,'ARRIVALS|AF 327 南昌|已到达|行李带 07')
+ note(-9,68,9,0,'OKLAHOMA|AF 327 南昌|已到达|行李带 07')
  note(-7,68,9,0,'AF 120 天津|延误七年|原因|等一位乘客')
  note(-5,68,9,0,'市区接驳|海关 → 行李|→ 售票处|跟随蓝线')
  // Unclaimed baggage, a lost and found office, and the belt motor housing.
@@ -127,6 +127,18 @@ module.exports=(s,f,sign)=>{
  s(56,65,15,'pumpkin')
  floor(53,16,55,16,64,'orange_carpet')
 
+ // Route 66 lunch counter on the market's east window. No obstruction on the sidewalk.
+ s(56,64,18,'smoker[facing=south,lit=true]')
+ s(56,65,18,'heavy_weighted_pressure_plate')
+ s(57,64,18,'red_terracotta')
+ note(57,65,18,0,'66 号洋葱堡|学生餐两份|一人一份|别把朋友忘了')
+ s(55,66,18,'lantern[hanging=true]')
+ for(const x of [51,57])post(x,16,69,74,brass)
+ const digits=['1110111','1000100','1110111','1010101','1110111']
+ for(let r=0;r<5;r++)for(let i=0;i<7;i++)
+  s(51+i,75-r,16,digits[r][i]==='1'?gold:'red_terracotta')
+ for(const x of [51,57])s(x,76,16,'redstone_torch')
+ note(53,69,17,0,'ROUTE 66|俄克拉荷马州|红土小馆|洋葱多加一倍')
  // Dorm 325. A wool cot does not alter the party's respawn point or advance global time.
  floor(62,11,63,11,64,'smooth_quartz_slab[type=top]')
  s(62,65,11,'white_carpet')

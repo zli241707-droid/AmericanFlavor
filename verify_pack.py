@@ -14,12 +14,15 @@ def require(ok, label):
 
 def safe(z):
     names = z.namelist()
-    require(len(names) == len(set(names)), 'duplicate entries')
+    require(len(names) == len({n.rstrip('/').casefold() for n in names}), 'case-insensitive duplicate entries')
     for name in names:
         path = PurePosixPath(name)
         require(not path.is_absolute() and '..' not in path.parts and not set('\\:') & set(name)
                 and path.name not in ('session.lock','server.jar','eula.txt')
-                and not {'playerdata','stats','advancements'} & set(path.parts[:2]), name)
+                and not any(part.lower() in {'playerdata','stats','advancements','screenshots',
+                    'launcher_accounts.json','accounts.json','servers.dat','usercache.json','options.txt'}
+                    for part in path.parts)
+                and path.suffix.lower() not in {'.jpg','.jpeg'}, name)
     require(z.testzip() is None, 'CRC')
 
 
@@ -46,6 +49,44 @@ def verify_radio(world, save, audio):
     print('RADIO MENU PASS',len(audio),'tracks')
 
 
+def verify_cast(ui):
+    root = Path(__file__).resolve().parent/'Source/Assets/Cast'
+    keys = ['wan','xiao','jiale','okie']
+    names = {'assets/afpocket/textures/cast/'+key+'.png' for key in keys}
+    require({n for n in ui.namelist() if '/textures/cast/' in n and not n.endswith('/')} == names, 'cast atlas scope')
+    require(not any(n.lower().endswith(('.jpg','.jpeg')) for n in ui.namelist()), 'unprocessed photo')
+    for name in names:
+        sheet = ui.read(name)
+        require(sheet==(root/name.split('/')[-1]).read_bytes() and
+                sheet[:8]==bytes.fromhex('89504e470d0a1a0a') and
+                sheet[16:24]==bytes.fromhex('0000020000000100'), 'head material '+name)
+    for name in ('Cast','CastHeads','CastHeads$Head','Griddle','Keepsake'):
+        require(ui.read('af/pocket/'+name+'.class').startswith(bytes.fromhex('cafebabe')),name)
+
+
+def verify_oklahoma(fn):
+    for tag, expected in [('seat0','wan'),('seat3','xiao'),('seat5','jiale')]:
+        require(any(tag in line and 'AFRole:"'+expected+'"' in line for line in fn('cast/set').splitlines()),tag+' actor')
+    require('AFRole' in fn('step/1') and 'kill @e[tag=seat5]' in fn('ending'),'empty seats')
+    for key, pos in [('wan','83.5 64 12.5'),('xiao','42.5 64 12.5')]:
+        require(any(line.startswith('summon villager '+pos+' ') and 'AFRole:"'+key+'"' in line
+                    for line in fn('props').splitlines()), key+' anchored')
+    for key, speaker in [('wan','万学斌'),('xiao','陈晓生'),('jiale','陈嘉乐')]:
+        require(any(speaker in line and 'AFRole:"'+key+'"' in line
+                    for line in fn('final/lastrain').splitlines()), key+' visitor')
+    for i,key in enumerate(('', 'wan', '', 'jiale')):
+        reel=fn('screen/reel'+str(i))
+        require(('AFRole:"'+key+'"' in reel) if key else 'AFRole' not in reel,'screen roles '+str(i))
+    require('俄克拉荷马州' in fn('lens/land') and 'ROUTE 66' in fn('lens/bus3'),'OK location')
+    require('af_okgrill' in fn('ok/props') and 'af:ok/use' in fn('interact'),'counter entry')
+    require('tag=af_host' in fn('hud') and 'facing entity @p' in fn('hud'),'turn to player')
+    require('minecraft:feather' not in fn('props') and 'af_seat"' in fn('props'),'cabin title sightline')
+    for i in range(1160,1173):
+        action='af_pick matches '+str(i)+' '
+        lines=[line for line in fn('pick').splitlines() if action in line]
+        require(len(lines)==1 and (i<1162 or i==1169 or ('af_grill' in lines[0] and 'distance=..3.9' in lines[0])),action)
+    print('CAST PASS four UV sheets, actor records, nicknames, Oklahoma counter')
+
 def verify_dialogue(world, save):
     prefix = save+'/datapacks/af/data/af/functions/'
     packets = []
@@ -69,9 +110,10 @@ def verify_dialogue(world, save):
         if actor:
             require(packet['voice']==1 and not re.match(re.escape(actor)+r'[\s：:/·]', packet['body']), 'speaker repeated '+path)
         packets.append(packet)
-    for name in ('刘长根','陈晓生'):
+    for name in ('刘长根','陈晓生','万学斌','陈嘉乐'):
         cards = [p for p in packets if p.get('speaker')==name]
         require(any(p['buttons'] for p in cards) and any(not p['buttons'] for p in cards),name+' story and choice')
+    require(any(p.get('speaker')=='Okie' for p in packets) and not any(p.get('speaker') in ('风味人','CZW','美国风味人') for p in packets), 'Okie alias')
     require(any(p.get('speaker')=='陈嘉乐' and p.get('context')=='七年前' and '我等你' in p['body']
                 for p in packets), 'flashback speaker')
     require(any(p.get('label')=='旁白' and '刘长根在门口' in p['body'] for p in packets), 'name in narration')
@@ -79,7 +121,9 @@ def verify_dialogue(world, save):
         group = [p for p in packets if p['buttons'] and p['buttons'][0]['id']==trigger]
         require(group and all(p.get('label')==label for p in group), label)
         if trigger==327:
-            require('325 室' in group[0]['buttons'][0]['name'], 'room number vs action id')
+            require(all('325 室' in p['buttons'][0]['name'] for p in group), 'room number vs action id')
+            require(any('锁亮了' in p['body'] for p in group) and
+                    any('一短，两长' in p['body'] for p in group), 'arrival vs return knock')
         if trigger==22:
             require('327 ms' in group[0]['body'], 'network latency')
     print('DIALOGUE PASS',len(packets),'panels,',sum('speaker' in p for p in packets),'attributed')
@@ -90,6 +134,14 @@ def verify(root, save, version, audio):
     harbor = (client/'Harbor.zip').read_bytes()
     with ZipFile(BytesIO(harbor)) as pack:
         safe(pack)
+        model=json.loads(pack.read("assets/af/models/item/item_frame.json"))
+        require(len(model["elements"])==5,"fridge print geometry")
+        for name in ("jiale","okie"):
+            require(pack.read("assets/af/textures/item/photo_"+name+".png")==
+                    (Path(__file__).parent/"Source/Assets/Cast"/(name+".png")).read_bytes(),"photo sheet "+name)
+            for side in ("north","south"):
+                require(any(element["faces"].get(side)=={"texture":"#"+name,"uv":[4,8,8,16]}
+                        for element in model["elements"]),"fridge print "+side+" "+name)
         sounds = json.loads(pack.read('assets/af/sounds.json'))
         require(set(sounds)==set(audio), 'sound events')
         for cue, spec in audio.items():
@@ -102,6 +154,7 @@ def verify(root, save, version, audio):
         jar = pocket.read(mod)
     with ZipFile(BytesIO(jar)) as ui:
         safe(ui)
+        verify_cast(ui)
         require(ui.read("af/pocket/menu-save.txt").decode("ascii")==save, "menu target")
         for name in ("HarborMenu","HarborMenu$Entry","Pocket","Pocket$Guide","Stage"):
             require(ui.read("af/pocket/"+name+".class").startswith(bytes.fromhex("cafebabe")),name)
@@ -115,6 +168,7 @@ def verify(root, save, version, audio):
         verify_dialogue(world, save)
         def fn(name):
             return world.read(save+"/datapacks/af/data/af/functions/"+name+".mcfunction").decode()
+        verify_oklahoma(fn)
         # Compare the shipped commands, since later story modules rewrite scenes.
         for i in range(5):
             cue = fn("time/5_"+str(40+i*65))
@@ -123,6 +177,9 @@ def verify(root, save, version, audio):
         require(blackout.count("招生办公室拒绝")==1 and "af:panel/item" not in blackout, "blackout duplicate")
         require("tag=!af_onDate" in fn("cross/check") and "#examStage" in fn("cross/check"),"date edge check")
         require("af_year60" in fn("restore") and "af:restore" in fn("timeout"),"exam cleanup")
+        for cue in ["time/17_10","time/17_34","time/17_58","jam/start1","jam/start2","jam/start3"]:
+            require(" title @a title " not in " "+fn(cue) and "#jamFrame" in fn(cue), "jam cue covers actor "+cue)
+        require("ui.jamFrame" in fn("pocket/update") and "ui.jamMask" in fn("pocket/update"),"jam timing")
         require(all("af:jam/missed" in fn("jam/orig"+str(k)) and "af:play" not in fn("jam/orig"+str(k))
                     for k in (1,2,3)), "jam retry reset")
         clues=fn("east/casehint")
@@ -164,10 +221,15 @@ def verify(root, save, version, audio):
             if path.endswith('PCL.zip'):
                 meta = json.loads(z.read('manifest.json'))
                 alt = json.loads(z.read('mcbbs.packmeta'))
-                require(meta['version']==alt['version']==version and meta['overrides']=='overrides'
+                expected = {folder+n for n in files} | {prefix+mod,'manifest.json','mcbbs.packmeta','overrides/PCL/Setup.ini'}
+                require(set(z.namelist())==expected, 'unexpected PCL override')
+                require(meta['manifestType']=='minecraftModpack' and meta['manifestVersion']==1
+                        and meta['files']==alt['files']==[] and meta['name']==alt['name']
+                        and meta['version']==alt['version']==version and meta['overrides']=='overrides'
                         and meta['minecraft']=={'version':'1.20.1','modLoaders':[{'id':'forge-47.4.29','primary':True}]}
                         and {a['id']:a['version'] for a in alt['addons']}=={'game':'1.20.1','forge':'47.4.29'},'PCL')
-                require(b'VersionArgumentIndieV2:True' in z.read('overrides/PCL/Setup.ini'),'PCL isolation')
+                require(z.read('overrides/PCL/Setup.ini').splitlines()==
+                        [b'VersionArgumentIndie:1',b'VersionArgumentIndieV2:True'],'PCL isolation')
             if path.endswith('mrpack'):
                 index = json.loads(z.read('modrinth.index.json'))
                 require(index['versionId']==version and index['dependencies']=={'minecraft':'1.20.1','forge':'47.4.29'},'Modrinth')

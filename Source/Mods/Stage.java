@@ -84,7 +84,7 @@ public final class Stage {
   }
   return result;
  }
- static int tint(Card c){return switch(c.who){case "陈晓生"->0xffcbb1ff;case "刘长根"->0xffa3dda4;case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
+ static int tint(Card c){Cast who=c.actor?Cast.speaker(c.who):null;if(who!=null)return who.color;return switch(c.who){case "刘长根"->0xffa3dda4;case "万学斌"->PINK;case "曹子","唐叔","小周"->GOLD;case "陈嘉乐","小瑶绪"->SEA;default->0xffbad0ff;};}
  static void reset(){
   creditsAt=previousFinish=-1;serial=0;scene=-1;room=-1;clock=0;toastEnd=0;active=null;pending=false;epoch=-1;choices.clear();queue.clear();log.clear();seen.clear();
  }
@@ -174,11 +174,17 @@ public final class Stage {
   }
   var a=t.m_128437_("panels",10);
   for(int i=a.size()-1;i>=0;i--){var c=a.m_128728_(i);if(get(c,"id")>serial)receive(decode(c));}
+  if(rehearsal(t)&&choices.removeIf(card->card.actions.stream().anyMatch(o->o.id>=41&&o.id<=43))&&choices.isEmpty()){
+   pending=false;if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
+  }
   if(q==16&&n==0&&choices.removeIf(card->card.actions.stream().anyMatch(o->
       o.id>=123&&o.id<=127&&get(t,"sub")!=1||(o.id==130||o.id==131)&&get(t,"sub")!=2))
       &&choices.isEmpty()){
    pending=false;if(mc().f_91080_ instanceof Dialog d&&!d.history)d.m_7379_();
   }
+  // Desk and panel data can arrive in either order in the same tick.
+  // Keep the projected menus on R, don't make Esc open them a second time.
+  if(mc().f_91080_ instanceof Pocket.Desk&&n==0&&q>=8&&q<=10)pending=false;
   if(mc().f_91080_==null&&(!pending||get(t,"cinema")!=0))playNext();
   else if(active!=null)start++;
   if(pending&&!choices.isEmpty()&&mc().f_91080_==null&&clock-lastChoice>=1&&get(t,"cinema")==0){pending=false;open(false);}
@@ -187,6 +193,8 @@ public final class Stage {
  static void portrait(GuiGraphics g,int x,int y,Card c){
   int tone=tint(c),hair=c.who.equals("曹子")?0xff713c32:0xff16233b;
   rect(g,x,y,29,29,0xff315064);
+  Cast who=c.actor?Cast.speaker(c.who):null;
+  if(who!=null){who.draw(g,x+1,y+1,27);return;}
   if(!c.actor){
    rect(g,x+6,y+6,17,16,tone);rect(g,x+8,y+8,13,12,BG);
    for(int i=0;i<3;i++)rect(g,x+10,y+10+i*3,i==2?5:9,1,tone);
@@ -197,12 +205,7 @@ public final class Stage {
   rect(g,x+20,y+5,4,7,hair);rect(g,x+14,y+8,5,2,hair);
   int lid=clock%73<3?1:3;
   rect(g,x+10,y+12,2,lid,INK);rect(g,x+17,y+12,2,lid,INK);
-  if(c.who.equals("万学斌"))rect(g,x+7,y+11,15,1,INK);
   if(c.who.equals("曹子"))rect(g,x+5,y+2,19,4,WHITE);
-  if(c.who.equals("陈晓生")){
-   rect(g,x+6,y+2,17,2,tone);
-   for(int dx:new int[]{4,21})rect(g,x+dx,y+10,4,7,tone);
-  }
   if(c.who.equals("刘长根")){
    rect(g,x+5,y+3,19,5,0xff506776);rect(g,x+3,y+7,21,2,INK);
    rect(g,x+13,y+4,3,2,GOLD);rect(g,x+18,y+23,5,3,WHITE);
@@ -227,7 +230,7 @@ public final class Stage {
   if(credits()){roll(g,w,h,state());return;}
   bars(g,w,h);caption(g,w,h-51);
   if(clock<toastEnd&&get(state(),"cinema")==0){String line=cut(toast,Math.min(w-24,247));rect(g,6,25,width(line)+12,18,BG);label(g,line,12,30,GOLD);}
-  if(!choices.isEmpty())label(g,"R  选项",8,h-17,SEA);
+  if(!choices.isEmpty())label(g,scene>=8&&scene<=10&&room==0&&Pocket.atDesk()?"B  电脑   /   R  更多":"R  选项",8,h-17,SEA);
  }
  static int cutId=-1;
  static long started;
@@ -281,6 +284,7 @@ public final class Stage {
  }
  static final class Dialog extends Screen {
   final boolean history;int index,top,selected;
+  int mouseX=-1,mouseY=-1;
   final List<Hit> hit=new ArrayList<>();
   Dialog(boolean h){super(Component.m_237113_(h?"回看":"对话"));history=h;}
   @Override public boolean m_7043_(){return false;}
@@ -289,12 +293,16 @@ public final class Stage {
   boolean radio(Card c){
    return !history&&c!=null&&c.actions.size()==12&&c.actions.get(0).id==81&&c.actions.get(11).id==83;
   }
+  boolean lamps(Card c){
+   return !history&&c!=null&&c.q==17&&c.room==0&&c.actions.size()==3&&
+     c.actions.get(0).id==41&&c.actions.get(1).id==42&&c.actions.get(2).id==43;
+  }
   void turn(int n){index=Math.max(0,Math.min(list().size()-1,index+n));selected=top=0;}
   void click(int id){
    if(id==-1){turn(1);return;}if(id==-2){turn(-1);return;}
    if(id==-3){m_7379_();return;}
    Card c=current();if(history||c==null||c.room!=room||c.q!=scene)return;
-   if(c.actions.stream().noneMatch(o->o.id==id))return;
+   if(!(id==1173&&lamps(c))&&c.actions.stream().noneMatch(o->o.id==id))return;
    choices.remove(c);active=null;queue.clear();pending=false;m_7379_();send(id);
   }
   void button(int a,int b,int w,int h,int id,String s,boolean sel){
@@ -309,16 +317,21 @@ public final class Stage {
    if(c==null){middle(g,"尚无记录 · Esc 返回",f_96543_/2,h/2,WHITE);return;}
    var lines=wrap(c.text,w-55);
    int head=28+Math.min(5,Math.max(2,lines.size()))*10,limit=Math.min(7,Math.max(2,(h-head-46)/19)),rows=history?0:Math.min(limit,c.actions.size());
-   boolean lamp=!history&&c.q==17&&c.room==0&&c.actions.size()==3&&c.actions.get(0).id==41;
-   if(lamp)head+=13;
+   boolean lamp=lamps(c);
+   if(lamp){head+=6;rows=1;limit=3;}
    boolean grid=radio(c)&&w>=270&&h>=head+6*19+35;
    if(grid){rows=6;limit=12;}
    int y=h-head-rows*19-35;
+   if(!history&&c.q==25&&c.room==0&&y>=80&&c.actions.stream().anyMatch(o->o.id==61||o.id==62)){
+    int l=f_96543_/2-54;
+    rect(g,l,y-74,108,68,0xfff6e8ca);
+    Keepsake.pair(g,l+6,y-68,32);
+   }
    rect(g,x,y,w,h-y-7,BG);rect(g,x,y,w,2,tint(c));portrait(g,x+8,y+10,c);
    label(g,history?"回看   /   "+c.heading():c.heading(),x+44,y+8,tint(c));
    if(lamp){
     int verse=Math.max(0,Math.min(3,get(state(),"verse60")));
-    int count=new int[]{3,4,4,5}[verse],done=Math.min(count,get(state(),verse==0?"code":"note60"));
+    int count=BEATS[verse],done=Math.min(count,get(state(),verse==0?"code":"note60"));
     int span=(w-56)/count;
     for(int i=0;i<count;i++)rect(g,x+44+i*span,y+head-12,span-3,4,i<done?SEA:i==done?GOLD:0xff34485a);
     label(g,(verse+1)+" / 4     "+done+" 拍已接",x+w-107,y+8,GOLD);
@@ -329,17 +342,27 @@ public final class Stage {
    selected=Math.max(0,Math.min(selected,c.actions.size()-1));
    top=Math.max(0,Math.min(top,Math.max(0,c.actions.size()-limit)));
    if(selected<top)top=selected;if(selected>=top+limit)top=selected-limit+1;
-   if(grid){
-    int cell=(w-16)/2;
-    for(int i=0;i<c.actions.size();i++){
-     int a=x+7+(i%2)*(cell+2),b=y+head+(i/2)*19;
-     Option o=c.actions.get(i);
-     String prefix=i<10?((i+1)%10)+"   ":"";
-     button(a,b,cell,17,o.id,prefix+o.label,mx>=a&&mx<a+cell&&my>=b&&my<b+17||selected==i);
-    }
-   }else for(int i=0;i<rows;i++){
-    int b=y+head+i*19;Option o=c.actions.get(i+top);
-    button(x+7,b,w-14,17,o.id,(i+1)+"   "+o.label,mx>=x+7&&mx<x+w-7&&my>=b&&my<b+17||selected==i+top);
+   // One focus for Enter, pointer and keyboard. A parked pointer must not
+   // undo a keyboard selection, or leave two highlighted answers.
+   int columns=lamp?3:grid?2:1,cell=(w-14-2*(columns-1))/columns;
+   if(mx!=mouseX||my!=mouseY){
+    mouseX=mx;mouseY=my;
+    int px=mx-x-7,py=my-y-head;
+    if(px>=0&&py>=0&&px/(cell+2)<columns&&px%(cell+2)<cell&&py/19<rows&&py%19<17)
+     selected=top+(py/19)*columns+px/(cell+2);
+   }
+   for(int i=0;i<rows*columns;i++){
+    int a=x+7+(i%columns)*(cell+2),b=y+head+(i/columns)*19;
+    Option o=c.actions.get(i+top);
+    String prefix=!grid?(i+1)+"   ":i<10?((i+1)%10)+"   ":"";
+    button(a,b,cell,17,o.id,prefix+o.label,selected==i+top);
+    if(lamp)rect(g,a+1,b+1,4,15,LAMP_INK[i]);
+   }
+   if(lamp){
+    int half=(w-16)/2;
+    button(x+7,h-29,half,16,1173,"0   重听本轮",false);
+    button(x+9+half,h-29,half,16,-3,"Esc   去踩砖",false);
+    return;
    }
    int bw=(w-18)/3;
    button(x+6,h-29,bw,16,-1,"← 上一条",false);button(x+9+bw,h-29,bw,16,-2,"下一条 →",false);button(x+12+bw*2,h-29,bw,16,-3,"Esc 返回",false);
@@ -355,6 +378,10 @@ public final class Stage {
    if(history||current()==null||current().actions.size()<=1)turn(delta>0?1:-1);else selected+=delta>0?-1:1;return true;
   }
   @Override public boolean m_7933_(int k,int scan,int mod){
+   if(lamps(current())){
+    if(k==48||k==320){click(1173);return true;}
+    if(k==263||k==262){selected=Math.floorMod(selected+(k==263?-1:1),3);return true;}
+   }
    if(k==263){turn(1);return true;}if(k==262){turn(-1);return true;}
    if(k==265||k==264){selected+=k==265?-1:1;return true;}
    Card c=current();

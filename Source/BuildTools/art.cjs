@@ -225,6 +225,23 @@ function art(dir){
   entries['assets/af/models/item/'+name+'.json']={parent:'minecraft:item/generated',textures:{layer0:'af:item/'+name}};
   entries['assets/af/textures/item/'+name+'.png']=png(16,16,(x,y)=>palette[rows[y][x]]);
  }
+ // The custom model on the fridge uses the same front UV (1/4,1/2 to 1/2,1)
+ // as the two actors. Both sides face the viewer regardless of display context.
+ const roles=['jiale','okie']
+ const folder=fs.existsSync(path.join(__dirname,'cast'))?path.join(__dirname,'cast'):path.join(__dirname,'..','Assets','Cast')
+ for(const role of roles)
+  entries['assets/af/textures/item/photo_'+role+'.png']=fs.readFileSync(path.join(folder,role+'.png'))
+ const sides=(texture,uv)=>({north:{texture,uv},south:{texture,uv}})
+ const model={ambientocclusion:false,gui_light:'front',
+   textures:{base:'af:item/item_frame',particle:'af:item/item_frame',jiale:'af:item/photo_jiale',okie:'af:item/photo_okie'},
+   elements:[{from:[0,0,7.75],to:[16,16,8.25],shade:false,faces:sides('#base',[0,0,16,16])}]}
+ for(const [i,role] of roles.entries()){
+  const x=i?8.33:3.08
+  const front={texture:'#'+role,uv:[4,8,8,16]}
+  model.elements.push({from:[x,6.48,7.67],to:[x+4.57,11.05,8.33],shade:false,faces:{south:front}},
+   {from:[16-x-4.57,6.48,7.67],to:[16-x,11.05,8.33],shade:false,faces:{north:front}})
+ }
+ entries['assets/af/models/item/item_frame.json']=model
  entries['pack.png']=png(128,128,(x,y)=>palette[icons[0][y>>3][x>>3]]||'167584');
  fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'resources.zip'),zip(entries));
  return {entries,preview:()=>png(480,480,(x,y)=>palette[icons[3*Math.floor(y/160)+Math.floor(x/160)][Math.floor(y%160/10)][Math.floor(x%160/10)]]||'687f96')};

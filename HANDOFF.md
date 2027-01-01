@@ -1,6 +1,12 @@
 # 美国风味 · 这次我真的到了
 
-正式基线为 v5.6.0（5ba3a5b），开发版本为 6.0.0-internal.8，目标分支 codex/af60-dinner。尚未正式发行。先核对远程及本地分支，避免把 main 的 5.6 包当作开发版。
+正式基线为 v5.6.0（5ba3a5b），开发版本为 6.0.0-internal.9，目标分支 codex/af60-dinner。尚未正式发行。先核对远程及本地分支，避免把 main 的 5.6 包当作开发版。
+
+## 6.0.0-internal.9 · Okie
+
+基线 39d9024。四张游戏用头部图集在 Source/Assets/Cast。项目方已授权公开，原始照片、设备路径和私人存档不进仓库。角色名、手机和 325 室合影由 Cast、CastHeads、Keepsake 与 cast.cjs 配合。餐台使用 Griddle 与 oklahoma.cjs。切换周目会清空个人餐台进度。保留 423a257 的音频。照常使用根目录 build.py，打包后运行 Tests/radio_ui.py 和 verify_pack.py。夜校的重听入口由 1173 和右键陈晓生共用，重听不重置已接对的拍子。详见 TEST_REPORT.md。
+
+完整体验用新实例和配套新地图。旧档只在隔离副本上试验，不能用新地图覆盖个人进度。街灯清单现由 world.cjs 提供，停电前会校验实际灯位。调整冰箱附近物体时，保持合影前和柜台东端的过道畅通。
 
 ## 6.0.0-internal.8 · 325 室
 

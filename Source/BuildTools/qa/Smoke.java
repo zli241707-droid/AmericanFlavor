@@ -52,6 +52,59 @@ public class Smoke extends Parse {
   if(score("#q")!=q)throw new AssertionError("expected "+q+" got "+score("#q"));
  }
 
+ static void lamp(int x,int y,int z,String block)throws Exception{
+  String here=call(level,"a_",call("gu","new",x,y,z)).toString();
+  if(!here.contains("minecraft:"+block+"}"))throw new AssertionError("expected "+block+" at "+x+" "+y+" "+z+" got "+here);
+ }
+ static Object okie(Object a,Object b,int week)throws Exception{
+  if(personal("PlayerA","grill")!=0||personal("PlayerA","ticket")!=0)throw new AssertionError("student pass did not reset");
+  int start=personal("PlayerA","cash"),credit=personal("PlayerA","credit");
+  pick(a,1167);pick(a,1162);
+  if(personal("PlayerA","grill")!=0||personal("PlayerA","cash")!=start)throw new AssertionError("remote order");
+  pick(a,1160);pick(a,1161);
+  if(Math.abs((double)call(a,"dn")-55.5)>1)throw new AssertionError("counter destination");
+  click(a,"okgrill");
+  if(personal("PlayerA","ticket")!=1||personal("PlayerA","grill")!=1)throw new AssertionError("open student meal");
+  pick(a,1163);pick(a,1166);
+  if(personal("PlayerA","grill")!=1)throw new AssertionError("skipped meat");
+  pick(a,1162);pick(a,1163);pick(a,1164);pick(a,1165);
+  if(personal("PlayerA","grill")!=3)throw new AssertionError("early release");
+  if(personal("PlayerA","sear")!=-1)throw new AssertionError("missing early hint");
+  pick(a,1170);pick(a,1172);tick(120);
+  if(personal("PlayerA","grill")!=9||personal("PlayerA","sear")!=28)throw new AssertionError("slow mode timeout");
+  pick(a,1172);if(personal("PlayerA","grill")!=1)throw new AssertionError("slow mode burn");
+  pick(a,1162);pick(a,1163);pick(a,1164);tick(75);
+  if(personal("PlayerA","grill")!=1)throw new AssertionError("charred onion retry");
+  pick(a,1162);pick(a,1163);pick(a,1164);move(a,66.5,26.5);tick(27);pick(a,1165);
+  if(personal("PlayerA","grill")!=3)throw new AssertionError("walk away during press");
+  click(a,"okgrill");
+  if(week==1){pick(a,1170);pick(a,1171);pick(a,1172);}
+  else pick(a,1164);
+  if(!solo){
+   if(personal("PlayerB","grill")!=0)throw new AssertionError("shared cooking state");
+   click(b,"okgrill");pick(b,1162);pick(b,1163);pick(b,1164);
+  }
+  tick(29);pick(a,1165);
+  if(personal("PlayerA","grill")!=5)throw new AssertionError("non-golden finish");
+  pick(a,1166);pick(a,1168);pick(a,1168);pick(a,1167);
+  if(personal("PlayerA","grill")!=8||personal("PlayerA","credit")!=credit+1||personal("PlayerA","cash")!=start)
+   throw new AssertionError("hold order or repeat payout");
+  if(!solo){
+   int wallet=personal("PlayerB","cash");
+   pick(b,1165);pick(b,1166);pick(b,1167);pick(b,1168);pick(b,1167);
+   if(personal("PlayerB","cash")!=wallet+66||personal("PlayerB","grill")!=7)
+    throw new AssertionError("jazz order or repeat sale");
+  }
+  if(!solo){
+   int paid=personal("PlayerB","cash");
+   call(list,"c",b);tick(1);b=join("PlayerB");tick(8);
+   click(b,"okgrill");pick(b,1167);pick(b,1168);
+   if(personal("PlayerB","grill")!=7||personal("PlayerB","cash")!=paid)throw new AssertionError("rejoin receipt");
+  }
+  check(6);
+  System.out.println("OKLAHOMA PASS "+(solo?"solo":"duo")+" cycle "+week);
+  return b;
+ }
  static void run(Path w)throws Exception{
   var storage=call("dyy","b",w.getParent());
   var access=call(storage,"c",w.getFileName().toString());
@@ -85,6 +138,7 @@ public class Smoke extends Parse {
   }
   click(a,"customs");pick(a,solo?10:15);check(2);
   click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
+  b=okie(a,b,week);
   click(a,"door");check(7);click(a,"pc");check(8);pick(a,630);
   if(week==0&&score("#night")!=0)throw new AssertionError("room gate");
   if(week==1){
@@ -97,7 +151,21 @@ public class Smoke extends Parse {
     click(a,"pc");System.out.println("Apartment loop and resume PASS");
   }pick(a,500);pick(a,501);pick(a,520);pick(a,566);pick(a,564);pick(a,571);pick(a,565);pick(a,572);pick(a,21);pick(a,22);pick(a,23);check(11);
   click(a,"lamp");click(b,"photo");check(13);click(a,"box");
-  pick(a,32);check(13);if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);click(a,"wire30");}else{pick(a,31);pick(a,32);pick(a,30);}check(14);
+  lamp(72,65,11,"redstone_lamp");lamp(66,66,18,"chiseled_stone_bricks");lamp(46,68,23,"black_concrete");
+  pick(a,32);check(13);pick(a,31);lamp(62,68,10,"sea_lantern");lamp(66,68,13,"black_concrete");
+  pick(a,30);check(13);lamp(62,68,10,"black_concrete");
+  if(solo){click(a,"wire31");tick(12);click(a,"wire32");tick(12);}
+  else {
+   // B is still reading the print at the other end of the dorm. A remote
+   // menu replay must not close a physical circuit from the fridge.
+   pick(a,31);pick(b,32);lamp(66,68,13,"black_concrete");
+   click(b,"wire32");tick(12);
+  }
+  lamp(66,68,13,"sea_lantern");lamp(66,67,19,"black_concrete");
+  if(solo)click(a,"wire30");else pick(a,30);
+  check(14);lamp(66,67,19,"sea_lantern");lamp(72,65,11,"ochre_froglight");lamp(46,68,23,"sea_lantern");
+  lamp(54,68,23,"air");lamp(64,68,23,"air");lamp(66,66,18,"chiseled_stone_bricks");
+  System.out.println("325 LIGHTS PASS "+(solo?"solo":"duo")+" cycle "+week);
   click(a,"door");check(15);
   if(week==0)phone(b);else pick(b,1110);
   pick(a,1110);System.out.println("NIGHT="+score("#night")+" trip="+score("#trip"));check(16);
@@ -222,18 +290,52 @@ public class Smoke extends Parse {
   click(a,"cook");pick(a,140);pick(a,143);tick(55);click(a,"cook");click(a,"table");if(personal("PlayerA","cash")!=beforeShift+100)throw new AssertionError("shift "+score("#sub"));
   if(solo){click(a,"cook");if(score("#slot")!=2)throw new AssertionError("gig overwritten");pick(a,140);pick(a,143);tick(245);if(score("#sub")!=8)throw new AssertionError("burn");pick(a,143);tick(60);click(a,"cook");click(a,"table");}click(a,"club");tick(5);if(score("#slot")!=0)throw new AssertionError("concert");
   if(!((Set<?>)call(a,"ag")).contains("af_stage_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_stage_audio")))throw new AssertionError("club scope");
-  click(a,"club");tick(140);
+  click(a,"club");
+  {
+  int j=0;
+  for(int bit:new int[]{2,1,4}){
+   int frame=12+j*24; tick(frame-score("#t"));
+   if(score("#jamMask")!=bit||score("#jamFrame")!=j+2)throw new AssertionError("cue "+frame);
+   lamp(new int[]{42,39,45}[j],68,9,new String[]{"red","blue","yellow"}[j]+"_stained_glass");
+   tick(18);if(score("#jamMask")!=0)throw new AssertionError("held lamp");j++;
+  }
+  }
+  tick(140-score("#t"));
+  if(score("#jamFrame")!=0)throw new AssertionError("stale cue");
   if(solo){for(int x:new int[]{42,40,44}){move(a,x+.5,x==42?16.5:14.5);tick(3);}}else{
    pick(a,42);pick(a,43);
    if(score("#code")!=1||score("#t")<80)throw new AssertionError("jam lost correct beat");
-   move(b,42.5,13.5);tick(2);pick(b,41);pick(a,43);
-   System.out.println("Jam recovery without replay PASS");
+   move(b,42.5,13.5);tick(2);pick(b,1173);
+   if(score("#jamFrame")!=1||score("#code")!=1)throw new AssertionError("teammate replay");
+   int clock=score("#t");pick(a,1173);
+   if(score("#t")<=clock)throw new AssertionError("overlapping replay reset time");
+   tick(90-score("#t"));
+   if(score("#code")!=1||score("#jamFrame")!=0)throw new AssertionError("replay lost hit");
+   pick(b,41);pick(a,43);
+   System.out.println("JAM REPLAY PASS teammate kept first note");
   }
+  int round=0;
   for(int[] response:new int[][]{{3,2,1,3},{2,1,3,2},{3,2,1,2,3}}){
-   tick(220);check(17);
-   for(int note:response)pick(a,40+note);
+   int[] masks=new int[][]{{4,1,2,4},{5,6,3,5},{1,2,4,2,1}}[round++];
+   for(int i=0;i<masks.length;i++){
+    tick(57+i*29-score("#t"));
+    if(score("#jamMask")!=masks[i]||score("#jamFrame")!=i+2)throw new AssertionError("verse "+round+" cue "+i);
+    for(int n=0;n<3;n++)lamp(39+n*3,68,9,(masks[i]&(1<<n))==0?"black_concrete":new String[]{"blue","red","yellow"}[n]+"_stained_glass");
+   }
+   tick(220-score("#t"));check(17);
+   if(score("#jamFrame")!=0||score("#jamMask")!=0)throw new AssertionError("stale stage");
+   for(int noteIndex=0;noteIndex<response.length;noteIndex++){
+    pick(a,40+response[noteIndex]);
+    if(noteIndex==0&&round==2){
+     click(b,"club");
+     if(score("#note60")!=1||score("#jamFrame")!=1)throw new AssertionError("teacher replay");
+     tick(220-score("#t"));
+     if(score("#note60")!=1||score("#jamFrame")!=0)throw new AssertionError("lost duet");
+    }
+   }
   }
   check(18);
+  System.out.println("STAGE CUES PASS physical lamps and HUD");
   if(score("#night")!=13)throw new AssertionError("studio entry");
   click(a,"af53tape53");click(a,"af53stem1");click(a,"af53listen");pick(a,730);
   if(score("#night")!=13)throw new AssertionError("missing phone track accepted");

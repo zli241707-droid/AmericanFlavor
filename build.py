@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'Source' / 'BuildTools'
-VERSION = '6.0.0-internal.8'
+VERSION = '6.0.0-internal.9'
 SAVE = 'Reel60-Definitive'
 NAME = '美国风味 · 爱只在300ms后作数 ' + VERSION
 
@@ -93,6 +93,11 @@ def main():
                 copy = work/path.relative_to(SOURCE)
                 copy.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(path,copy)
+        if args.deps:
+            (work/'cast').mkdir()
+            for key in ('wan','xiao','jiale','okie'):
+                name = key+'.png'
+                shutil.copyfile(ROOT/'Source/Assets/Cast'/name,work/'cast'/name)
         if args.full:
             for cue in json.loads((work/'audio/audio.json').read_text(encoding='utf8')):
                 file = SOURCE/'audio'/(cue+'.ogg')

@@ -181,14 +181,15 @@ def build(javac, jar_bin, jars, dry_run):
 def compile_into(stage, javac, jar_bin, jars, dry_run):
     here = Path(__file__).resolve().parent
     out = here / "build" / OUT_JAR
-    for name in ("Pocket.java", "Stage.java", "HarborMenu.java", "mods.toml"):
+    for name in ("Pocket.java", "Stage.java", "HarborMenu.java", "Cast.java", "CastHeads.java", "Griddle.java", "Keepsake.java", "mods.toml"):
         if not (here / name).is_file():
             fail(5, "源码文件缺失: %s（本脚本需与 compile55.ps1 位于同一目录）"
                     % (here / name))
     classpath = os.pathsep.join(str(p) for p in jars)
     javac_cmd = [str(javac), "-encoding", "UTF-8", "-proc:none", "--release", "17",
                  "-classpath", classpath, "-d", str(stage),
-                 str(here / "Pocket.java"), str(here / "Stage.java"), str(here / "HarborMenu.java")]
+                 str(here / "Pocket.java"), str(here / "Stage.java"), str(here / "HarborMenu.java"),
+                 str(here / "Cast.java"), str(here / "CastHeads.java"), str(here / "Griddle.java"), str(here / "Keepsake.java")]
     jar_cmd = [str(jar_bin), "--create", "--file", str(stage.parent / OUT_JAR),
                "-C", str(stage), "."]
     print("compile-mac: 工作目录 %s" % here)
@@ -240,6 +241,15 @@ def menu_assets(stage, here):
             '{"theme":{"sounds":[{"name":"afpocket:theme","stream":true,"volume":0.55}]}}',
             encoding="utf-8")
         (package / "theme.flag").write_text("afpocket:theme", encoding="ascii")
+    cast = assets/'textures'/'cast'
+    cast.mkdir()
+    source = here/'cast' if (here/'cast').is_dir() else here.parent/'Assets'/'Cast'
+    for key in ('wan','xiao','jiale','okie'):
+        name = key+'.png'
+        data = (source/name).read_bytes()
+        if data[:8] != bytes.fromhex('89504e470d0a1a0a') or struct.unpack('>II',data[16:24]) != (512,256):
+            fail(6, 'Invalid head UV sheet '+key)
+        (cast/name).write_bytes(data)
     paint(gui)
 
 

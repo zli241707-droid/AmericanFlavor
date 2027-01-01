@@ -9,17 +9,28 @@ from zipfile import ZipFile
 
 # These stand-ins live only in the test directory. No game libraries or graphics context required.
 STUBS = {
+    'resources.ResourceLocation': 'record ResourceLocation(String mod, String path) {}',
     'network.chat.Component': 'interface Component {static MutableComponent m_237113_(String s){return null;}}',
     'network.chat.MutableComponent': 'class MutableComponent implements Component {}',
     'client.gui.screens.Screen': '''class Screen {
         public int f_96543_,f_96544_;
         public Screen(Component title){}
         public void m_7379_(){}
+        public boolean m_7933_(int key,int scan,int mods){return false;}
+        public boolean m_7920_(int key,int scan,int mods){return false;}
     }''',
     'client.gui.GuiGraphics': '''class GuiGraphics {
         public static String lastBeat="";
+        public java.util.List<String> textures=new java.util.ArrayList<>();
+        public void m_280411_(ResourceLocation t,int x,int y,int w,int h,float u,float v,int sw,int sh,int tw,int th){
+            if(u<0||v<0||sw!=sh||u+sw>tw||v+sh>th||w!=h)throw new AssertionError("bad UV");
+            textures.add(t.mod()+":"+t.path());
+        }
         public java.util.List<String> drawn;
-        public void m_280509_(int x,int y,int r,int b,int color){}
+        public java.util.Map<Integer,java.awt.Rectangle> panels;
+        public void m_280509_(int x,int y,int r,int b,int color){
+            if(panels!=null)panels.put(color,new java.awt.Rectangle(x,y,r-x,b-y));
+        }
         public int m_280056_(Font font,String text,int x,int y,int color,boolean shadow){
             if(drawn!=null)drawn.add(text);
             if(text.endsWith("拍已接"))lastBeat=text;
@@ -36,6 +47,7 @@ STUBS = {
         public LocalPlayer f_91074_=new LocalPlayer();
         public Font f_91062_=new Font();
         public Screen f_91080_;
+        public void m_91152_(Screen s){f_91080_=s;}
         public ClientPacketListener m_91403_(){return new ClientPacketListener();}
     }''',
     'client.multiplayer.ClientPacketListener': '''class ClientPacketListener {
@@ -51,7 +63,7 @@ STUBS = {
         public CompoundTag m_128728_(int i){return get(i);}
     }''',
     'nbt.CompoundTag': '''class CompoundTag {
-        public static int night,q,finished,act,bits,sub,exam,file,seals,verse,hits,cleared=1;
+        public static int grill,night,q,finished,act,bits,sub,exam,file,seals,verse,hits,cleared=1;
         public java.util.Map<String,String> strings=new java.util.HashMap<>();
         public java.util.Map<String,Integer> numbers=new java.util.HashMap<>();
         public ListTag buttons=new ListTag();
@@ -59,7 +71,7 @@ STUBS = {
         public ListTag m_128437_(String k,int type){return buttons;}
         public boolean m_128441_(String k){return true;}
         public CompoundTag m_128469_(String k){return this;}
-        public int m_128451_(String k){if(numbers.containsKey(k))return numbers.get(k);if(k.equals("verse60"))return verse;if(k.equals("code")||k.equals("note60"))return hits;if(k.equals("sub"))return sub;if(k.equals("exam"))return exam;if(k.equals("cleared12"))return cleared;if(k.equals("case54"))return file;if(k.equals("seal54"))return seals&1;if(k.equals("print54"))return seals>>1;if(k.equals("act12"))return act;if(k.matches("code[ABC]"))return (bits>>(k.charAt(4)-65))&1;return k.equals("night")?night:k.equals("q")?q:k.equals("finished")?finished:0;}
+        public int m_128451_(String k){if(numbers.containsKey(k))return numbers.get(k);if(k.equals("grill"))return grill;if(k.equals("okhere")||k.equals("ticket"))return grill>0?1:0;if(k.equals("verse60"))return verse;if(k.equals("code")||k.equals("note60"))return hits;if(k.equals("sub"))return sub;if(k.equals("exam"))return exam;if(k.equals("cleared12"))return cleared;if(k.equals("case54"))return file;if(k.equals("seal54"))return seals&1;if(k.equals("print54"))return seals>>1;if(k.equals("act12"))return act;if(k.matches("code[ABC]"))return (bits>>(k.charAt(4)-65))&1;return k.equals("night")?night:k.equals("q")?q:k.equals("finished")?finished:0;}
     }''',
 }
 IMPORTS = ''.join('import net.minecraft.'+name+';\n' for name in STUBS)

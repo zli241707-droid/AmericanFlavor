@@ -35,10 +35,11 @@ F.missedtrain.push(unlock('cellar','精酿守望者'))
 const dock=menu('macOS   •   程序坞',[['访达',500],['邮件',560],['浏览器',561],['相册',562],['备忘录',563],['航班',564],['签证',565],['日历',506],['钱包',503],['地图',504],['移动窗口',566],['国服登录',21]])
 F['use/7'].pop();F['use/7'].push(dock);F['use/8'].push(dock)
 const pages=[['邮件','曹子   一月才放假，记得等我。'],['浏览器','北海道换乘查询   新千岁 → 札幌 → 小樽'],['相册','生日照背面   冰箱里给你留了位置。'],['备忘录','排练密码   低 · 高 · 中'],['航班','可预订十二月底或一月同行。'],['签证','提前准备流水，普通件需要复印。']]
-const show=(a,b)=>['kill @e[tag=macwin]','summon text_display 66.5 65.75 10.65 {Tags:["macwin"],alignment:"left",background:-803592134,billboard:"center",line_width:195,text:'+J(J(['',txt('●  ●  ●     '+a+'\n','gold'),txt(b,'white')]))+'}']
+const show=(a,b)=>['kill @e[tag=macwin]','summon text_display 66.5 65.75 10.65 {Tags:["macwin"],transformation:{scale:[0.46f,0.46f,0.46f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},alignment:"left",background:-803592134,billboard:"center",line_width:195,text:'+J(J(['',txt('●  ●  ●     '+a+'\n','gold'),txt(b,'white')]))+'}']
 for(let [i,[a,b]] of pages.entries())action(560+i,mac,...show(a,b),say(b,'@s'),i===4?menu('机票意向',[['十二月',570],['等到一月',571]]):i===5?menu('签证材料',[['预填流水',572]]):dock)
 files.forEach(([a,b],i)=>F['tap/'+(510+i)].push(...show(a,b)))
-F['step/8'].push(...show('访达','Macintosh HD   /   CZW'))
+// A projection is created only when a file is actually selected.
+F['step/8'].push('kill @e[tag=macwin]')
 for(let n of [570,571])action(n,mac,set('#booked',n-569),say(n===571?'一月同行席已留。':'十二月出发。曹子还没放假。','@s'),dock)
 action(572,mac,set('#pre',1),say('已预填。办理时间增加 15 秒。','@s'),dock)
 F.deadline.push(iff('#pre',1,inc('#deadline',300)))

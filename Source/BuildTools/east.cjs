@@ -85,7 +85,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  const check=(g,c)=>'execute '+g+' run '+c
  const town='if score #night af matches 0 if score #q af matches 6.. unless score #q af matches 24..26'
  const free=town+' unless score #exam af matches 1.. unless score #oven af matches 1.. unless score #finish af matches 1'
- 
+
  const close=(x,z,r=5,y=64)=>'if entity @s[x='+(x+.5)+',y='+y+',z='+(z+.5)+',distance=..'+r+']'
  const test=(k,v)=>'if score #'+k+' af matches '+v
  const sub=(v,c)=>iff('#sub',v,c)
@@ -100,7 +100,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  }
  const cache='case54 seal54 print54 forgery54 quay54 lift54 cold54 gig54 beat54 timer54 first54 second54 record54 stage54 chase54 gap54 fare54 post54 ring54 bed54 flat54 jazz54 group54'
  F.init.push(...cache.split(' ').map(k=>set('#'+k,0)))
- F['step/6'].push(say('沿港公路向东通车。手机「东岸」可叫车、查看街区委托。'))
+ F['step/6'].push(say('唐叔  Okie，M → 联系人 → 我的学生证能领学生餐。'))
  const east=menu('东岸 · 只接本人',[['档案馆',800],['合奏厅',801],['货场',802],['地铁',803],['回公寓站',804],['委托',805]])
  F.phone.push(check(free,east),iff('#finished',1,iff('#finish',1,east)))
  const move=(id,g,...args)=>opt(id,town+' unless score #exam af matches 1.. unless score #oven af matches 1.. '+g,args)
@@ -137,7 +137,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
   'data remove storage af:phone history[24]',id===812?set('#wan',1):inc('#trust'),inc('#history'),say(id===812?'万学斌  下次我先举手。答错了你也笑我一次。':'万学斌  你倒挺会给人留面子。给自己也留点。'),say('下一站 · 机场站对面的曹记。'))
  // Collect the missing order by steering a freight trolley above physical containers.
  const dock=(v,c)=>iff('#quay54',v,c)
- 
+
  F['step/21'].push(set('#quay54',1),say('小周  先别去学校。东岸货场有箱货，签收人已经不在了。'))
  F['use/21']=[dock(3,call('enrol',F['use/21'])),dock('..2',note('先用手机去东岸货场，查清最后一份订单。'))]
  F['nav/21'].push(dock('1..2',bar('手机 → 货场 · 查看箱单，操纵吊车')))
@@ -185,7 +185,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  F['last/116'].push(iff('#jazz54',1,say('陈嘉乐  两个手柄都充好了。明天你挑游戏。')))
  // Platform zero. One runner or a relay. A missed switch only rewinds one platform.
  const subway=(c)=>iff('#night',18,c),segment=(n,c)=>iff('#stage54',n,c)
- 
+
  F['step/23'].push(say('站牌上多了一站。手机选地铁，到东岸追上那列车。'))
  F['nav/23'].push(iff('#fare54',0,bar('手机 → 地铁 · 到站厅右键检票机')))
  F['use/23']=[iff('#fare54',0,note('站牌熄灭了。先去东岸的零号线取回被退回的消息。')),iff('#fare54',1,call('fight',F['use/23']))]
@@ -260,7 +260,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  move(851,close(107,22),'execute as @e[tag=af_hire54] unless data entity @s Passengers run kill @s','tag @s remove owner54',note('空鞍已归还。'))
  F.join.push('tag @s remove owner54')
  // Counter at the old loading bay. Choose the size of the order and respond to changes in demand.
- 
+
  const market=menu('曹记东岸分店 · 船班决定客流',[['看潮位',860],['小箱 15',861],['包船 45',862],['上火 / 起锅',863],['分剩菜',864]])
  node('stall',94,39,'曹记东岸 · 承包柜台','smoker',iff('#quay54','..2',note('货场恢复运营后开张。')),dock(3,market))
  const op=(id,g,...a)=>move(id,test('quay54',3)+' '+close(94,39)+' '+g,a)

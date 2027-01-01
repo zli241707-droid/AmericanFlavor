@@ -2,6 +2,7 @@ module.exports=({F,dialogue,live,pick,fn,cmd,menu,say,when,go,at,iff,set,inc,tit
 // Keep server timing for navigation, but only panel packets carry speech.
 let serial=0
 const line=(a,b)=>{
+ if(['美国风味人','风味人','CZW'].includes(a))a='Okie'
  const id=++serial
  dialogue.set('talk/'+id,{who:a,body:b})
  fn('talk/'+id,'data modify storage af:phone history prepend value '+J(a+'  '+b),'data remove storage af:phone history[24]',set('#speech',id),set('#frame',0))
@@ -36,12 +37,12 @@ fn('time/0_1',sound('block.fire.ambient'),'effect give @a blindness 2 0 true')
 fn('time/0_56',line('曹子','今天几个人？'))
 fn('time/0_122',line('老马','算上风味人，六个。'))
 fn('time/0_182',line('曹子','明白。五副碗筷。'),'kill @e[tag=dish4]',set('#ready',1),sound('block.note_block.bit'))
-when(0,202,'tp @a 22.5 65 37.3 17 19',menu('陈嘉乐    到哪了？',[['马上到',100]],'@a'))
-fn('first',menu('陈嘉乐    到哪了？',[['马上到',100]]))
+when(0,202,'tp @a 22.5 65 37.3 17 19',menu('陈嘉乐    Okie，到哪了？',[['马上到',100]],'@a'))
+fn('first',menu('陈嘉乐    Okie，到哪了？',[['马上到',100]]))
 action(100,'if score #old af matches 0 if score #ready af matches 1',go(1),line('风味人','马上到。'),set('#flight',1),unlock('fly','国际航班'))
 when(1,34,'tp @a -1.5 64 0.5 90 4',sound('entity.minecart.riding',.5),line('机长','距离目的地还有十三个小时。'))
 when(1,97,'effect give @a blindness 4 0 true',title('AMERICAN FLAVOR','爱只在300ms后作数'))
-when(1,171,'tp @a 0.5 64 1.5 0 0','time set 9000',set('#flight',0),line('乘务员','国服延迟 327 毫秒。对此深表遗憾。'))
+when(1,171,'tp @a 0.5 64 1.5 0 0','time set 9000',set('#flight',0),line('乘务员','欢迎来到俄克拉荷马州。国服延迟 327 毫秒，深表遗憾。'))
 F['use/1']=[iff('#flight',0,F['use/1'][0])]
 F.phone=F.phone.filter(l=>!l.includes('af:hint')&&!l.includes('通讯录')&&!l.includes('潮汐电台'))
 F.phone.push(iff('#q','1..',menu('潮汐   ·   按 T 选择',[['账单',101],['日程',102],['消息',3],['地图',5],['目标',1],['脱困',2],['点歌',80],['信件',6]])))
@@ -56,13 +57,13 @@ fn('thanks',set('#settled',1),inc('#credit',3),unlock('pay','欠债还钱'),line
 for(let n of [105,106,107])action(n,'if score #debt af matches 1.. unless score #remind af matches 1..',inc('#delay'),set('#remind',100),'scoreboard players remove #credit af 1',n===106?[line('风味人','你知道美国独立战争为什么爆发吗？'),set('#retort',57)]:line('陈嘉乐',n===105?'上月的下个月，是今天。':'看见那个已读了。'),iff('#delay','3..',unlock('broke','信用破产')))
 live.push(iff('#retort',1,'function af:retort'),...['retort','remind','clock','exam'].map(k=>iff('#'+k,'1..','scoreboard players remove #'+k+' af 1')))
 fn('retort',line('陈嘉乐','我知道我为什么要爆发。'))
-fn('messages',say('陈嘉乐    上号。五缺一。还有，钱什么时候还？','@s'),iff('#finish','1..',say('七年前   陈嘉乐    没事，我等你。','@s')))
+fn('messages',say('陈嘉乐    Okie，上号。五缺一。还有，钱什么时候还？','@s'),iff('#finish','1..',say('七年前   陈嘉乐    没事，我等你。','@s')))
 action(102,'','tellraw @s '+J(['',txt('曹记夜班 · 剩余秒数 '),score('seconds'),txt('   失约 '),score('late')]),menu('给曹子回话',[['马上到',110],['在路上了',111],['刚出门',112],['快了',113],['今天有事',114],['下次一定',115]]))
 for(let n=110;n<=115;n++)action(n,'if score #clock af matches 1..',n>=114?[set('#clock',0),set('#cancel',1),line('曹子','谢谢你提前说。我把你那份退了。')]:[set('#promise',n),line('曹子','行。信你这一次。')])
 F.hud.push('scoreboard players operation #seconds af = #clock af',set('#rate',20),'scoreboard players operation #seconds af /= #rate af')
 live.unshift(iff('#clock',1,cmd('miss')))
 fn('miss',inc('#late'),'scoreboard players remove #credit af 2',line('曹子','生蚝凉了。五副碗筷就够了。'),unlock('five','五副碗筷'),'kill @e[tag=dish4]')
-F['step/7'].push(line('陈嘉乐','上号。五缺一。还有，钱什么时候还？'))
+F['step/7'].push(line('陈嘉乐','Okie，上号。五缺一。还有，钱什么时候还？'))
 fn('letter',go(16),line('陈嘉乐','钱呢？'),set('#clock',3600),say('曹子   夜班留你三分钟。先去上课，来不及就手机取消。'))
 F['time/16_65'][0]='title @a times 5 50 10'
 fn('time/16_65',title('信用危机','手机 → 账单   /   借款 300'),F['time/16_65'].at(-1),'kill @e[tag=af_mail]')
@@ -72,7 +73,7 @@ fn('class',menu('教授   哪件事发生得最早？',[['攻占巴士底狱',12
 for(let n of [121,122])subpick(n,0,'wan',set('#ego',20),unlock('update','历史更新了'),line('万学斌','你不是历史很厉害吗？'),cmd('class'))
 subpick(120,0,'wan',inc('#history'),set('#sub',1),set('#silence',90),'execute as @a[scores={af_cue=6}] run function af:music/clear',line('教授','上周四，谁在这间教室替你签的到？'))
 live.push(iff('#silence','1..','scoreboard players remove #silence af 1'),iff('#silence',43,'function af:mock'),iff('#silence',1,'execute as @a at @s if entity '+dist('wan',9)+' run function af:argue'))
-fn('mock','execute as @a at @s if entity '+dist('wan',8)+' run tp @s ~ ~ ~ facing 83.5 65.5 12.5',line('万学斌','就这？怎么，今天历史更新了？'),set('#ego',0))
+fn('mock','execute as @a at @s if entity '+dist('wan',8)+' run tp @s ~ ~ ~ facing 83.5 65.5 12.5',line('万学斌','就这？Okie，今天历史更新了？'),set('#ego',0))
 fn('argue',menu('万学斌    就这？',[['冷静解释',123],['质疑题目',124],['引经据典',125],['听不懂',126],['我跟你爆了',127]]))
 for(let n=123;n<=127;n++)action(n,near('wan')+' if score #sub af matches 1 if score #silence af matches 0',set('#sub',2),set('#exam',700),set('#stance',n),n===127?[unlock('rage','我跟你爆了'),sound('entity.lightning_bolt.thunder')]:[iff('#stancePoint',0,inc('#history')),set('#stancePoint',1),line('万学斌',n===126?'那我讲中文。':'那就拿证据说话。')],cmd('quiz'))
 fn('quiz',menu('黑板   1789 年的法国，哪张票是伪造的？',[['三级会议',130],['拿破仑加冕礼',131]]))

@@ -18,9 +18,14 @@ module.exports=(set,fill,sign)=>{
  for(let z of [23,30])strip(-13,z,90,z,'light_gray_concrete')
  for(let x=-13;x<89;x+=6)strip(x,27,x+1,27,Y)
  for(let x of [19,42,65,83])for(let z=24;z<=30;z+=2)strip(x-1,z,x+1,z,'white_concrete')
- for(let x of [24,34,54,64,76,88])lamp(x,22)
+ for(const x of module.exports.roadLamps)lamp(x,22)
  for(let x of [13,37,49,59,72,87])lamp(x,31,-1)
- for(let x of [28,51,57,74]){strip(x-1,20,x+1,22,'grass_block');tree(x,21,5,x===74?'cherry':'oak')}
+ // Two low wildflower beds leave the Route 66 sign visible from a seated bus.
+ for(const x of [51,57]){
+  strip(x-1,21,x+1,21,'grass_block')
+  set(x-1,64,21,'allium');set(x,64,21,'orange_tulip');set(x+1,64,21,'azure_bluet')
+ }
+ for(let x of [28,74]){strip(x-1,20,x+1,22,'grass_block');tree(x,21,5,x===74?'cherry':'oak')}
  // Across the bay: double-deck highway and red cable bridge
  for(let x=-54;x<=86;x+=10){fill(x,59,-36,x+1,70,-34,M);fill(x,69,-39,x+1,70,-31,M)}
  strip(-55,-40,90,-30,G,71);for(let z of [-40,-30])strip(-55,z,90,z,'stone_brick_wall',72)
@@ -81,7 +86,7 @@ module.exports=(set,fill,sign)=>{
  for(let z of [10,17]){set(-11,64,z,'barrel');pot(-11,z,65,'azalea_bush')}
  strip(5,13,11,17,'polished_blackstone',64);strip(6,14,10,16,I,64)
  for(let x of [6,8,10]){set(x,65,14,x===8?O:R);set(x,66,14,'polished_blackstone_button[face=floor]')}
- set(8,64,17,'blue_concrete');note(6,17,'02|行李转盘|南昌 → 西岸|无人认领 7 年',65)
+ set(8,64,17,'blue_concrete');note(6,17,'02|行李转盘|南昌 → 俄州|无人认领 7 年',65)
  fill(14,64,16,17,66,16,'blue_concrete')
  for(let x of [14,16]){set(x,65,16,L);set(x,64,17,'barrel[facing=south]')}
  note(14,17,'03|车票 07 路|单程票|不出售返程',65)
@@ -95,7 +100,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [60,63])for(let z of [36,40])post(x,z,67,'spruce_log')
  strip(59,35,64,41,'warped_slab',68);strip(60,36,63,37,'barrel',64)
  for(let x of [60,61,62])set(x,64,40,'barrel[facing=up]')
- note(61,40,'潮汐日报|生蚝再涨 327%|今日限购|一人半只',65)
+ note(61,40,'俄州内河港|驳船换卡车|生蚝涨 327%|限购半只',65)
  for(let x of [72,76])strip(x,36,x,46,W,63);strip(73,35,75,47,'dark_oak_planks',63);strip(74,34,74,48,R,63)
  fill(73,64,40,75,65,43,Q);strip(73,40,75,43,F,65);strip(72,39,76,44,O,66);post(74,42,70,'iron_bars',67);set(74,71,42,L)
  // Boarded-up internet cafe
@@ -106,7 +111,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [27,29,31]){set(x,64,11,T);set(x,65,11,K);seat(x,13,'south','dark_oak')}
  for(let z of [10,14,16])set(26,64,z,'cobweb')
  note(30,19,'五缺一网吧|停业第七年|遗失会员卡|请到港口认领')
- panel(29,69,18,'我的天津大学|西岸异地招生|专业服从调剂|年份也是')
+ panel(29,69,18,'我的天津大学|俄州异地招生|专业服从调剂|年份也是')
  // Jazz theatre, gold relief, suspended marquee, stage and upright piano
  strip(35,5,49,18,T);rim(35,5,49,18,64,'purple_terracotta',71);strip(35,5,49,18,D,72)
  for(let x of [35,37,39,45,47,49]){post(x,19,71,'polished_blackstone_bricks');post(x,19,70,'ochre_froglight',68);set(x,71,19,'gold_block')}
@@ -139,10 +144,10 @@ module.exports=(set,fill,sign)=>{
  strip(64,9,68,9,T,64);set(66,65,9,K);set(66,66,9,'black_carpet');set(65,65,9,'stone_pressure_plate');pot(68,9,65,'cactus')
  seat(66,11,'south','dark_oak');post(69,8,66,'bookshelf');set(68,64,8,'lectern[facing=south]');note(64,9,'自学爵士|从入门到|互删好友|第七版',65)
  set(60,64,12,'smooth_quartz_slab');set(60,64,13,'warped_slab')
- set(71,64,11,M);set(71,65,11,'observer[facing=south]');set(72,65,11,'redstone_lamp')
+ set(71,64,11,M);set(71,65,11,'observer[facing=south]');set(72,65,11,'ochre_froglight')
  strip(64,13,68,16,'cyan_carpet',64);for(let x=63;x<=65;x++)seat(x,17,'south','birch')
  set(69,64,16,'blue_concrete');set(70,64,16,'light_gray_concrete');post(72,16,65,'oak_leaves[persistent=true]');set(72,64,16,'composter')
- strip(60,15,62,15,I,64);post(60,15,65,I);note(61,15,'合影背面|陈嘉乐比了个五|我比了个一|拍摄者未知',65);pot(60,15,65,'red_tulip')
+ strip(60,15,62,15,I,64);post(60,15,65,I);note(60,16,'相纸收据|双人快照|拍摄者未知|补印两张',64,10);pot(60,15,65,'red_tulip')
  for(let [x,z] of [[66,13],[62,10],[70,16]])set(x,68,z,L)
  // The US flavor laboratory, North entrance
  strip(33,34,52,47,Q);rim(33,34,52,47,64,'white_stained_glass',69);strip(33,34,52,47,Q,70);strip(32,33,53,34,C,69)
@@ -168,5 +173,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [-4,3,8,18,24,29,80,87])tree(x,39,6)
  require('./streets.cjs')(set,fill,sign)
 }
+// Read by the blackout sequence as well. Keep both poles out of the Route 66 shot.
+module.exports.roadLamps=Object.freeze([24,34,46,60,76,88])
 
 

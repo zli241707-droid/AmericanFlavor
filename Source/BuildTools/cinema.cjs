@@ -23,12 +23,19 @@ module.exports=({F,fn,live,pick,cmd,iff,at,set,inc,title,sound,say,menu,J})=>{
  F['time/0_182'].push('particle dust 0.88 0.72 0.46 0.6 21.5 65.1 41.5 .19 .1 .18 .01 12')
  F['tap/100'].push('effect give @a blindness 2 0 true',sound('entity.minecart.riding',0.55))
  scene('cabin','太平洋上空  /  07A',flight,'t',34,96,[-.45,64,.48,81,1],[-1.38,64,.48,93,3])
- scene('land','潮汐港  /  327 ms',flight,'t',129,169,[.5,64,-4.5,4,3],[.5,64,.33,0,1])
+ scene('land','俄克拉荷马州  /  327 ms',flight,'t',129,169,[.5,64,-4.5,4,3],[.5,64,.33,0,1])
  const bus=q(5)
  live.splice(0,live.length,...live.filter(c=>!(typeof c==='string'&&c.includes('~0.125 64 26.5'))))
- for(const [i,a,b,ya,yb,label] of [[0,1,65,148,192,'07 环港线'],[1,66,145,192,180,'爵士学院'],[2,146,221,180,142,'夜班招生'],[3,222,302,142,204,'公寓街'],[4,303,362,204,180,'下一站  /  325 室']]){
+ // Track the storefronts to the north of the road, then tilt up for the rooftop shield.
+ for(const [i,a,b,ya,yb,label,pa,pb] of [
+   [0,1,65,213,190,'OKLAHOMA  /  07 环港线',-7,-8],
+   [1,66,129,191,152,'五缺一网吧  /  停业第七年',-8,-6],
+   [2,130,221,209,151,'陈晓生  /  爵士夜校',-9,-10],
+   [3,222,302,211,160,'ROUTE 66  /  红土小馆',-31,-30],
+   [4,303,362,211,180,'下一站  /  325 室',-7,-3]
+ ]){
   const start=20.5+(a-1)/8,end=20.5+b/8
-  scene('bus'+i,label,bus,'t',a,b,[start,64,26.5,ya,-6],[end,64,26.5,yb,-4])
+  scene('bus'+i,label,bus,'t',a,b,[start,64,26.5,ya,pa],[end,64,26.5,yb,pb])
  }
  live.push(at(5,'execute as @a[tag=af_freecam] at @s run tp @s ~0.125 64 26.5'))
  scene('chalk','历史没有如果',q(16)+' if score #sub af matches 1','silence',45,85,[84.65,64,14.4,149,2],[84.65,64,14.4,176,-7],'@a[tag=!af_freecam,x=83,y=64,z=12,distance=..9]')

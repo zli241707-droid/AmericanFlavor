@@ -57,7 +57,7 @@ exports.events=({F,fn,cmd,pick,live,set,inc,iff,sound,say,title,menu,J,txt})=>{
   const z=[0,14,28,41][i],id=i+1
   select(961+i,showing+' if score #film56 af matches 0'+(i===3?' if score #watched0 af matches 1 if score #watched1 af matches 1 if score #watched2 af matches 1':''),'reel'+i)
   fn('screen/reel'+i,'kill @e[tag=reelcast]',set('#film56',id),set('#roll56',0),'tp @a 107.5 -7 '+(z+2.5)+' 180 3',
-    'summon villager 102.5 -7 '+(z-1.5)+' {Tags:["reelcast","reelactor"],Silent:1b,NoAI:1b,Invulnerable:1b,Rotation:[-65f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:'+job+'",level:3}}',
+    'summon villager 102.5 -7 '+(z-1.5)+' {'+require('./cast.cjs').hand(who)+'Tags:["reelcast","reelactor"],Silent:1b,NoAI:1b,Invulnerable:1b,Rotation:[-65f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:'+job+'",level:3}}',
     'summon item_display 107.5 -5.65 '+(z-2.5)+' {Tags:["reelcast"],item:{id:"minecraft:'+item+'",Count:1b},billboard:"center"}',title(name,who+'  /  未发送'),sound('block.lever.click'),inc('#cut56'),'data modify storage af:feed ui.focus set value '+J({name,ax:102,ay:-6,az:z-2,bx:107,by:-6,bz:z-2}))
   const phase=[]
   for(let t=1;t<=64;t++)phase.push(iff('#roll56',t,'tp @e[tag=reelactor] '+(102.5+2.45*Math.sin(t*Math.PI/128)).toFixed(2)+' -7 '+(z-1.5)+' '+(-65+t*.35).toFixed(2)+' 3'))

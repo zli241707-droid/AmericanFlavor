@@ -9,12 +9,16 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-internal.8",
+    "version": "6.0.0-internal.9",
     "save": "Reel60-Definitive",
     "compiled": [
       "Pocket",
       "Stage",
-      "HarborMenu"
+      "HarborMenu",
+      "Cast",
+      "CastHeads",
+      "Griddle",
+      "Keepsake"
     ],
     "offlineUI": true,
     "archiveVerification": true,
@@ -24,16 +28,16 @@
     "embeddedDuo": true,
     "coldstoreSolo": true,
     "coldstoreDuo": true,
-    "pclSHA256": "bf1efd266ef80b76dced6a116223ae14606496285a43a8174297c4fbcb753d1d",
+    "pclSHA256": "1cca9745a92866c357cbb600bc57dc21730fad990ade587349cbbba537b1a84f",
     "clientImported": false,
     "manualClear": false,
     "released": false,
-    "walkthrough": "Fresh isolated Forge session from PCL archive to customs. No launcher import or manual clear.",
+    "walkthrough": "Isolated Forge sessions on intermediate builds through apartment, classroom and jazz club. Final client launched, final jazz layout checked offline only. No PCL import or manual clear.",
     "parseErrors": 0,
     "verifiedTracks": 10,
-    "functions": 2358,
-    "commands": 13075,
-    "worldFilesPerPackage": 2371
+    "functions": 2390,
+    "commands": 13349,
+    "worldFilesPerPackage": 2403
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",

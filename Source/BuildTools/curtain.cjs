@@ -87,7 +87,7 @@ module.exports=({F,fn,cmd,set,inc,iff,at,say,sound,J,txt,menu,pick,title,live})=
   'weather rain 75',sound('item.armor.equip_leather'),marker('lastrain','檐下 · 右键撑伞',21.5,64,32.5),
   object('lastrain','lantern',21.5,64.8,32.5),say('风味人  他以前就站在这个门口。'))
  take(1041,near(18.5,37.5)+' '+test('rejoin60',0),cmd('final/book'))
- const person=(name,profession,type)=>'summon villager 21.5 64 31.7 {Tags:["lastSet","lastVisitor"],CustomName:'+label(name,'gold')+',CustomNameVisible:1b,Silent:1b,NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f],VillagerData:{type:"minecraft:'+type+'",profession:"minecraft:'+profession+'",level:2}}'
+ const person=(name,profession,type)=>'summon villager 21.5 64 31.7 {'+require('./cast.cjs').hand(name)+'Tags:["lastSet","lastVisitor"],CustomName:'+label(name,'gold')+',CustomNameVisible:1b,Silent:1b,NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f],VillagerData:{type:"minecraft:'+type+'",profession:"minecraft:'+profession+'",level:2}}'
  touch('lastrain',21.5,32.5,test('rejoin60',1),set('#rejoin60',2),'kill @e[tag=lastrain]',
   sound('block.wooden_door.open'),object('lastRainProp','blue_banner',22.35,65.25,31.85,1.15),
   path(0,person('送信的小周','fisherman','snow')),path(0,say('小周  这封信你写了七年。自己签收吧。')),

@@ -33,6 +33,99 @@ public class RadioUI {
         dialog.m_88315_(g,-1,-1,0);
         return dialog;
     }
+    static void cast(int w,int h){
+        var canvas=new GuiGraphics();
+        canvas.drawn=new ArrayList<>();
+        String[] speakers={"万学斌","陈晓生","陈嘉乐","风味人","CZW","美国风味人","Okie","嘉乐"};
+        String[] names={"wan","xiao","jiale","okie","okie","okie","okie","jiale"};
+        for(int i=0;i<names.length;i++){
+            var who=Cast.speaker(speakers[i]);
+            check(who!=null&&names[i].equals(who.key),"alias "+speakers[i]);
+            canvas.textures.clear();
+            var c=new Stage.Card(1,0,0,speakers[i],"在吗？",List.of(),true);
+            Stage.portrait(canvas,2,2,c);
+            check(canvas.textures.equals(List.of("afpocket:textures/cast/"+names[i]+".png")),"face "+speakers[i]);
+        }
+        check(Cast.author("七年前  陈嘉乐  过来")==null&&Cast.author("陈嘉乐  过来")==Cast.JIALE,"archive identity");
+        check(Cast.guest("okie")==null&&Cast.guest("guest")==null&&Cast.speaker("刘长根")==null,"generic skins");
+        canvas.textures.clear();
+        Stage.portrait(canvas,0,0,new Stage.Card(1,0,0,"旁白","万学斌走了",List.of(),false));
+        check(canvas.textures.isEmpty(),"narration face leak");
+        var p=new Pocket.Phone(8);p.f_96543_=w;p.f_96544_=h;
+        for(int i=0;i<5;i++){
+            canvas.textures.clear();canvas.drawn.clear();
+            p.m_88315_(canvas,-1,-1,0);
+            checkBounds(p.buttons.stream().map(r->new java.awt.Rectangle(r.x(),r.y(),r.w(),r.h())).toList(),w,h);
+            if(i==0)check(canvas.textures.size()==4,"contacts");
+            else{
+                var selected=Cast.values()[i-1];
+                check(canvas.textures.get(0).endsWith("/"+selected.key+".png")&&canvas.drawn.contains(selected.name),"photo "+selected.key);
+                if(selected==Cast.OKIE)check(canvas.drawn.contains("俄克拉荷马州"),"state label");
+            }
+            if(i==4)break;
+            int action=-120-i;
+            var hit=p.buttons.stream().filter(r->r.action()==action).findFirst().orElseThrow();
+            p.m_6375_(hit.x()+3,hit.y()+2,0);
+            check(p.page==13,"yearbook");
+        }
+        sent.clear();
+        var grill=new Griddle();grill.f_96543_=w;grill.f_96544_=h;
+        for(int i=1;i<=9;i++){
+            CompoundTag.grill=i;
+            canvas.drawn.clear();
+            grill.m_88315_(canvas,-1,-1,0);
+            if(i==3){
+                Griddle.sync(Pocket.state());
+                grill.m_6375_(w/2-40,grill.y+140,0);
+                expect(1164);
+                grill.m_6348_(0,0,0);check(sent.isEmpty(),"wait for pressure acknowledgement");
+                CompoundTag.grill=4;Griddle.sync(Pocket.state());expect(1165);
+                Griddle.sync(Pocket.state());check(sent.isEmpty(),"double release");
+                CompoundTag.grill=3;
+                grill.m_7933_(32,0,0);grill.m_7933_(32,0,0);expect(1164);
+                CompoundTag.grill=4;
+                grill.m_7920_(32,0,0);expect(1165);
+                CompoundTag.grill=3;
+                grill.m_7933_(257,0,0);expect(1170);
+                grill.m_6375_(w/2+40,grill.y+140,0);expect(1170);
+                grill.m_6348_(0,0,0);
+            }
+            if(i==9){
+                grill.m_7933_(49,0,0);grill.m_7933_(49,0,0);expect(1171);
+                grill.m_7920_(49,0,0);
+                grill.m_6375_(w/2+40,grill.y+140,0);expect(1172);
+                grill.m_6348_(0,0,0);
+            }
+            if(i==6){grill.m_7933_(50,0,0);expect(1168);grill.m_7920_(50,0,0);}
+            if(i==7||i==8)check(canvas.drawn.contains(i==7?"陈晓生":"陈嘉乐"),"meal receipt");
+        }
+        int q=CompoundTag.q,night=CompoundTag.night;
+        CompoundTag.night=0;CompoundTag.grill=8;CompoundTag.q=12;
+        var album=new Pocket.Phone(6);album.f_96543_=w;album.f_96544_=h;
+        album.m_88315_(canvas,-1,-1,0);
+        check(album.buttons.stream().noneMatch(r->r.action()==-106),"photo unlocked early");
+        CompoundTag.q=13;
+        album.m_88315_(canvas,-1,-1,0);
+        checkBounds(album.buttons.stream().map(r->new java.awt.Rectangle(r.x(),r.y(),r.w(),r.h())).toList(),w,h);
+        var print=album.buttons.stream().filter(r->r.action()==-106).findFirst().orElseThrow();
+        album.m_6375_(print.x()+2,print.y()+2,0);
+        var m=(Keepsake)Pocket.mc().f_91080_;m.f_96543_=w;m.f_96544_=h;
+        canvas.drawn.clear();canvas.textures.clear();
+        m.m_88315_(canvas,-1,-1,0);
+        check(canvas.textures.equals(List.of("afpocket:textures/cast/jiale.png","afpocket:textures/cast/okie.png")),"fridge portrait");
+        check(canvas.drawn.contains("这一份，换我给你留。"),"missing callback");
+        m.m_7933_(32,0,0);m.m_7933_(32,0,0);m.m_7920_(32,0,0);
+        canvas.drawn.clear();canvas.textures.clear();
+        m.m_88315_(canvas,-1,-1,0);
+        check(m.back&&canvas.textures.isEmpty()&&canvas.drawn.stream().anyMatch(s->s.contains("门灯")),"missing clue");
+        m.m_6375_(m.x+7,m.y+40,0);
+        check(!m.back,"click flip");
+        m.m_7379_();check(Pocket.mc().f_91080_ instanceof Pocket.Phone cam&&cam.page==6,"album return");
+        Pocket.mc().m_91152_(null);
+        check(sent.isEmpty(),"replay changed the story");
+        CompoundTag.q=q;CompoundTag.night=night;CompoundTag.grill=0;
+        System.out.println("CAST & OKIE UI PASS "+w+"x"+h);
+    }
     static void headings(int w,int h) {
         // Missing speaker and label simulate an old world sending an unclassified packet.
         String[][] cases={
@@ -106,6 +199,18 @@ public class RadioUI {
         checkBounds(phone.buttons.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
         var panel=open(card,w,h);
         check(panel.hit.size()==15,"panel controls");
+        var target=panel.hit.get(3);
+        panel.m_88315_(g,target.x()+2,target.y()+2,0);
+        check(panel.selected==3,"grid hover");
+        panel.m_7933_(265,0,0);
+        panel.m_88315_(g,target.x()+2,target.y()+2,0);
+        check(panel.selected==2,"stationary pointer stole keyboard focus");
+        var question=open(new Stage.Card(4,0,0,"陈晓生","给谁？",
+           List.of(new Stage.Option(1167,"夜校"),new Stage.Option(1168,"嘉乐")),true),w,h);
+        target=question.hit.get(1);
+        question.m_88315_(g,target.x()+2,target.y()+2,0);
+        check(question.selected==1,"list hover");
+        panel=open(card,w,h);
         checkBounds(panel.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
         for (int i=0;i<ids.length;i++) {
             int id=ids[i];
@@ -193,11 +298,46 @@ public class RadioUI {
         for(int verse=0;verse<4;verse++){
             CompoundTag.verse=verse;
             CompoundTag.hits=verse+1;
+            var shown=new CompoundTag();
+            shown.numbers.put("q",17);shown.numbers.put("night",0);
+            var strip=new GuiGraphics();strip.drawn=new ArrayList<>();strip.panels=new HashMap<>();
+            for(int mask=0;mask<=6;mask++){
+                shown.numbers.put("jamFrame",mask==0?1:2);shown.numbers.put("jamMask",mask);
+                check(Pocket.rehearsal(shown),"missing stage display");
+                strip.panels.clear();strip.drawn.clear();
+                Pocket.scoreStrip(strip,w,h,shown);
+                check(strip.drawn.contains(Pocket.RULES[verse])&&strip.drawn.contains("陈晓生"),"missing cue");
+                check(strip.drawn.containsAll(List.of("1  蓝","2  红","3  金")),"accessible cues");
+                ArrayList<java.awt.Rectangle> bars=new ArrayList<>();
+                for(int n=0;n<3;n++){
+                   var box=strip.panels.get(Pocket.LAMP_INK[n]);
+                   check((box!=null)==((mask&(1<<n))!=0),"lit pad "+mask);
+                   if(box!=null){check(box.x>=w/2+54&&box.y+box.height<h/2&&box.y>=h/4,"obstructs face");bars.add(box);}
+                }
+                checkBounds(bars,w,h);
+            }
+            shown.numbers.put("jamFrame",0);
+            check(!Pocket.rehearsal(shown),"answer phase covered");
             var play=open(new Stage.Card(60,17,0,"陈晓生","照亮灯顺序接拍",notes,false),w,h);
             check(GuiGraphics.lastBeat.equals((verse+1)+" / 4     "+(verse+1)+" 拍已接"),"lamp progress");
-            check(play.hit.size()==6,"lamp controls");
+            check(play.hit.size()==5,"lamp controls");
+            var lane=play.hit.get(0);
+            check(lane.y()>h/2&&play.hit.get(1).y()==lane.y()&&play.hit.get(2).y()==lane.y(),"keys should align below face");
+            check(play.hit.get(3).id()==1173&&play.hit.get(4).id()==-3,"replay or floor unavailable");
+            Stage.scene=17;Stage.room=0;
+            play.m_7933_(263,0,0);check(play.selected==2,"lamp left");
+            play.m_7933_(262,0,0);check(play.selected==0,"lamp right");
+            play.m_7933_(48,0,0);expect(1173);
+            var repeated=open(new Stage.Card(61,17,0,"陈晓生","重听",notes,false),w,h);
+            var again=repeated.hit.get(3);
+            repeated.m_6375_(again.x()+2,again.y()+2,0);expect(1173);
+            for(int n=0;n<3;n++){
+               var keyboard=open(new Stage.Card(62+n,17,0,"陈晓生","接拍",notes,false),w,h);
+               keyboard.m_7933_(49+n,0,0);expect(41+n);
+            }
             checkBounds(play.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
         }
+        Stage.scene=0; Stage.room=0;
         CompoundTag.verse=CompoundTag.hits=0;
         Stage.choices.clear();
         System.out.println("JAM UI PASS "+w+"x"+h);
@@ -253,6 +393,7 @@ public class RadioUI {
         }
         var card=new Stage.Card(1,Stage.scene,Stage.room,"潮汐电台",args[0],options,false);
         for(int[] size:new int[][]{{320,240},{427,240},{640,360}}){
+            cast(size[0],size[1]);
             headings(size[0],size[1]);
             run(card,size[0],size[1]);
         }
