@@ -54,7 +54,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   fn('pier/gate'+id,iff('#q',16,cmd('pier/'+path)), 'execute unless score #q af matches 16 if score #finished af matches 1 run function af:pier/'+path)
  }
  fn('pier/brief','execute unless score #accept60 af matches 1.. run function af:pier/offer')
- fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('曹子：嘉乐的包裹被扣了。帮我把它取回来。↵全队同行，临时简单难度。进场领装备，蓝灯回血，手机可撤离。',[['准备好了',1091],['暂不接单',1092]],'@a'))
+ fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('曹子：嘉乐的包裹被扣了。帮我把它取回来。↵25 秒内全员确认。简单难度，进场领装备，蓝灯回血，手机可撤离。',[['准备好了',1091],['暂不接单',1092]],'@a'))
  fn('pier/ready',iff('#accept60','1..','tag @s add pierOK'),
    'execute if score #accept60 af matches 1.. unless entity @a[tag=!pierOK] run function af:pier/start',
    iff('#accept60','1..',say('正在等队友确认。','@s')))

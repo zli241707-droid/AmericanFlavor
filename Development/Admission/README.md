@@ -1,12 +1,12 @@
-# 美国风味 · 6.0.0-internal.10
+# 美国风味 · 6.0.0-internal.11
 
-[下载选校篇 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Admission/AmericanFlavor-6.0.0-internal.10-PCL.zip) · [SHA256](SHA256.txt)
+[下载选校篇 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Admission/AmericanFlavor-6.0.0-internal.11-PCL.zip) · [SHA256](SHA256.txt)
 
 Minecraft Java 1.20.1 · Forge 47.4.29 · Java 17。此包为开发版。
 
-请把下载的完整 ZIP 拖进 PCL，使用独立实例名 AF-Admission-10。若拖放无响应，从本地整合包导入界面选择同一 ZIP。启动后选「继续游戏」进入内置新世界。请保留旧存档，联机双方安装同一版本。
+请把下载的完整 ZIP 拖进 PCL，使用独立实例名 AF-Admission-11。若拖放无响应，从本地整合包导入界面选择同一 ZIP。首次选「开始游戏」进入内置世界，保存退出后再选「继续游戏」。请保留旧存档，联机双方安装同一版本。
 
-天津飞往俄州。过海关后，右键七号行李带的蓝箱，点学校查看当年的结果。点「下一页」或按右方向键，选择天津职业学院确认录取。左方向键可以返回。收起面板后，回到箱子旁重新打开。组队时各自翻页，一人确认后全队继续。
+天津飞往俄州。过海关后，右键七号行李带的蓝箱，点学校查看当年的结果。点「下一页」，选择天津职业学院确认录取。点「上一页」可以返回。收起面板后，回到箱子旁重新打开。组队时各自翻页，一人确认后全队继续。
 
 中途回来忘了正在查什么，按 M → 委托 → 事情经过。这里按当前进度回顾线索，可以直接打开地图。
 

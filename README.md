@@ -1,5 +1,11 @@
 # American Flavor · 美国风味：爱只在300ms后作数
 
+## 6.0.0-internal.11 · 站牌让路
+
+[下载站牌修复版 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Admission/AmericanFlavor-6.0.0-internal.11-PCL.zip) · [安装与校验](Development/Admission/README.md)
+
+跨洋延迟战开场收起站牌和文字，最后回中时可以直接看清路面。胜败结算时，站在模型里的玩家先移到站牌旁，再恢复站牌。零号冷库接单页补上了全队确认的 25 秒时限。
+
 ## 6.0.0-internal.10 · 下一页才是录取通知书
 
 [下载选校篇 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Admission/AmericanFlavor-6.0.0-internal.10-PCL.zip) · [安装与校验](Development/Admission/README.md)

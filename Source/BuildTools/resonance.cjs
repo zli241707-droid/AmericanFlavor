@@ -11,6 +11,16 @@ module.exports=({F,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})=>{
  const bell=sound('block.amethyst_block.chime'),click=sound('block.note_block.hat')
  const restore='scoreboard players operation #life af = #capacity af'
  F['east/fight'].push(set('#first60',0),'scoreboard players operation #capacity af = #life af')
+ // Park the station bell and its label below the road, including after a prop reload.
+ // The invisible interaction target stays in place for the next attempt.
+ const station=(y,dy)=>'execute as @e[tag=af_prop,x=66.5,y='+y+',z=26.5,distance=..0.6] at @s run tp @s ~ ~'+dy+' ~'
+ const park=station(65.7,-5)
+ F['step/24'].push(park)
+ F.props.push(at(24,park))
+ for(const path of ['win','fail']){
+  const exit=path==='win'?'66.5 64 24.5 180 8':'66.5 64 28.5 180 15'
+  F[path].push('tp @a[x=66.5,y=64,z=26.5,distance=..1.8] '+exit,station(60.7,5))
+ }
  const plans=[
   ['接通两端','踩金色发信，再到绿格接收。可分头站位。',[[L,R]]],
   ['记住位置','记住金格。熄灯后回到原位，避开紫色假包。',[[D,C]]],

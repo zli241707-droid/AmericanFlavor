@@ -197,6 +197,13 @@ def verify(root, save, version, audio):
             return world.read(save+"/datapacks/af/data/af/functions/"+name+".mcfunction").decode()
         verify_oklahoma(fn)
         verify_admission(fn)
+        park = 'tag=af_prop,x=66.5,y=65.7,z=26.5,distance=..0.6] at @s run tp @s ~ ~-5 ~'
+        require(park in fn('step/24') and any('#q af matches 24 ' in line and park in line for line in fn('props').splitlines()), 'station clearance on start/reload')
+        for route in ('win','fail'):
+            end = fn(route)
+            safe_pos = end.find('tp @a[x=66.5,y=64,z=26.5,distance=..1.8]')
+            restore = end.find('tag=af_prop,x=66.5,y=60.7,z=26.5,distance=..0.6] at @s run tp @s ~ ~5 ~')
+            require(0 <= safe_pos < restore, 'station clearance on '+route)
         # Compare the shipped commands, since later story modules rewrite scenes.
         for i in range(5):
             cue = fn("time/5_"+str(40+i*65))
