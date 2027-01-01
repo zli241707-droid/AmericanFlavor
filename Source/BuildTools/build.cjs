@@ -60,38 +60,38 @@ when(0,1,sound('entity.minecart.riding',0.5),title('','女士们，先生们，�
 when(0,56,title('15:27','当地时间下午三点二十七分。地面温度十七摄氏度。'))
 when(0,122,title('327 ms','当前国服英雄联盟延迟三百二十七毫秒。'))
 when(0,182,title('','对此我们深表遗憾。'),sound('block.note_block.bit'),set('#ready',1),say('陈嘉乐发来三条消息。按 1，对空气右键。'))
-fn('first',say('陈嘉乐  15:27  ▸ 到了没？\n上号。\n五缺一。'),title('欢迎来到美利坚','南昌 → 潮汐港   /   请携带好自己的时差'),go(1))
+fn('first',say('陈嘉乐  15:27  ▸ 到了没？\n上号。\n五缺一。'),title('欢迎来到美利坚','天津 → 俄州   /   请携带好自己的时差'),go(1))
 tel.push(iff('#old',0,iff('#ready',1,cmd('first'))),iff('#old',0,iff('#ready',0,say('飞行模式  ·  请等候降落提示音','@s'))),iff('#old',15,cmd('letter')),cmd('hint'),
 menu('潮汐  /  通讯录    陈嘉乐 · 江西',['定位','脱困','消息','关系','地图','信件'].map((s,i)=>[s,i+1])))
 fn('phone',tel)
 pick.push(['hint','safe','messages','friends','map','read'].map((s,i)=>'execute if score @s af_pick matches '+(i+1)+' run function af:'+s))
 fn('friends','tellraw @s '+J(['',txt('陈嘉乐 · 共同记忆  '),{score:{name:'#trust',objective:'af'}},txt('   我的协助  '),{score:{name:'@s',objective:'af_help'}}]))
-fn('read',iff('#q','..14',say('尚未收件','@s')),iff('#q','15..',say('天津大学 · 西岸校区\n录取专业  等候工程   学制  至对方上线\n请携带一位证人。背面是蓝墨水写的地址，潮汐街 42 号。','@s')))
+fn('read',iff('#q','..14',say('尚未收件','@s')),iff('#q','15..',say('天津职业学院 · 西岸校区\n旧生档案复核通知\n你的账号在离校后仍有签到记录。请带原件找刘长根。','@s')))
 fn('messages',iff('#q','1..',say('陈嘉乐  ▸ 到了没？上号，五缺一。','@s')),iff('#q','16..',say('陈嘉乐  ▸ 你怎么还没来？我已经等你七年了。','@s')),iff('#q',27,cmd('reply')))
-fn('map',say('             北 ↑  潮汐港\n机场   ┃网吧   爵士吧    公寓    天津大学\n  ① ═══════ 07 路 ═══ ② ══\n海湾   ┃         研究所    蚝码头\n黄色菱形为交互点，绿色粒子指向目标。','@s'),iff('#q','6..',menu('已开通 · 环港快线',[['机场',7],['公寓站',8],['爵士吧',9]])))
+fn('map',say('             北 ↑  潮汐港\n机场   ┃网吧   爵士吧    公寓    天津职业学院\n  ① ═══════ 07 路 ═══ ② ══\n海湾   ┃         研究所    蚝码头\n黄色菱形为交互点，绿色粒子指向目标。','@s'),iff('#q','6..',menu('已开通 · 环港快线',[['机场',7],['公寓站',8],['爵士吧',9]])))
 for(let [i,k] of ['bus','stop','club'].entries())pick.push('execute if score @s af_pick matches '+(7+i)+' if score #q af matches 6.. unless score #q af matches 24 run '+tele(k,'@s'))
 use(1,menu('梅  /  来俄克拉荷马州做什么？',['留学','学爵士','买生蚝','打国服 LOL','成为东北人','我和陈嘉乐是好朋友'].map((s,i)=>[s,10+i])))
 ;['学生签。Okie 是你给自己起的英文名？','七年制？隔壁陈晓生还没毕业。','一人限带两打。算上你自己。','建议原机返回。下一位。','铁岭转机口左拐，过白令海峡。','关系证明收好。以后很难补办。'].forEach((s,i)=>choice(1,10+i,say('梅  /  '+s),set('#visa',i),i==5?inc('#trust'):null,go(2)))
-use(2,sound('block.chest.open'),say('箱子轻了三斤。妈把泡面拿出来，换了三斤辣椒。行李条上多了一枚写着「已抵达」的章。'),go(3))
-use(3,say('唐叔  /  Okie，拿好车票和 325 的钥匙。房东让你给路由器浇水。'),go(4))
+use(2,sound('block.chest.open'),say('陈嘉乐  天津职业学院录取了！报到费差的三百，我先借你。'),go(3))
+use(3,say('唐叔  /  Okie，收好学生票。坐 07 路去潮汐街，住 325 室。'),go(4))
 use(4,go(5),['title @a times 4 24 8','title @a subtitle '+J(txt('下一站  /  潮汐街','white')),'title @a title '+J(txt('07   环港线','gold'))],sound('entity.minecart.riding'), 'tp @a 20.5 64 26.5 145 0')
 live.push(at(5,'execute as @a at @s run tp @s ~0.125 64 26.5 165 0'))
-;['Okie  俄州不靠海，曹子的生蚝怎么来的？','唐叔  /  驳船进内河港，再换卡车。它们都比你准时。','陈晓生  Okie，夜校今晚排练。别又跑错州。','临港快讯  /  凭学生证去便利亭，试试 66 号洋葱堡。','唐叔  /  那网吧关了七年。每晚还有人来凑第五个。'].forEach((s,i)=>when(5,40+i*65,say(s)))
+;['Okie  俄州不靠海，曹子的生蚝怎么来的？','唐叔  /  驳船进内河港，再换卡车。它们都比你准时。','陈晓生  Okie，夜校今晚排练。别又跑错州。','临港快讯  /  凭学生证去便利亭，试试 66 号洋葱堡。','唐叔  /  那间网吧关门前，嘉乐托我给你留了把钥匙。'].forEach((s,i)=>when(5,40+i*65,say(s)))
 when(5,368,tele('stop'),go(6),'time set 12500')
 const door=open=>open?[cmd('entry/clear')]:['lower','upper'].map((half,i)=>'setblock 66 '+(64+i)+' 18 iron_door[half='+half+',facing=north,open=false]')
 use(6,door(true),sound('block.iron_door.open'),go(7))
-const desk=[menu('macOS   /   15:27     ▰▰▰\nMacintosh HD   废纸篓     一张没发出的照片',[['国服登录',21]]),menu('连接失败  /  327 ms',[['重新连接',22]]),menu('连接失败  /  999 ms',[['天津大学校园专线',23]])]
+const desk=[menu('macOS   /   15:27     ▰▰▰\nMacintosh HD   废纸篓     一张没发出的照片',[['国服登录',21]]),menu('连接失败  /  327 ms',[['重新连接',22]]),menu('连接失败  /  999 ms',[['天津职业学院校园专线',23]])]
 use(7,go(8),desk[0])
 desk.forEach((m,i)=>use(8+i,m))
 choice(8,21,title('327 ms','连接失败'),go(9),desk[1])
-choice(9,22,title('999 ms','正在寻找更近的昨天'),go(10),desk[2])
+choice(9,22,title('999 ms','正在尝试旧校园网'),go(10),desk[2])
 // Use the generated street lights and the actual porch fixture. On an older map,
  // only switch blocks that really are lamps, never create one in empty air.
 const circuits=['62 68 10','66 68 13','70 68 16','66 67 19']
 const lights=[...require('./world.cjs').roadLamps.map(x=>x+' 68 23'),...circuits]
 const lightAt=(p,on)=>'execute if block '+p+' '+(on?'black_concrete':'sea_lantern')+' run setblock '+p+' '+(on?'sea_lantern':'black_concrete')
 const indicator=on=>'setblock 72 65 11 '+(on?'ochre_froglight':'redstone_lamp')
-choice(10,23,go(11),'tp @a 66.5 64 13.5 180 0',title('9999 ms','您的连接请求已被天津大学招生办公室拒绝。'),sound('entity.lightning_bolt.thunder'),door(false),'time set 18000','effect give @a darkness 4 0 true')
+choice(10,23,go(11),'tp @a 66.5 64 13.5 180 0',title('9999 ms','天津职业学院旧账号异常，已切断专线。'),sound('entity.lightning_bolt.thunder'),door(false),'time set 18000','effect give @a darkness 4 0 true')
 lights.forEach((p,i)=>when(11,i*4+1,lightAt(p,false)))
 when(11,1,indicator(false))
 use(11,lights.map(p=>lightAt(p,false)),indicator(false),go(12),say('手电照出一条铅笔线，从插座一直爬到了冰箱。'))
@@ -137,21 +137,21 @@ fn('jam/missed',sound('block.note_block.bass'),menu('错了一拍 · 前面算�
 when(17,80,jamSignal(0),[39,42,45].map(x=>'setblock '+x+' 68 9 shroomlight'),jam.replace('@s','@a'))
 use(18,menu('夏  /  美国风味人研究所。深夜送货？口令。',[['趁热吃',45],['冷链不解冻',46],['我有学生证',47]]))
 for(let n of [45,47])choice(18,n,say('夏  /  你工牌拿反了。读读背面。','@s'))
-choice(18,46,say('夏  /  我们把想家的味道封进蚝壳，过海关不算液体。\n有一批样本每隔三百毫秒就敲一下。谁也不敢开。去问码头。'),go(19))
+choice(18,46,say('夏  /  曹记借冷链送过一盒录音带。\n运单上写着你的学号。去码头找小周。'),go(19))
 use(19,say('小周  /  你朋友最爱吃生蚝？他从没动过。每年续一次寄存费。\n账单 07   付款人 陈嘉乐   收件人 陈嘉乐   备注「别让他知道我退学了」。'),go(20),cmd('use/20'))
-use(20,menu('哪只是活的？只有活壳能把录音带进考场。',[['敲了没动静',51],['一碰就合拢',52],['已经裹了面包糠',53]]))
+use(20,menu('小周  录音带跟活蚝走的。哪只还活着？',[['敲了没动静',51],['一碰就合拢',52],['已经裹了面包糠',53]]))
 for(let n of [51,53])choice(20,n,say('小周  /  这是午餐。午餐没法作证。','@s'))
 choice(20,52,sound('block.conduit.activate'),say('壳里传来键盘声。「我在天津办退学那天，没敢跟他们说。就说美国网不好。」'),go(21))
 use(21,say('刘长根  /  你是第七个今天来报到的同一个人。\n七年前，实验允许一个人把一句话反复送到未来，直到有人回信。你拿的录取通知，是他的退学申请背面。'),go(22),cmd('use/22'))
 use(22,menu('最后一道题  /  谁申请了重连？',[['我',55],['陈嘉乐',56],['招生办',57]]))
-for(let n of [55,57])choice(22,n,say('刘长根  /  收件人可以写错，扣款人不会。','@s'))
-choice(22,56,say('刘长根  /  对。你今天点的三次重连，唤醒了七年的重试。去车站把回声带回来。'),go(23))
-use(23,go(24),set('#life',3),set('#round',0),title('跨洋延迟','脚下红线会在倒数结束后放电，横移到另一侧'), 'tp @a 66.5 64 26.5 180 25',sound('block.beacon.activate'),'clone 60 63 24 72 63 29 60 40 24 replace')
+for(let n of [55,57])choice(22,n,say('刘长根  /  报修人也是那六笔汇款的收件人。','@s'))
+choice(22,56,say('刘长根  /  嘉乐还寄了封信。信退到了东岸地铁站，坐零号线去取。'),go(23))
+use(23,go(24),set('#life',3),set('#round',0),title('跨洋延迟','躲开五次红线，再修好四段线路'), 'tp @a 66.5 64 26.5 180 25',sound('block.beacon.activate'),'clone 60 63 24 72 63 29 60 40 24 replace')
 const resetRoad='clone 60 40 24 72 40 29 60 63 24 replace'
 fn('fail',resetRoad,go(23),title('连接中断','右键站牌再试，记忆已保留'))
 fn('win',resetRoad,go(25),title('信号已接通','路灯下有第五把椅子。'),say('陈嘉乐  /  那天我们只有四把椅子。第五个没来的人是我。\n你到了美国，我才敢按下发送。'),inc('#trust'))
 fn('hit',sound('entity.lightning_bolt.impact'),'scoreboard players remove #life af 1',say('信号受损！观察脚下，离开红色范围。','@a','red'))
-for(let [r,l] of [true,false,false,true,false,true].entries()){
+for(let [r,l] of [true,false,false,true,false].entries()){
  let a=l?60:66,b=l?66:72
  fn('warn/'+r,'fill '+a+' 63 24 '+b+' 63 29 red_concrete',title(l?'→  向东':'←  向西',r<3?'延迟 2 秒':'二阶段 · 延迟 1 秒'),sound('block.beacon.power_select'))
  fn('strike/'+r,'particle minecraft:electric_spark '+((a+b)/2+.5)+' 64.4 27 2 0.2 2 0.25 140 force','execute if entity @a[x='+a+',y=62,z=24,dx=6,dy=6,dz=5] run function af:hit',resetRoad,inc('#round'),set('#t',0),iff('#life','..0',cmd('fail')))
@@ -219,8 +219,8 @@ functions['step/27'].push(`summon text_display 66.5 65.5 10.01 {Tags:["af_screen
 // Floating broken packet above the waterfront, two drifting halves
 const half=(side,y,block)=>'summon block_display 66.5 '+y+' 23.5 {Tags:["af_loss","af_'+side+'"],block_state:{Name:"minecraft:'+block+'"},transformation:{translation:[-1.0f,0f,-1.0f],scale:[2.0f,0.8f,2.0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}'
 functions['step/24'].push(half('low',66,'crying_obsidian'),half('high',67.4,'crying_obsidian'),half('core',66.8,'ochre_froglight'))
-for(let i=0;i<6;i++){
- let x=[69,63,63,69,63,69][i]
+for(let i=0;i<5;i++){
+ let x=[69,63,63,69,63][i]
  functions['warn/'+i].push('tp @e[tag=af_high] '+x+'.5 67.4 23.5','tp @e[tag=af_low] '+(132-x)+'.5 66 23.5','particle minecraft:reverse_portal 66.5 67 23.5 1 1 1 0.08 80 force')
  functions['strike/'+i].unshift('tp @e[tag=af_high] 66.5 67.4 23.5','tp @e[tag=af_low] 66.5 66 23.5')
 }
@@ -269,6 +269,7 @@ fn('labels/refresh',
 functions.join.push('schedule function af:labels/refresh 3s replace')
 cast.bind({F:functions,fn,cmd,iff})
 require('./oklahoma.cjs')({F:functions,fn:unique,live:functions.live,pick:functions.pick,cmd,menu,say,set,J,txt})
+require('./admission.cjs')({F:functions,fn:unique,pick:functions.pick,cmd,set,menu,say,sound,dist,J})
 require('./panels.cjs')({F:functions,dialogue,fn,cmd,iff,set,inc,J})
 // 1.20.1 logs a codec error when text_display has no explicit alignment.
 function normalizeDisplay(c) {

@@ -7,6 +7,7 @@ module.exports=({button,functions:F,live,pick,fn,cmd,menu,say,when})=>{
   'tag @s remove af_listening','tag @s remove af_battle_audio','tag @s remove af_stage_audio']
  fn('music/reset',reset)
  live.push('scoreboard players remove @a[scores={af_left=1..}] af_left 1',
+  'execute as @a[tag=af_battle_audio,tag=!af_quiet,scores={af_left=0,af_cue=3}] at @s run function af:music/combat',
   'execute as @a[scores={af_left=0,af_cue=1..}] run function af:music/reset')
  F.join.push(cmd('music/reset'))
  for(const [i,key] of ids.entries()){
@@ -39,9 +40,12 @@ module.exports=({button,functions:F,live,pick,fn,cmd,menu,say,when})=>{
  'execute as @a[tag=af_stage_visit] unless entity @s['+venue+'] run function af:music/exit')
  F.phone.push(menu('♫  潮汐电台',[['点歌',80],['停止',82]]))
  fn('music/love_me',play('love_me'))
- fn('music/boss',play('boss'),'tag @s add af_battle_audio',say('♫  sctemtwave · love me  /  跨洋延迟','@s','gray'))
- F['step/24'].push('execute as @a[tag=!af_quiet] at @s run function af:music/boss')
- F.join.push('execute if score #q af matches 24 unless entity @s[tag=af_quiet] at @s run function af:music/boss')
+ // Full track for combat, short cut for the radio only. Start at the listener
+ // after transport. A manual stop removes the battle tag, disabling looping.
+ fn('music/boss',play('love_me'),'tag @s add af_battle_audio')
+ fn('music/combat',['if score #q af matches 24 if score #night af matches 0','if score #night af matches 21','if score #night af matches 10 if score #cargo af matches 3'].map(test=>
+  'execute unless entity @s[tag=af_quiet] '+test+' at @s run function af:music/boss'))
+ F['use/23'].push('execute as @a[tag=!af_quiet] at @s run function af:music/boss')
  for(const outcome of ['fail','win'])F[outcome].push('execute as @a[tag=af_battle_audio] run function af:music/clear')
  fn('music/menu','tellraw @s '+JSON.stringify(controls),'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭','@s','gray'))
  fn('music/arrival',play('arrival'),say('♫  '+name,'@s','gray'))
@@ -51,7 +55,7 @@ module.exports=({button,functions:F,live,pick,fn,cmd,menu,say,when})=>{
  'tag @s remove af_quiet','execute if entity @s[tag=af_flip] run tag @s add af_quiet','tag @s remove af_flip',
  'execute if entity @s[tag=af_quiet] run function af:music/stop',
  'execute if entity @s[tag=af_quiet] run '+say('剧情自动播放已关闭。仍可手动点歌。','@s'),
- 'execute unless entity @s[tag=af_quiet] if score #q af matches 24 at @s run function af:music/boss',
+ cmd('music/combat'),
  'execute unless entity @s[tag=af_quiet] run '+say('剧情自动播放已开启。','@s'))
  for(const [id,key] of [[80,'menu'],[82,'stop'],[83,'toggle']])
   pick.push('execute if score @s af_pick matches '+id+' run function af:music/'+key)

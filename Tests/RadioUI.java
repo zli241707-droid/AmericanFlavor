@@ -126,6 +126,36 @@ public class RadioUI {
         CompoundTag.q=q;CompoundTag.night=night;CompoundTag.grill=0;
         System.out.println("CAST & OKIE UI PASS "+w+"x"+h);
     }
+    static void admission(int w,int h){
+        Stage.boundary(2,0);
+        var first=new Stage.Card(1,2,0,"七年前的群聊","这三所我都能去。",List.of(
+            new Stage.Option(1180,"浙江音乐学院"),new Stage.Option(1181,"星海艺术学院"),
+            new Stage.Option(1182,"国美艺术学院"),new Stage.Option(1183,"下一页")),false);
+        var second=new Stage.Card(2,2,0,"第二页","只有一封录取通知书。",List.of(
+            new Stage.Option(1184,"天津职业学院"),new Stage.Option(1185,"上一页")),false);
+        for(int id=1180;id<=1185;id++){
+            var panel=open(id<1184?first:second,w,h);
+            check(panel.hit.size()==(id<1184?5:3),"unexpected application actions");
+            checkBounds(panel.hit.stream().map(b->new java.awt.Rectangle(b.x(),b.y(),b.w(),b.h())).toList(),w,h);
+            int goal=id;
+            var b=panel.hit.stream().filter(o->o.id()==goal).findFirst().orElseThrow();
+            panel.m_6375_(b.x()+b.w()/2,b.y()+b.h()/2,0);
+            expect(id);
+        }
+        open(first,w,h).m_7933_(262,0,0);expect(1183);
+        open(second,w,h).m_7933_(263,0,0);expect(1185);
+        Stage.choices.clear();
+        var state=new CompoundTag();
+        state.numbers.put("night",0);
+        for(int q=0;q<=27;q++){
+            state.numbers.put("q",q);
+            String summary=Pocket.Phone.recap(state);
+            check(!summary.isBlank()&&Stage.wrap(summary,138).size()<=7,"recap length "+q);
+            if(q==2)check(summary.contains("志愿表"),"airport recap");
+            if(q==24)check(summary.contains("五次"),"relay recap");
+        }
+        System.out.println("ADMISSION UI PASS "+w+"x"+h);
+    }
     static void headings(int w,int h) {
         // Missing speaker and label simulate an old world sending an unclassified packet.
         String[][] cases={
@@ -394,6 +424,7 @@ public class RadioUI {
         var card=new Stage.Card(1,Stage.scene,Stage.room,"潮汐电台",args[0],options,false);
         for(int[] size:new int[][]{{320,240},{427,240},{640,360}}){
             cast(size[0],size[1]);
+            admission(size[0],size[1]);
             headings(size[0],size[1]);
             run(card,size[0],size[1]);
         }

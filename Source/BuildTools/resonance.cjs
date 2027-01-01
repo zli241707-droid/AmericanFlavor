@@ -1,4 +1,4 @@
-// The six original dodges are the opening. The highway snapshot also restores the relay floor.
+// Five dodges lead into four distinct repairs. The highway snapshot also restores the relay floor.
 module.exports=({F,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})=>{
  const lane=(x,z,w=3,h=3)=>[x,z,x+w-1,z+h-1]
  const paint=([x,z,u,v],color)=>'fill '+x+' 63 '+z+' '+u+' 63 '+v+' '+color
@@ -12,17 +12,17 @@ module.exports=({F,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})=>{
  const restore='scoreboard players operation #life af = #capacity af'
  F['east/fight'].push(set('#first60',0),'scoreboard players operation #capacity af = #life af')
  const plans=[
-  ['双向握手','踩金色发信，再到绿格接收。可分头站位。',[[L,R],[D,C],[M,L],[B,A]]],
-  ['缓存丢失','记住金格。熄灯后回到原位，避开紫色假包。',[[D,C],[A,B],[B,D],[C,A]]],
-  ['潮汐漂移','跟随海晶灯移动。每次变金都要有人接住。',[[L,M,R],[D,M,C],[A,M,B],[R,M,L]]],
-  ['五缺一','先碰两端，再一起回中间。单人可依次踩。',[[A,B],[C,D],[L,R],[B,A]]]
+  ['接通两端','踩金色发信，再到绿格接收。可分头站位。',[[L,R]]],
+  ['记住位置','记住金格。熄灯后回到原位，避开紫色假包。',[[D,C]]],
+  ['跟着灯走','跟随海晶灯移动。每次变金都要有人接住。',[[R,M,L]]],
+  ['五缺一','踩过金格和蓝格，全队回中间。',[[A,B]]]
  ]
  F['nav/24']=F['nav/24'].filter(c=>!c.includes('actionbar'))
- const total=22
+ const total=5+plans.length
  fn('relay/miss','scoreboard players remove #life af 1',sound('block.glass.break'),set('#fault60',1))
  for(const [phase,[name,hint,patterns]] of plans.entries()){
   for(const [i,pattern] of patterns.entries()){
-   const r=6+phase*4+i,[a,b,c]=pattern
+   const r=5+phase,[a,b,c]=pattern
    const steps=[]
    const on=(t,...actions)=>actions.flat(Infinity).forEach(x=>steps.push(iff('#t',t,x)))
    const capture=(t,pad,key)=>on(t,'execute if entity '+presence(pad)+' run scoreboard players set #'+key+' af 1')
@@ -30,8 +30,8 @@ module.exports=({F,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})=>{
    const bar=s=>'title @a actionbar '+J(txt(s,'yellow'))
    const span=[112,96,112,148][phase]
    on(1,resetRoad,set('#fault60',0),set('#send60',0),set('#recv60',0),
-    'bossbar set af:signal name '+J(txt(name+'  ·  '+(i+1)+' / 4    剩余信号','aqua')),
-    i===0?[iff('#first60',0,restore),set('#first60',1),title(name,hint)]:bar(hint))
+    'bossbar set af:signal name '+J(txt(name+'  ·  '+(phase+1)+' / 4    剩余信号','aqua')),
+    [iff('#first60',0,restore),set('#first60',1),bar(hint)])
    if(phase===0){
     on(12,red,glow(a),glow(b,'oxidized_copper'),bell,bar('发信 · 先踩金格'))
     capture('12..56',a,'send60')
@@ -59,8 +59,8 @@ module.exports=({F,fn,cmd,set,inc,iff,at,live,sound,title,resetRoad,J,txt})=>{
    }
    on(span-24,click);on(span-12,click)
    // Reset the timer last. A fault costs at most one signal; replay only this phrase.
-   fn('relay/retry'+r,restore,set('#round',6+phase*4),title('断线重连','从本段开头接续 · '+name))
-   fn('relay/end'+r,resetRoad,iff('#fault60',1,cmd('relay/miss')),iff('#fault60',0,inc('#round')),i===3?iff('#fault60',0,set('#first60',0)):null,
+   fn('relay/retry'+r,restore,set('#round',r),title('再试一次','只重做这一关 · '+name))
+   fn('relay/end'+r,resetRoad,iff('#fault60',1,cmd('relay/miss')),iff('#fault60',0,inc('#round')),i===0?iff('#fault60',0,set('#first60',0)):null,
      iff('#fault60',0,sound('entity.experience_orb.pickup')),iff('#life','..0',cmd('relay/retry'+r)),set('#t',0),
      iff('#round',total,cmd('win')))
    on(span,cmd('relay/end'+r))

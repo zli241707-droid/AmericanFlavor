@@ -54,7 +54,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   fn('pier/gate'+id,iff('#q',16,cmd('pier/'+path)), 'execute unless score #q af matches 16 if score #finished af matches 1 run function af:pier/'+path)
  }
  fn('pier/brief','execute unless score #accept60 af matches 1.. run function af:pier/offer')
- fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('零号冷库 · 全队同行，临时切换简单难度。剑、弓、盾进场发放。蓝灯回血。剩三颗心自动救援，手机可全队撤离。',[['准备好了',1091],['暂不接单',1092]],'@a'))
+ fn('pier/offer',set('#accept60',500),'tag @a remove pierOK',menu('曹子：嘉乐的包裹被扣了。帮我把它取回来。↵全队同行，临时简单难度。进场领装备，蓝灯回血，手机可撤离。',[['准备好了',1091],['暂不接单',1092]],'@a'))
  fn('pier/ready',iff('#accept60','1..','tag @s add pierOK'),
    'execute if score #accept60 af matches 1.. unless entity @a[tag=!pierOK] run function af:pier/start',
    iff('#accept60','1..',say('正在等队友确认。','@s')))
@@ -73,7 +73,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   'execute store result score #oldDiff af run difficulty','difficulty easy',clearMobs,
   'execute store result score #coldSize af if entity @a','scoreboard players operation #rescues af = #coldSize af',inc('#rescues'),
   'bossbar remove af:pier','bossbar add af:pier {"text":"零号冷库"}','bossbar set af:pier color blue','bossbar set af:pier max 3','bossbar set af:pier value 3',
-  all(cmd('pier/kit')),all('execute unless entity @s[tag=af_quiet] run function af:music/preview/boss'),
+  all(cmd('pier/kit')),'execute as @a[tag=!af_quiet] at @s run function af:music/boss',
   title('零号冷库','左键挥剑 · 右键拉弓 · 持盾按 F 放副手'),hud('卸货区  /  清理追兵 · 蓝灯可回血'),
   spawn('husk',99,-6,'夜班搬运工'),spawn('husk',115,-6,'迟到的领班'),spawn('husk',107,-4,'无主订单'),arch(107,-7),
   scaled(2,arch(97,1)),scaled(3,spawn('husk',117,2,'加急件')),scaled(5,arch(117,-6)),scaled(7,spawn('husk',97,-6,'退货单')))
@@ -83,7 +83,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   spawn('husk',107,-5,'封箱员','sealed60',',Invulnerable:1b'),scaled(2,spawn('husk',97,3,'封箱员','sealed60',',Invulnerable:1b')),scaled(4,arch(117,3)))
  fn('pier/break',set('#cold',3),'execute as @e[tag=sealed60] run data merge entity @s {Invulnerable:0b}',hud('封条已断  /  击倒封箱员'),sound('block.glass.break'))
  fn('pier/final','effect give @a instant_health 1 1 true',set('#cold',4),set('#pulse',0),set('#rage60',0),
-  'scoreboard players operation #hp60 af = #coldSize af','scoreboard players set #factor60 af 24','scoreboard players operation #hp60 af *= #factor60 af','scoreboard players add #hp60 af 56',
+  'scoreboard players operation #hp60 af = #coldSize af','scoreboard players set #factor60 af 16','scoreboard players operation #hp60 af *= #factor60 af','scoreboard players add #hp60 af 48',
   spawn('husk',107,-6,'冷库主管 · 永不签收','chief60',',Glowing:1b,Attributes:[{Name:"minecraft:generic.max_health",Base:260d},{Name:"minecraft:generic.movement_speed",Base:0.29d},{Name:"minecraft:generic.knockback_resistance",Base:0.55d}]'),
   'execute store result entity @e[tag=chief60,limit=1] Health float 1 run scoreboard players get #hp60 af',
   'execute store result bossbar af:pier max run scoreboard players get #hp60 af',hud('永不签收  /  红线蓄力时远离主管'),title('永不签收','远离红圈 · 利用货柜绕开追兵'))
@@ -100,7 +100,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   iff('#pulse',102,'execute at @e[tag=chief60] as @a[distance=..4] run damage @s 6 minecraft:magic'),
   iff('#pulse',102,sound('entity.generic.explode')),iff('#pulse',103,set('#pulse',0)))
  F.init.push(set('#two60',2))
- fn('pier/clean','execute as @a[scores={af_cue=4}] run function af:music/clear',clearMobs,'bossbar remove af:pier',all(cmd('pier/disarm')),
+ fn('pier/clean','execute as @a[tag=af_battle_audio] run function af:music/clear',clearMobs,'bossbar remove af:pier',all(cmd('pier/disarm')),
   ['peaceful','easy','normal','hard'].map((d,i)=>iff('#oldDiff',i,'difficulty '+d)),'execute store result score #restored60 af run difficulty',set('#cold',0),set('#night',0),'tp @a 66.5 64 26.5 180 0')
  fn('pier/win','scoreboard players add @a af_pier 0','scoreboard players add @a[scores={af_pier=0}] af_cash 120',
   'execute as @a[scores={af_pier=0}] run title @s actionbar {"text":"首次值班 +120","color":"gold"}','scoreboard players set @a af_pier 1',set('#pierWon',1),cmd('pier/clean'),
@@ -114,7 +114,7 @@ exports.events=({F,fn,set,inc,iff,cmd,menu,say,title,sound,live,pick,J,txt})=>{
   active('title @s subtitle {"text":"返回蓝灯 · 获得三秒保护","color":"aqua"}'),
   active('title @s title {"text":"紧急救援","color":"gold"}'))
  F.safe.push(active(teleport))
- F.join.push(active(cmd('pier/kit')),'execute unless score #night af matches 21 if entity @s[tag=pierGuest] run function af:pier/disarm')
+ F.join.push(active(cmd('pier/kit')),cmd('music/combat'),'execute unless score #night af matches 21 if entity @s[tag=pierGuest] run function af:pier/disarm')
  F['tap/410'].push(active(teleport))
  F['tap/411'].unshift(active(cmd('pier/clean')))
  F['last/155'].push(iff('#pierWon',1,say('曹子  第六只杯子别扔。他还欠我一顿洗碗。')))

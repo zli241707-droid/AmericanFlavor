@@ -64,6 +64,33 @@ def verify_cast(ui):
         require(ui.read('af/pocket/'+name+'.class').startswith(bytes.fromhex('cafebabe')),name)
 
 
+def verify_admission(fn):
+    def packet(name):
+        route = next(line.split('function af:')[-1] for line in fn(name).splitlines() if 'function af:panel/item' in line)
+        return json.loads(fn(route).splitlines()[0].split(' set value ',1)[1])
+    choices = ['浙江音乐学院','星海艺术学院','国美艺术学院','下一页']
+    for name in ('use/2','apply/1180','apply/1181','apply/1182','apply/1183'):
+        page = packet(name)
+        expected = list(enumerate(['天津职业学院','上一页'],1184)) if name=='apply/1183' else list(enumerate(choices,1180))
+        require([(item['id'],item['name']) for item in page['buttons']]==expected, 'school page '+name)
+        require('af:step/' not in fn(name),'premature admission '+name)
+    for i,reason in enumerate(['差几分','名额让给好兄弟','一考排名没达标']):
+        require(reason in packet('apply/'+str(1180+i))['body'],'school reason '+reason)
+    for i in range(1180,1186):
+        routes = [l for l in fn('pick').splitlines() if 'af_pick matches '+str(i)+' ' in l]
+        page = 1 if i<=1183 else 2
+        require(len(routes)==1 and all(s in routes[0] for s in ('#q af matches 2 ','#night af matches 0 ',
+            '@s af_apply matches '+str(page)+' ','distance=..6]', 'af:apply/'+str(i))), 'school guard '+str(i))
+    require('af:use/2' in fn('apply/1185') and 'af:step/3' in fn('apply/1184') and
+            '天津职业学院录取' in packet('apply/1184')['body'],'school confirmation')
+    for name in ('east/fight','pier/start','cargo/unseal'):
+        require('as @a[tag=!af_quiet] at @s run function af:music/boss' in fn(name),'battle cue '+name)
+    require(fn('pier/start').index('af:pier/kit') < fn('pier/start').index('af:music/boss'),'play after transport')
+    require('af_length 3752' in fn('music/start/love_me') and 'af:music/combat' in fn('live') and
+            'af:music/combat' in fn('join') and 'af_battle_audio' in fn('music/boss'),'battle continuation')
+    print('ADMISSION & COMBAT PASS')
+
+
 def verify_oklahoma(fn):
     for tag, expected in [('seat0','wan'),('seat3','xiao'),('seat5','jiale')]:
         require(any(tag in line and 'AFRole:"'+expected+'"' in line for line in fn('cast/set').splitlines()),tag+' actor')
@@ -95,7 +122,7 @@ def verify_dialogue(world, save):
     for title in ('陈晓生 · 爵士夜校', '刘长根 · 技校管理员', '325 室', '325 · 床头柜'):
         require(title in props and title in refresh, 'nameplate '+title)
     require('af:labels/refresh' in world.read(prefix+'join.mcfunction').decode(), 'refresh old labels')
-    stale = re.compile(r'阿桑|档案员|值班员|327\s*室|327 · 床头柜|325\s*ms')
+    stale = re.compile(r'天津大学|南昌 →|AF 327 南昌|阿桑|档案员|值班员|327\s*室|327 · 床头柜|325\s*ms')
     for path in world.namelist():
         if not path.startswith(prefix) or not path.endswith('.mcfunction'):
             continue
@@ -169,12 +196,13 @@ def verify(root, save, version, audio):
         def fn(name):
             return world.read(save+"/datapacks/af/data/af/functions/"+name+".mcfunction").decode()
         verify_oklahoma(fn)
+        verify_admission(fn)
         # Compare the shipped commands, since later story modules rewrite scenes.
         for i in range(5):
             cue = fn("time/5_"+str(40+i*65))
             require("title @a" not in cue and cue.count("af:panel/item")==1, "bus caption "+str(i))
         blackout = fn("option/23")
-        require(blackout.count("招生办公室拒绝")==1 and "af:panel/item" not in blackout, "blackout duplicate")
+        require(blackout.count("天津职业学院旧账号异常，已切断专线。")==1 and "af:panel/item" not in blackout, "blackout duplicate")
         require("tag=!af_onDate" in fn("cross/check") and "#examStage" in fn("cross/check"),"date edge check")
         require("af_year60" in fn("restore") and "af:restore" in fn("timeout"),"exam cleanup")
         for cue in ["time/17_10","time/17_34","time/17_58","jam/start1","jam/start2","jam/start3"]:
@@ -192,10 +220,10 @@ def verify(root, save, version, audio):
         require(fn("pocket/900").strip().endswith("run function af:phone"),"post-letter launcher")
         require("af:panel/item" not in fn("step/16")+fn("letter"),"night job menu collision")
         require(fn("pick").count("af_pick matches 1110 ")==1, "inbox routing")
-        for k in ["option/"+str(n) for n in range(10,16)]+["use/2","use/3","use/12"]:
+        for k in ["option/"+str(n) for n in range(10,16)]+["apply/1184","use/3","use/12"]:
             lines=fn(k)
             require(lines.index("af:step/")<lines.index("af:panel/item"),k+" reply must survive transition")
-        for event,clip in [("music/arrival","arrival"),("music/boss","boss"),("music/theme","theme")]:
+        for event,clip in [("music/arrival","arrival"),("music/boss","love_me"),("music/theme","theme")]:
             require("playsound af:"+clip+" record" in fn(event),event)
         for k in ["pier/clean","cargo/clean","win","music/exit","step/26","enter/7"]:
             require("af:music/clear" in fn(k),k+" music cleanup")

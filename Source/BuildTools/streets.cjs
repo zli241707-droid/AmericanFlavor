@@ -23,7 +23,7 @@ module.exports=(s,f,sign)=>{
   s(x,68,9,'sea_lantern')
  }
  for(const x of [-9,-7,-5])s(x,67,9,'cyan_concrete')
- note(-9,68,9,0,'OKLAHOMA|AF 327 南昌|已到达|行李带 07')
+ note(-9,68,9,0,'OKLAHOMA|AF 327 天津|已到达|行李带 07')
  note(-7,68,9,0,'AF 120 天津|延误七年|原因|等一位乘客')
  note(-5,68,9,0,'市区接驳|海关 → 行李|→ 售票处|跟随蓝线')
  // Unclaimed baggage, a lost and found office, and the belt motor housing.
@@ -76,7 +76,7 @@ module.exports=(s,f,sign)=>{
   s(x,66,21,gold)
  }
  note(38,67,21,0,'美国风味 Jazz|舞台入口 →|红毯找陈晓生|先看灯再踩砖')
- note(80,67,21,0,'天津大学 →|历史公开课|欢迎旁听|不欢迎旁白')
+ note(80,67,21,0,'天津职业学院 →|历史公开课|欢迎旁听|不欢迎旁白')
  // Blue Seven. Lightbox stave on the back wall, projected note on the marquee.
  for(const x of [35,49])for(const z of [7,11,15]){
   f(x,66,z,x,69,z+1,'purple_stained_glass')

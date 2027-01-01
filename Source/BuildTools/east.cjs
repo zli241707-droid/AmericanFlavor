@@ -130,15 +130,15 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  const evidence=test('case54',1)+' '+test('seal54',1)+' '+test('print54',1)
  node('sort',100,14,'借阅机 · 哪份是假件','lodestone',file(0,note('先去钟楼上历史课。')),file(1,iff('#seal54',0,note('左边书架后查试卷。'))),file(1,iff('#seal54',1,iff('#print54',0,note('右侧最里面查值班表。')))),check(evidence,menu('5 月 7 日还纸，次日补印。哪份是机器补的？',[['七号原卷',810],['八号签到表',811]])),file(2,note('铜门开了。沿红毯进去。')),file(3,note('借阅人签名栏里，你和万学斌一人写了一半。')))
  move(810,evidence+' '+close(100,14),sound('block.note_block.bass'),note('压痕不能批量打印。再查一次借阅机。'))
- move(811,evidence+' '+close(100,14),set('#case54',2),unlock,archiveLight(99,-5,'sea_lantern'),archiveLight(100,-5,'sea_lantern'),sound('block.piston.extend'),say('铜门打开了。那人连复写纸都还了，唯独没还学生证。'))
+ move(811,evidence+' '+close(100,14),set('#case54',2),unlock,archiveLight(99,-5,'sea_lantern'),archiveLight(100,-5,'sea_lantern'),sound('block.piston.extend'),say('铜门开了。去看原件，别再拿补印日期当上课日期。'))
  node('copy',100,-8,'原始签名 · 存档','bookshelf',file(2,menu('万学斌  我笑你的那五秒，广播也录了。',[['留原件，一起作证',812],['剪掉笑声，给他留面子',813]])),file(3,note('归档完成。')))
  for(const id of [812,813])move(id,test('case54',2)+' '+close(100,-8),set('#case54',3),set('#forgery54',id),
   'data modify storage af:phone history prepend value '+J(id===812?'万学斌  我留了那段笑声。毕业那天咱俩一起听。':'万学斌  那五秒你剪了。下次你答不上来，换我举手。'),
-  'data remove storage af:phone history[24]',id===812?set('#wan',1):inc('#trust'),inc('#history'),say(id===812?'万学斌  下次我先举手。答错了你也笑我一次。':'万学斌  你倒挺会给人留面子。给自己也留点。'),say('下一站 · 机场站对面的曹记。'))
+  'data remove storage af:phone history[24]',id===812?set('#wan',1):inc('#trust'),inc('#history'),say(id===812?'万学斌  下次我先举手。答错了你也笑我一次。':'万学斌  你倒挺会给人留面子。给自己也留点。'),say('万学斌  原卷背面有曹记的订桌单。去机场站对面问曹子。'))
  // Collect the missing order by steering a freight trolley above physical containers.
  const dock=(v,c)=>iff('#quay54',v,c)
 
- F['step/21'].push(set('#quay54',1),say('小周  先别去学校。东岸货场有箱货，签收人已经不在了。'))
+ F['step/21'].push(set('#quay54',1),say('小周  先别去学校。东岸货场还有个蓝箱，收件人也是嘉乐。'))
  F['use/21']=[dock(3,call('enrol',F['use/21'])),dock('..2',note('先用手机去东岸货场，查清最后一份订单。'))]
  F['nav/21'].push(dock('1..2',bar('手机 → 货场 · 查看箱单，操纵吊车')))
  const trolley=(x,z)=>['fill 96 67 37 103 72 40 air','fill '+x+' 69 '+z+' '+x+' 72 '+z+' chain','setblock '+x+' 68 '+z+' sea_lantern','setblock '+x+' 67 '+z+' iron_bars']
@@ -152,7 +152,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  }
  fn('east/hook0','scoreboard players operation #cold54 af = #lift54 af',inc('#lift54'),iff('#cold54',2,set('#lift54',0)),iff('#cold54',5,set('#lift54',3)),cmd('east/draw'))
  fn('east/hook1','scoreboard players operation #cold54 af = #lift54 af',iff('#cold54','0..2',inc('#lift54',3)),iff('#cold54','3..5',dec('lift54',3)),cmd('east/draw'))
- fn('east/hook2',iff('#lift54','..4',say('空钩。看灯的位置，对准蓝色箱子前方的远排黄线。')),iff('#lift54',5,call('hoist',set('#quay54',3),'fill 102 64 40 103 65 41 blue_terracotta',sound('block.anvil.land'),say('箱子里没有生蚝。六个保温袋，每个都塞着一张退回的汇款单。'),say('曹子  他没收你那帮朋友凑的学费。拿汇款单去学院问问。'))))
+ fn('east/hook2',iff('#lift54','..4',say('空钩。看灯的位置，对准蓝色箱子前方的远排黄线。')),iff('#lift54',5,call('hoist',set('#quay54',3),'fill 102 64 40 103 65 41 blue_terracotta',sound('block.anvil.land'),say('箱子里没有生蚝。六个保温袋，每个都塞着一张退回的汇款单。'),say('曹子  我们六个给嘉乐凑的学费，全退回来了。拿去问刘长根。'))))
  F.init.push('fill 102 64 40 103 65 41 air','fill 96 67 37 103 72 40 air')
 
 
@@ -215,7 +215,7 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  fn('east/chase',game)
  live.push(subway(cmd('east/chase')))
  node('lost',106,-8,'无人认领 · 七年前的信','barrel',subway(segment(3,menu('寄件人写着「未来的我」。',[['拆开信封',824],['原封带回',825]]))))
- for(let id of [824,825])opt(id,test('night',18)+' '+test('stage54',3)+' '+close(106,-8,5,33),iff('#fare54',0,set('#post54',id)),iff('#fare54',1,inc('#cash',65)),set('#stage54',0),set('#fare54',1),set('#night',0),'tp @a 66.5 64 26.5 180 0',say(id===824?'信里只有退学申请。签名是嘉乐的，紧急联系人填的是你。':'信封没拆。你决定等他自己说。'),at(23,say('再右键公寓站牌，接入延迟禁区。')))
+ for(let id of [824,825])opt(id,test('night',18)+' '+test('stage54',3)+' '+close(106,-8,5,33),iff('#fare54',0,set('#post54',id)),iff('#fare54',1,inc('#cash',65)),set('#stage54',0),set('#fare54',1),set('#night',0),'tp @a 66.5 64 26.5 180 0',say(id===824?'退学申请，陈嘉乐。紧急联系人是你。那天的来电，你没接。':'信封没拆。你决定等他自己说。'),at(23,say('再右键公寓站牌，接入延迟禁区。')))
  F['last/198'].push(iff('#post54',825,say('陈嘉乐  你今天倒没替我把话说完。那我从头讲。')))
  F['east/fight'].push(iff('#post54',824,inc('#life')),iff('#group54','1..',inc('#life')),'execute store result bossbar af:signal max run scoreboard players get #life af')
  F.ending.unshift(iff('#post54',825,inc('#trust')))

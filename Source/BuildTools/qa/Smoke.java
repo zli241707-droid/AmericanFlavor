@@ -137,7 +137,14 @@ public class Smoke extends Parse {
    System.out.println("Terminal rejoin PASS");
   }
   click(a,"customs");pick(a,solo?10:15);check(2);
-  click(a,"bag");check(3);click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
+  pick(a,1184);check(2);click(a,"bag");check(2);
+  pick(a,1184);check(2);
+  for(int name=1180;name<=1182;name++){pick(a,name);check(2);}
+  pick(a,1183);check(2);pick(a,1185);pick(a,1184);check(2);
+  pick(a,1183);if(!solo){click(b,"bag");pick(b,1184);check(2);}
+  pick(a,1184);check(3);pick(a,1184);check(3);
+  System.out.println("ADMISSION PASS three denials, back, private page and shared admission");
+  click(b,"fare");check(4);click(a,"bus");check(5);tick(370);check(6);
   b=okie(a,b,week);
   click(a,"door");check(7);click(a,"pc");check(8);pick(a,630);
   if(week==0&&score("#night")!=0)throw new AssertionError("room gate");
@@ -361,7 +368,7 @@ public class Smoke extends Parse {
     click(a,"pier");pick(a,620);if(score("#night")!=10)throw new AssertionError("ship");
     click(a,"bulkhead");if(score("#cargo")!=0)throw new AssertionError("sequence");
     click(b,"fuse");phone(a);pick(a,411);click(a,"pier");pick(a,620);if(score("#cargo")!=1)throw new AssertionError("dive checkpoint");
-    click(b,"manifest");click(a,"bulkhead");click(b,"chime0");if(score("#breach")!=0)throw new AssertionError("closed shell");
+    click(b,"manifest");click(a,"bulkhead");if(personal("PlayerA","cue")!=3)throw new AssertionError("wreck audio");click(b,"chime0");if(score("#breach")!=0)throw new AssertionError("closed shell");
     if(solo){
       for(int m=0;m<3;m++){click(a,"chime1");tick(217-score("#wave"));}
       if(score("#shield")!=3||score("#breach")!=0)throw new AssertionError("pressure");
@@ -401,6 +408,7 @@ public class Smoke extends Parse {
   if(!solo)pick(b,83);
   click(a,"stop");check(24);
   if(!((Set<?>)call(a,"ag")).contains("af_battle_audio")||(!solo&&((Set<?>)call(b,"ag")).contains("af_battle_audio")))throw new AssertionError("battle music");
+  if(personal("PlayerA","cue")!=3||personal("PlayerA","length")!=3752)throw new AssertionError("battle not full song");
   pick(a,970);pick(a,81);pick(a,85);
   if(!((Set<?>)call(a,"ag")).contains("af_battle_audio"))throw new AssertionError("battle priority");
   int initialLife=solo?4:3;
@@ -416,17 +424,18 @@ public class Smoke extends Parse {
    call(list,"c",b); tick(1); b=join("PlayerB");tick(1);
    mode(b);
   }
-  for(double x:new double[]{69.5,63.5,63.5,69.5,63.5,69.5}){
+  for(double x:new double[]{69.5,63.5,63.5,69.5,63.5}){
    check(24); move(a,x,26.5); move(b,x,27.5);
    tick((score("#round")<3?85:48)-score("#t"));
    System.out.println("life="+score("#life")+" round="+score("#round"));
    if(score("#life")!=initialLife)throw new AssertionError("dodging");
   }
-  String[] routes={"LR","DC","ML","BA","D","A","B","C","LMR","DMC","AMB","RML","ABM","CDM","LRM","BAM"};
+  String[] routes={"LR","D","RML","ABM"};
   for(int i=0;i<routes.length;i++){
    check(24);
-   if(score("#round")!=6+i)throw new AssertionError("relay "+i+" round="+score("#round"));
-   int[] stops=new int[][]{{56,112},{96},{40,73,112},{51,103,148}}[i/4];
+   if(personal("PlayerA","cue")!=3||personal("PlayerA","left")<=0)throw new AssertionError("music ended early");
+   if(score("#round")!=5+i)throw new AssertionError("relay "+i+" round="+score("#round"));
+   int[] stops=new int[][]{{56,112},{96},{40,73,112},{51,103,148}}[i];
    for(int j=0;j<stops.length;j++){
     char pad=routes[i].charAt(j);
     double x="LAC".indexOf(pad)>=0?62.5:pad=='M'?66.5:70.5;

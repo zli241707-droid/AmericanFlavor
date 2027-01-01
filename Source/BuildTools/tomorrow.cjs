@@ -136,9 +136,9 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
  F['tap/411']=F['tap/411'].map(c=>'execute unless score #night af matches 12..17 run '+c)
  for(let i=12;i<=17;i++)F['tap/411'].push(active(i,cmd('leave/'+i)))
  F['use/21']=F['use/21'].filter(x=>x!==cmd('use/22'))
- F['finish/14'].push(say('刘长根在门口等你。带着原始记录去答辩。'))
+ F['finish/14'].push(say('刘长根在门口等你。他手里有当年那张报修单。'))
  F['finish/12'].push(say('接下来去钟楼上历史课。可从手机地图打车，或逛夜市。'))
- F['finish/13'].push(say('去南边研究所找夏。还记得冷链的口令吗？'))
+ F['finish/13'].push(say('陈晓生  还有一面。嘉乐托曹记寄了。拿工牌去南边找夏。'))
  F['finish/15'].push(say('坐回电脑前。最后一句话，大家一起决定。'))
  const hint=(s)=>say(s,'@s')
  // Blackout: two slots share one circuit. The freezers must stay cold.
@@ -187,12 +187,12 @@ exports.events=({F,live,pick,fn,cmd,menu,say,at,iff,set,inc,title,sound,txt,J,di
    ticks.push(iff('#labtime','0..80','execute as @a[x=56,y=-52,z='+z+',dx=26,dy=4,dz=0] run tp @s 69.5 -52 '+(z+3.5)+' 180 12'))
   }
   node('inbox53',8,2,'原始发件箱','bookshelf',run(1,'read53',step(2,say('发送 15:27:00 · 我到了。   回执 15:27:00.327 · 自动回复。'))))
-  node('cache53',-8,-5,'缓存 · 327','respawn_anchor',run(2,'cache53',step(3,say('他拿七年换了一个已读。机器只等了 327 毫秒，替你回了「马上到」。'))))
-  node('port53',0,-10,'断开代理','end_portal_frame',state(3,menu('哪条是机器发的？',[['我到了',732],['马上到',733]])),state(4,menu('删除代理会留下七年的未读。',[['留下未读，亲自回答',734],['保留自动回信',735]])))
+  node('cache53',-8,-5,'缓存 · 327','respawn_anchor',run(2,'cache53',step(3,say('七年前你设了自动回复。嘉乐每次说「我到了」，它都回「马上到」。'))))
+  node('port53',0,-10,'断开代理','end_portal_frame',state(3,menu('哪条是机器发的？',[['我到了',732],['马上到',733]])),state(4,menu('关掉自动回复？以后嘉乐发来的消息得你自己回。',[['留下未读，亲自回答',734],['保留自动回信',735]])))
   choice(732,3,0,-10,hint('回执比原件晚了 327 毫秒。'))
   choice(733,3,0,-10,step(4,sound('block.beacon.deactivate'),say('自动代理申请续期。请再次操作终端。')))
   choice(734,4,0,-10,set('#answer',1),inc('#trust'),cmd('finish/14'))
-  choice(735,4,0,-10,inc('#broken'),cmd('finish/14'),say('系统替你发出了第 2,557 次「马上到」。'))
+  choice(735,4,0,-10,inc('#broken'),cmd('finish/14'),say('你保留了自动回复。嘉乐又收到一句「马上到」。'))
   route(0,'入口左侧 · 借学生证');route(1,'绿灯过线 · 右侧原始发件箱');route(2,'绿灯过线 · 左侧缓存');route(3,'尽头断开代理 · 核对时间戳');route(4,'再次操作终端 · 决定谁来回信')
  }
  // A reply is a physical action. Each remembered appointment is one checkpoint.

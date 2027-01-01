@@ -9,7 +9,7 @@
   "normalClear": false,
   "remoteTest": false,
   "development": {
-    "version": "6.0.0-internal.9",
+    "version": "6.0.0-internal.10",
     "save": "Reel60-Definitive",
     "compiled": [
       "Pocket",
@@ -22,22 +22,22 @@
     ],
     "offlineUI": true,
     "archiveVerification": true,
-    "gameLaunched": true,
+    "gameLaunched": false,
     "remoteTest": false,
     "embeddedSolo": true,
     "embeddedDuo": true,
     "coldstoreSolo": true,
     "coldstoreDuo": true,
-    "pclSHA256": "1cca9745a92866c357cbb600bc57dc21730fad990ade587349cbbba537b1a84f",
+    "pclSHA256": "4c243aee5a19c7e3aadf703ea51ac91e1c059761f553a0de87c121de7cd0b774",
     "clientImported": false,
     "manualClear": false,
     "released": false,
-    "walkthrough": "Isolated Forge sessions on intermediate builds through apartment, classroom and jazz club. Final client launched, final jazz layout checked offline only. No PCL import or manual clear.",
+    "walkthrough": "Integrated server scripts with embedded solo and duo players. Offline UI at three sizes. No physical client, listening, PCL import or manual clear for internal.10.",
     "parseErrors": 0,
     "verifiedTracks": 10,
-    "functions": 2390,
-    "commands": 13349,
-    "worldFilesPerPackage": 2403
+    "functions": 2363,
+    "commands": 12868,
+    "worldFilesPerPackage": 2376
   },
   "dev3_history": {
     "version": "6.0.0-dev.3",

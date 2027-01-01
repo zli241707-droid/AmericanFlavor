@@ -293,6 +293,35 @@ public final class Stage {
   boolean radio(Card c){
    return !history&&c!=null&&c.actions.size()==12&&c.actions.get(0).id==81&&c.actions.get(11).id==83;
   }
+  boolean application(Card c){
+   if(history||c==null||c.q!=2||c.room!=0)return false;
+   return c.actions.stream().map(Option::id).toList().equals(List.of(1180,1181,1182,1183))
+       ||c.actions.stream().map(Option::id).toList().equals(List.of(1184,1185));
+  }
+  void applicationPanel(GuiGraphics g,Card c,int x,int w,int h,int mx,int my){
+   boolean first=c.actions.size()==4;
+   int count=c.actions.size()-1;
+   int y=h-160, top=y+61;
+   rect(g,x,y,w,153,BG);rect(g,x,y,w,2,first?GOLD:SEA);
+   label(g,c.heading(),x+10,y+9,GOLD);
+   label(g,first?"1 / 2":"2 / 2",x+w-40,y+9,GRAY);
+   var rows=wrap(c.text,w-22);
+   for(int i=0;i<Math.min(3,rows.size());i++)label(g,rows.get(i),x+10,y+23+11*i,WHITE);
+   int footer=y+127,half=(w-23)/2;
+   selected=Math.max(0,Math.min(count,selected));
+   if(mx!=mouseX||my!=mouseY){
+    mouseX=mx;mouseY=my;
+    if(mx>=x+9&&mx<x+w-9&&my>=top&&my<top+count*21&&(my-top)%21<18)selected=(my-top)/21;
+    if(mx>=x+14+half&&mx<x+14+2*half&&my>=footer&&my<footer+18)selected=count;
+   }
+   for(int i=0;i<count;i++){
+    Option o=c.actions.get(i);
+    button(x+9,top+21*i,w-18,18,o.id,(i+1)+"   "+o.label,selected==i);
+   }
+   if(!first)middle(g,"点选学校，确认录取",x+w/2,top+33,SEA);
+   button(x+9,footer,half,18,-3,"Esc  收起",false);
+   button(x+14+half,footer,half,18,c.actions.get(count).id,first?"下一页  →":"←  上一页",selected==count);
+  }
   boolean lamps(Card c){
    return !history&&c!=null&&c.q==17&&c.room==0&&c.actions.size()==3&&
      c.actions.get(0).id==41&&c.actions.get(1).id==42&&c.actions.get(2).id==43;
@@ -315,6 +344,7 @@ public final class Stage {
    if(state()==null){m_7379_();return;}
    graphics=g;hit.clear();Card c=current();int w=Math.min(328,f_96543_-14),x=(f_96543_-w)/2,h=f_96544_;
    if(c==null){middle(g,"尚无记录 · Esc 返回",f_96543_/2,h/2,WHITE);return;}
+   if(application(c)){applicationPanel(g,c,x,w,h,mx,my);return;}
    var lines=wrap(c.text,w-55);
    int head=28+Math.min(5,Math.max(2,lines.size()))*10,limit=Math.min(7,Math.max(2,(h-head-46)/19)),rows=history?0:Math.min(limit,c.actions.size());
    boolean lamp=lamps(c);
@@ -378,6 +408,11 @@ public final class Stage {
    if(history||current()==null||current().actions.size()<=1)turn(delta>0?1:-1);else selected+=delta>0?-1:1;return true;
   }
   @Override public boolean m_7933_(int k,int scan,int mod){
+   if(application(current())&&(k==262||k==263)){
+    if(k==262&&current().actions.size()==4)click(1183);
+    if(k==263&&current().actions.size()==2)click(1185);
+    return true;
+   }
    if(lamps(current())){
     if(k==48||k==320){click(1173);return true;}
     if(k==263||k==262){selected=Math.floorMod(selected+(k==263?-1:1),3);return true;}

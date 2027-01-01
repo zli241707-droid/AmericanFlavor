@@ -22,7 +22,7 @@ public final class Coldstore extends Dinner {
         require(tagged("pierMob").size()==(solo?4:5),"initial attackers");
         expect("rescues",solo?2:3);
         if(!((Set<?>)call(a,"ag")).contains("af_quiet")){
-            require(personal("PlayerA","cue")==4&&personal("PlayerA","length")==399,"wrong cold store clip");
+            require(personal("PlayerA","cue")==3&&personal("PlayerA","length")==3752,"wrong cold store clip");
         }
     }
     static void equip(Object player,boolean combat)throws Exception {
@@ -77,8 +77,12 @@ public final class Coldstore extends Dinner {
         seed("q",16);seed("exam",0);
         pick(a,1090);pick(b,1092);pick(a,1091);expect("night",0);
         enter(a,b);equip(a,true);
+        pick(a,82);require(personal("PlayerA","cue")==0,"stop ignored");
+        pick(a,83);pick(a,83);
+        require(personal("PlayerA","cue")==3,"cold store resume");
+        if(!solo)require(personal("PlayerB","cue")==3,"peer muted");
         pick(a,411);expect("night",0);expect("restored60",0);equip(a,false);
-        require(tagged("pierMob").isEmpty(),"abandoned mobs");
+        require(tagged("pierMob").isEmpty()&&personal("PlayerA","cue")==0,"abandoned mobs or music");
         int cash=personal("PlayerA","cash"),otherCash=solo?0:personal("PlayerB","cash");
         enter(a,b);
         combatTicks(5); // Let the entry heal resolve before simulating damage.
@@ -100,7 +104,7 @@ public final class Coldstore extends Dinner {
             require((float)call(guard,"er")==before,"unbroken shield");
             fight(2,a,b,"lock60");expect("cold",3);
             fight(3,a,b,"pierMob");expect("cold",4);
-            expect("hp60",solo?80:104);
+            expect("hp60",solo?64:80);
             pick(a,410);
             if(!solo)pick(b,410);
             int start=score("#pulse");

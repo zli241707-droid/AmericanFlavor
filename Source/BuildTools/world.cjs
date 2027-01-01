@@ -86,7 +86,7 @@ module.exports=(set,fill,sign)=>{
  for(let z of [10,17]){set(-11,64,z,'barrel');pot(-11,z,65,'azalea_bush')}
  strip(5,13,11,17,'polished_blackstone',64);strip(6,14,10,16,I,64)
  for(let x of [6,8,10]){set(x,65,14,x===8?O:R);set(x,66,14,'polished_blackstone_button[face=floor]')}
- set(8,64,17,'blue_concrete');note(6,17,'02|行李转盘|南昌 → 俄州|无人认领 7 年',65)
+ set(8,64,17,'blue_concrete');note(6,17,'02|行李转盘|天津 → 俄州|蓝箱请核对姓名',65)
  fill(14,64,16,17,66,16,'blue_concrete')
  for(let x of [14,16]){set(x,65,16,L);set(x,64,17,'barrel[facing=south]')}
  note(14,17,'03|车票 07 路|单程票|不出售返程',65)
@@ -111,7 +111,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [27,29,31]){set(x,64,11,T);set(x,65,11,K);seat(x,13,'south','dark_oak')}
  for(let z of [10,14,16])set(26,64,z,'cobweb')
  note(30,19,'五缺一网吧|停业第七年|遗失会员卡|请到港口认领')
- panel(29,69,18,'我的天津大学|俄州异地招生|专业服从调剂|年份也是')
+ panel(29,69,18,'我的天津职业学院|俄州异地招生|专业服从调剂|年份也是')
  // Jazz theatre, gold relief, suspended marquee, stage and upright piano
  strip(35,5,49,18,T);rim(35,5,49,18,64,'purple_terracotta',71);strip(35,5,49,18,D,72)
  for(let x of [35,37,39,45,47,49]){post(x,19,71,'polished_blackstone_bricks');post(x,19,70,'ochre_froglight',68);set(x,71,19,'gold_block')}
@@ -139,7 +139,7 @@ module.exports=(set,fill,sign)=>{
  for(let x of [60,69])for(let z of [9,14]){strip(x,z,x+2,z+2,'red_carpet',69);set(x,73,z,L);set(x+2,69,z,'bookshelf')}
  // Noodles, fridge, kettle, desk, jazz scores, bed, suitcase, photo
  strip(60,8,62,10,'polished_diorite');strip(60,8,62,8,'quartz_pillar',64)
- set(60,65,8,'smoker[facing=south]');set(61,65,8,'flower_pot');set(62,65,8,'light_weighted_pressure_plate');note(62,8,'泡面|南昌拌粉味|海关留样|勿食',66)
+ set(60,65,8,'smoker[facing=south]');set(61,65,8,'flower_pot');set(62,65,8,'light_weighted_pressure_plate');note(62,8,'泡面|江西拌粉味|海关留样|勿食',66)
  set(60,64,9,'cauldron');set(60,64,11,'bookshelf');set(61,64,11,'barrel[facing=south]')
  strip(64,9,68,9,T,64);set(66,65,9,K);set(66,66,9,'black_carpet');set(65,65,9,'stone_pressure_plate');pot(68,9,65,'cactus')
  seat(66,11,'south','dark_oak');post(69,8,66,'bookshelf');set(68,64,8,'lectern[facing=south]');note(64,9,'自学爵士|从入门到|互删好友|第七版',65)
@@ -165,7 +165,7 @@ module.exports=(set,fill,sign)=>{
  for(let i=0;i<=5;i++)strip(78+i,18,89-i,19,'dark_prismarine',72+i)
  fill(82,73,9,87,82,16,B);strip(81,8,88,17,'dark_prismarine',83);strip(82,9,87,16,'dark_prismarine',84);strip(83,10,86,15,'dark_prismarine',85)
  fill(83,77,16,86,80,16,'ochre_froglight');fill(84,78,16,84,80,16,K);set(85,78,16,K)
- panel(84,71,19,'天津大学|西岸校区|第 327 考场|迟到七年内有效',B)
+ panel(84,71,19,'天津职业学院|西岸校区|第 327 考场|迟到七年内有效',B)
  for(let z of [4,8,12,15]){for(let x of [79,80,88]){set(x,64,z,'lectern[facing=south]');seat(x,z+1,'south','dark_oak');set(x,71,z,L)}post(78,z,68,'bookshelf');post(89,z,68,'bookshelf')}
  fill(81,65,1,87,68,1,'green_terracotta');strip(82,9,86,9,T,64);set(85,65,9,'lectern[facing=south]');pot(82,9)
  for(let x of [81,85])for(let z of [6,13]){post(x,z,72,'chain',70);set(x,69,z,'lantern[hanging=true]')}

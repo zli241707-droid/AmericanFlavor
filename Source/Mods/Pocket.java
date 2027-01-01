@@ -47,7 +47,7 @@ public final class Pocket {
  static int width(String s){return mc().f_91062_.m_92895_(s);}
  static void middle(GuiGraphics g,String s,int x,int y,int c){label(g,s,x-width(s)/2,y,c);}
  static void send(int n){if(mc().m_91403_()!=null)mc().m_91403_().m_246623_("trigger af_pick set "+n);}
- static final String[] GOALS={"等曹子摆好碗筷","海关 · 回答梅","行李转盘","找唐叔买票","乘坐机场巴士","入城","325 室 · 开门","右键电脑","登录国服","重连","校园专线","床头抽屉","调查合影","修复配电箱","门外来客","M · 读门外来信","历史课与夜班","陈晓生 · 接拍","研究所 · 夏","码头 · 小周","挑选生蚝","货场 · 查单","刘长根 · 答辩","地铁 · 检票","躲开红色车道","公寓合影","电脑前投票","曹记 · 六号桌"};
+ static final String[] GOALS={"等曹子摆好碗筷","海关 · 回答梅","蓝箱 · 旧志愿表","找唐叔买票","乘坐机场巴士","入城","325 室 · 开门","右键电脑","登录国服","重连","校园专线","床头抽屉","调查合影","修复配电箱","门外来客","M · 读门外来信","历史课与夜班","陈晓生 · 接拍","研究所 · 夏","码头 · 小周","挑选生蚝","货场 · 查单","刘长根 · 答辩","地铁 · 检票","按灯光修复线路","公寓合影","电脑前投票","曹记 · 六号桌"};
  static final int[][] POINTS={{21,39},{0,14},{8,18},{16,18},{20,26},{66,26},{66,18},{66,10},{66,10},{66,10},{66,10},{61,12},{61,16},{71,12},{66,18},{66,18},{83,12},{42,12},{43,38},{65,41},{65,41},{100,36},{85,10},{113,39},{66,26},{61,16},{66,10},{21,39}};
  static final String[] NIGHT={"港区","旧网吧","历史博物馆","曹记地窖","午夜机场","签证处","双人旅行","改签风波","地下酒窖","北环线","沉船","宿舍","夜班超市","原声带","实验室","最后一通电话","周四夜市","游乐厅","零号线","失约之桥","回声放映室","零号冷库"};
  static final String[] marketNames={"收银台 · 接班","黄线 · 取电池","关闭招牌","给急冻柜供电","接通出口","卷闸门 · 交班"};
@@ -411,7 +411,7 @@ public final class Pocket {
   int tab=0,file=-1,offX,offY,dx,dy,x,y;
   boolean drag;
   final String[] apps={"访达","国服","邮件","日历","钱包","地图","旅行","相册"};
-  final String[] names={"我的天津大学","美国独立战争最终版","最终版 2.pptx","北海道攻略 · 曹子","嘉乐欠款处理方案","七年爵士学习成果","广州巡演行程表","杭州紧急学术交流","签证没必要办.pdf","最高档加急付款.pdf","以后一定会还.xlsx"};
+  final String[] names={"我的天津职业学院","美国独立战争最终版","最终版 2.pptx","北海道攻略 · 曹子","嘉乐欠款处理方案","七年爵士学习成果","广州巡演行程表","杭州紧急学术交流","签证没必要办.pdf","最高档加急付款.pdf","以后一定会还.xlsx"};
   final String[] notes={"选修课退课失败。","第二页是嘉乐来电。","来电已静音。","新千岁、札幌、小樽。","打开第二份演示。","试音顺序：低、高、中。","七月十四，月底搬酒。","不许带萨克斯。","有效期至收到邀请。","已归档到特殊情况。","当前文件存在循环引用。"};
   Desk(){super(Component.m_237113_("325 / macOS"));Stage.pending=false;}
   @Override public boolean m_7043_(){return false;}
@@ -439,7 +439,7 @@ public final class Pocket {
      if(file<0){for(int i=0;i<names.length;i++)label(g,cut(names[i],149),p,r+10*i,(b>=r+10*i&&b<r+10*i+10&&a>=p&&a<x+254)?GOLD:WHITE);}
      else{label(g,names[file],p,r,GOLD);label(g,notes[file],p,r+22,WHITE);button(g,112,"返回 Macintosh HD");}
     }
-    case 1->{label(g,"国服连接器",p,r,SEA);if(q==8)Cast.JIALE.draw(g,p+111,r+2,29);label(g,q==8?"陈嘉乐邀请你加入":q==9?"327 ms · 未响应":q==10?"999 ms · 路由异常":q>=27?"30 ms · 已连接":"校园专线暂不可用",p,r+22,WHITE);if(q>=8&&q<=10)button(g,112,q==8?"登录":q==9?"重新连接":"天津大学专线");}
+    case 1->{label(g,"国服连接器",p,r,SEA);if(q==8)Cast.JIALE.draw(g,p+111,r+2,29);label(g,q==8?"陈嘉乐邀请你加入":q==9?"327 ms · 未响应":q==10?"999 ms · 路由异常":q>=27?"30 ms · 已连接":"校园专线暂不可用",p,r+22,WHITE);if(q>=8&&q<=10)button(g,112,q==8?"登录":q==9?"重新连接":"天津职业学院专线");}
     case 2->{label(g,"未投递 / 生日邀请",p,r,GOLD);label(g,get(t,"radio54")==0?"先调谐屋顶电台":"来自七年前的附件",p,r+24,WHITE);button(g,112,get(t,"radio54")==1?"下载附件":"查收邮件");}
     case 3->{label(g,"12 月 · 广州巡演归档",p,r,WHITE);label(g,"1 月 · 曹子放假",p,r+18,WHITE);label(g,"7 月底 · 曹记见面",p,r+36,GOLD);button(g,112,"日程管理");}
     case 4->{label(g,"现金  "+get(t,"cash"),p,r,SEA);label(g,"嘉乐  "+get(t,"debt"),p,r+20,WHITE);label(g,"旅行  "+get(t,"loan"),p,r+40,WHITE);button(g,112,"转账与还款");}
@@ -540,7 +540,7 @@ public final class Pocket {
     case XIAO->"BLUE SEVEN";
    },GRAY);
    text(15,105,switch(who){
-    case OKIE->"南昌 → 潮汐港  /  325 室";
+    case OKIE->"天津 → 俄州  /  325 室";
     case JIALE->get(t,"grill")==8?"那份留着。周四我来。":"别让他一个人点两份。";
     case WAN->"我举的是手，又不是白旗。";
     case XIAO->get(t,"grill")==7?"汉堡收到了，给你留了座。":"听见空拍，别急着补上。";
@@ -559,6 +559,38 @@ public final class Pocket {
     case XIAO->"去听演出";
    },switch(who){case OKIE->1160;case JIALE->-2;case WAN->902;case XIAO->903;},c);
   }
+  // Journal comes from the shared checkpoint, never from a subtitle timer.
+  static String recap(CompoundTag t){
+   int q=get(t,"q"),s=get(t,"sub"),n=get(t,"night");
+   if(n==21)return "嘉乐的包裹被扣在零号冷库。先打掉紫台哨兵，封箱员的盾才会消失。";
+   if(n==12)return "你欠嘉乐三百块。他把超市夜班让给了你。先修好冷柜，交班后去钟楼查签到表。";
+   if(n==13)return "嘉乐听过你第一场演出。把掌声关掉，留下人声和电话，听清那晚他说了什么。";
+   if(n==14)return "签到表和回信上都有你的名字。去发件箱核对时间，找出哪句是机器代发的。";
+   if(n==18)return "嘉乐把一封没寄到的信留在了零号线。按顺序到三站换乘，最后取信。";
+   if(n==19)return "嘉乐想知道你还记不记得自己做过的事。先听留言，再选符合当时经历的一边。";
+   if(n==15)return "嘉乐接了电话。按他说的顺序走到对应座位，这次让他听到你自己的回答。";
+   if(q<=2)return "你跟朋友说马上到，人却上了天津飞俄州的航班。落地后找梅，去蓝箱翻翻旧志愿表。";
+   if(q<=6)return "七年前，嘉乐借你三百块去天津职业学院报到。今天你到了俄州读书，欠款也跟着来了。";
+   if(q<=10)return "嘉乐在等你打国服。普通线路连不上，再试试你俩在天津读书时用过的专线。";
+   if(q<=14)return "旧校园网一接通，整条街就断电了。冰箱上那张合影背后写着合闸顺序。";
+   if(q==15)return "离校七年，你昨天竟然还签了到。先读手机里的信，拿工牌替嘉乐值班。";
+   if(q==16){
+    if(get(t,"cleared12")==0)return "嘉乐把超市夜班让给你赚还款的钱。去手机地图续班，交班后再查签到记录。";
+    if(s<6)return "你昨天还在天津，怎么会在俄州上课？钟楼里有一份点名册，万学斌知道是谁签的。";
+    if(get(t,"case54")<3)return "万学斌认出了嘉乐的笔迹，可日期对不上。去档案馆拿原卷和值班表对照。";
+    if(s==10)return "嘉乐没吃晚饭就去录你的演出。找陈晓生，听听嘉乐那晚录下了什么。";
+    return "签到表是补印的。原卷背面有订桌单。去曹记帮忙上菜，问问嘉乐那晚来没来。";
+   }
+   if(q==17)return "陈晓生收着老演出的原带。跟他合奏完，进后台找嘉乐被掌声盖住的那句话。";
+   if(q<=20)return "嘉乐把录音带寄进了曹记的冷链。向夏出示工牌，再找小周查活蚝箱的运单。";
+   if(q==21)return "录音里嘉乐说，他怕你为了三百块躲他。去东岸吊起蓝箱，把里面的汇款单拿给刘长根。";
+   if(q==22)return "旧校园网替你回了七年的「马上到」。刘长根要你说出最先报告故障的人。";
+   if(q==23)return get(t,"fare54")==1?"信拿回来了。回公寓站修好线路，才有机会亲口回答嘉乐。":"嘉乐报告过自动回复的故障。去东岸坐零号线，取回那封退信。";
+   if(q==24)return "先躲五次红线，再按提示接通两端、记位、追光、回中。失误只重做当前修复。";
+   if(q==25)return "线路修好了。回去翻合影，想想那晚嘉乐到底在等一局游戏，还是等你一起吃饭。";
+   if(q==26)return "现在你能亲自回消息了。坐到电脑前，决定这次怎么答复嘉乐。";
+   return get(t,"finished")==1?"六号桌的故事已经结束。你还可以回城探访朋友，或者从夜班页开始下一周目。":"周四的约还算数。去机场站旁的曹记生蚝，亲自到六号桌赴约。";
+  }
   void row(int n,String s,int a){btn(10,36+19*n,142,17,s,a,n%2==0?SEA:WHITE);}
   void pair(int n,String a,int i,String b,int j){btn(10,36+19*n,69,17,a,i,WHITE);btn(82,36+19*n,70,17,b,j,SEA);}
   void icon(int n,String s){
@@ -575,7 +607,7 @@ public final class Pocket {
    x=Math.max(0,Math.min(w-162,(w-162)/2+ox));y=Math.max(0,Math.min(h-202,(h-202)/2+oy));mx=m-x;my=v-y;
    rect(g,0,0,w,h,0x7705111d);box(0,3,162,196,0xff59768a);box(3,0,156,202,0xff59768a);box(2,4,158,194,INK);box(5,2,152,198,INK);
    text(10,8,"15:27",WHITE);box(62,7,38,6,0xff05090d);text(118,8,"AF  5G",SEA);
-   String[] names={"潮汐港","消息","钱包","地图","日程","委托","相机","音乐","联系人","同行","公寓","设置","夜班","同学录"};
+   String[] names={"潮汐港","消息","钱包","地图","日程","委托","相机","音乐","联系人","同行","公寓","设置","夜班","同学录","事情经过"};
    text(10,22,names[page],GOLD);text(89,22,cut("余额 "+get(t,"cash"),63),GRAY);
    int n=get(t,"night"),q=get(t,"q"),fin=get(t,"finished");
    switch(page){
@@ -583,11 +615,11 @@ public final class Pocket {
     case 1->{
      if(q==15){
       text(10,40,"曹子  /  门口捡到的信",GOLD);
-      text(10,58,"天津大学 · 七年前寄出",WHITE);
-      text(10,72,"信封里夹着一张夜班工牌。",WHITE);
+      text(10,58,"天津职业学院 · 档案复核",WHITE);
+      text(10,72,"离校七年，昨天还在签到？",WHITE);
       Cast.JIALE.draw(g,x+10,y+87,18);text(33,93,"陈嘉乐",SEA);
-      text(10,110,"借你的三百，是我那个月",WHITE);
-      text(10,124,"的生活费。今晚替我值班？",WHITE);
+      text(10,110,"当年借你的三百，先别急。",WHITE);
+      text(10,124,"拿信里的工牌，替我值夜班。",WHITE);
       row(6,"收下工牌 · 全队去超市",1110);
       break;
      }
@@ -624,15 +656,22 @@ public final class Pocket {
      if(q==16&&n==0&&get(t,"cleared12")==0){row(4,"返回夜班超市",712);row(5,"回到安全点",2);break;}
      pair(4,"机场",7,"公寓",8);pair(5,"档案馆",800,"合奏厅",801);pair(6,"货场",802,"地铁",803);}
     case 4->{text(10,40,"约定倒计时 "+(get(t,"clock")/20)+" 秒",WHITE);row(1,"日程详情",102);pair(2,"马上到",110,"在路上",111);pair(3,"刚出门",112,"快了",113);pair(4,"今天有事",114,"下次一定",115);row(5,"查看来电与邀请",900);}
+    case 14->{
+     text(10,40,"上回说到",GOLD);
+     var summary=Stage.wrap(recap(t),138);
+     for(int i=0;i<Math.min(7,summary.size());i++)text(10,55+i*12,summary.get(i),WHITE);
+     text(10,141,cut(goal(t),140),SEA);
+     pair(6,"返回委托",-5,"打开地图",-3);
+    }
     case 5->{text(10,40,cut(goal(t),141),SEA);
      if(archive(t)){
       text(10,60,"东岸档案馆  /  代签记录",GOLD);
       text(10,80,get(t,"seal54")==1?"5.07   原卷压痕":"西   原卷待查",WHITE);
       text(10,96,get(t,"print54")==1?"5.08   系统补印":"东   排班待查",WHITE);
       text(10,114,get(t,"case54")==2?"铜门已开，取回原件。":"N 查看馆内平面图",SEA);
-      row(5,"叫车去档案馆",800);row(6,"返回安全点",2);break;
+      row(4,"事情经过",-14);row(5,"叫车去档案馆",800);row(6,"返回安全点",2);break;
      }
-     row(1,"当前任务",1);row(2,"剧情和可用入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",-1);if(fin==1)row(6,"已解锁结局",601);}
+     row(1,"当前任务",1);pair(2,"事情经过",-14,"更多入口",900);row(3,"东岸委托",805);row(4,"返回安全点",n>0?410:2);if(n>0)row(5,"离开当前场景",411);if(q==0&&get(t,"ready")==1)row(5,"回复：马上到",100);if(q==15)row(5,"读取门外的信",-1);if(fin==1)row(6,"已解锁结局",601);}
     case 6->{text(10,45,"关闭终端后拍摄当前画面",WHITE);text(10,61,"保存到 screenshots",GRAY);row(2,"拍照并尝试地标打卡",-103);row(3,"取景册 "+get(t,"album")+" / 5",741);if(q>=13)row(4,"七年前 · 冰箱上的合影",-106);}
     case 7->{
      int current=get(t,"cue");

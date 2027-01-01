@@ -1,5 +1,15 @@
 # American Flavor · 美国风味：爱只在300ms后作数
 
+## 6.0.0-internal.10 · 下一页才是录取通知书
+
+[下载选校篇 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Admission/AmericanFlavor-6.0.0-internal.10-PCL.zip) · [安装与校验](Development/Admission/README.md)
+
+七年前，Okie 在群里说，三所艺术院校随他挑。陈嘉乐把他发的截图放大了一下。
+
+「你发的截图底下，怎么还有个页码？」
+
+将 ZIP 直接拖进 PCL，新建隔离实例。按 M → 委托 → 事情经过 回看线索。开发版尚未通过真人通关与联机验收。
+
 ## 6.0.0-internal.9 · Okie，给谁留一份？
 
 [下载 Okie 开发版 PCL 整合包](https://github.com/zli241707-droid/AmericanFlavor/raw/refs/heads/codex/af60-dinner/Development/Okie/AmericanFlavor-6.0.0-internal.9-Okie-PCL.zip) · [安装与校验](Development/Okie/README.md)
